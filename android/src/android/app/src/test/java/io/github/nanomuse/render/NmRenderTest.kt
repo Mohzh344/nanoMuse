@@ -1,5 +1,8 @@
 package io.github.nanomuse.render
 
+import androidx.compose.ui.zIndex
+import dev.chrisbanes.haze.hazeSource
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.ui.draw.clip
 import androidx.compose.material3.Icon
 import androidx.compose.foundation.layout.size
@@ -131,6 +134,44 @@ class NmRenderTest {
     }
 
     /** Every connector mark on its own tile, six to a row, for a whole-set check. */
+    /** A settings-style list scrolled so a row passes under the floating back disc. */
+    @Composable
+    private fun ScrolledWithDisc(strings: android.content.Context) {
+        val scroll = androidx.compose.foundation.rememberScrollState()
+        val haze = dev.chrisbanes.haze.rememberHazeState()
+        androidx.compose.runtime.LaunchedEffect(Unit) { scroll.scrollTo(150) }
+        Box(Modifier.fillMaxSize()) {
+            Column(
+                Modifier
+                    .fillMaxSize()
+                    .verticalScroll(scroll)
+                    .hazeSource(haze),
+            ) {
+                MuseCard {
+                    MuseRow(strings.getString(R.string.nm_models_title), {}, NmIcons.Psychology)
+                    MuseRowDivider()
+                    MuseRow(strings.getString(R.string.settings_soul), {}, NmIcons.AutoAwesome)
+                    MuseRowDivider()
+                    MuseRow(strings.getString(R.string.nm_avatar_title), {}, NmIcons.Face)
+                    MuseRowDivider()
+                    MuseRow(strings.getString(R.string.settings_memory), {}, NmIcons.Psychology)
+                    MuseRowDivider()
+                    MuseRow(strings.getString(R.string.nm_sysfiles_title), {}, NmIcons.Description)
+                    MuseRowDivider()
+                    MuseRow(strings.getString(R.string.settings_skills), {}, NmIcons.Extension)
+                }
+            }
+            io.github.nanomuse.ui.muse.MuseBackDisc(
+                onClick = {},
+                hazeState = haze,
+                modifier = Modifier
+                    .align(Alignment.TopStart)
+                    .padding(start = 12.dp, top = 10.dp)
+                    .zIndex(2f),
+            )
+        }
+    }
+
     @Composable
     private fun BrandMarkGrid(ids: List<String>) {
         val tile = 44.dp
@@ -400,6 +441,12 @@ class NmRenderTest {
         io.github.nanomuse.ui.chat.NmReactions.toggle(localized("ar"), "render-reacted", "\u2764\uFE0F")
         shot("reacted-ar", "ar", rtl = true) { ReactedBubbles() }
     }
+
+    @Test
+    fun discOverScrolledListEnglish() = shot("disc-scrolled-en", "en", rtl = false) { ScrolledWithDisc(localized("en")) }
+
+    @Test
+    fun discOverScrolledListArabic() = shot("disc-scrolled-ar", "ar", rtl = true) { ScrolledWithDisc(localized("ar")) }
 
     @Test
     fun brandMarkGrid() {
