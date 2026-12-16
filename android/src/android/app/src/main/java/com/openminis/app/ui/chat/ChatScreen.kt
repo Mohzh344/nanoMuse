@@ -3815,6 +3815,10 @@ fun ChatScreen(
                 // scrolling back in re-registers the shard and the highlight
                 // redraws automatically.
                 val selectionController = remember { SelectionController() }
+                // nanoMuse: the message a long press opened the actions menu for,
+                // where the finger was, and the text position it landed on (so
+                // "Select" can start the selection from that exact word).
+                var nmMsgTarget by remember { mutableStateOf<io.github.nanomuse.ui.chat.NmMessageTarget?>(null) }
                 // [T-android-selection-readaloud] Player backing the selection
                 // toolbar's "Read Aloud". Screen-scoped and independent of the
                 // voice panel's own player (that one only exists while voice
@@ -3906,6 +3910,22 @@ fun ChatScreen(
                 // tells us whether the bottleneck is row-list build,
                 // initial list measure, or per-row composition.
                 val perfFirstLayoutFired = remember(sessionId) { java.util.concurrent.atomic.AtomicBoolean(false) }
+                // nanoMuse: Muse's long-press menu for a message — reactions over
+                // Reply / Copy / Select / Share, opened where the finger was.
+                nmMsgTarget?.let { target ->
+                    io.github.nanomuse.ui.chat.NmMessageActions(
+                        expanded = true,
+                        onDismiss = { nmMsgTarget = null },
+                        messageId = target.id,
+                        text = target.text,
+                        pressPoint = target.point,
+                        onReply = {
+                            val quoted = target.text.lineSequence().joinToString("\n") { "> $it" }
+                            viewModel.setInputText(quoted + "\n\n")
+                        },
+                        onSelect = { selectionController.beginSelectionWord(target.pos) },
+                    )
+                }
                 Box {
                 AlwaysStretchOverscrollBox { sharedEffect ->
                 LazyColumn(
@@ -3974,6 +3994,17 @@ fun ChatScreen(
                             // the bottom edge reveals NEWER messages (lower
                             // index) rather than jumping backward.
                             reverseLayout = true,
+                            onLongPressAt = { pos, point ->
+                                val msg = messages.firstOrNull { it.id == pos.shard.messageId }
+                                if (msg != null) {
+                                    nmMsgTarget = io.github.nanomuse.ui.chat.NmMessageTarget(
+                                        id = msg.id,
+                                        text = msg.content,
+                                        pos = pos,
+                                        point = point,
+                                    )
+                                }
+                            },
                         )
                         // T29 dismiss-on-tap spy. Only active while the slash
                         // popup is showing. awaitFirstDown(requireUnconsumed=false,

@@ -113,6 +113,13 @@ fun Modifier.minisTextKitSelectionGesture(
     /** Set true when the LazyColumn uses `reverseLayout = true` (chat lists). */
     reverseLayout: Boolean = false,
     onLongPressEngaged: () -> Unit = {},
+    /**
+     * nanoMuse: when set, a long press opens the message actions menu instead of
+     * starting a word selection, and hands the pressed position to the caller.
+     * "Select" in that menu starts the selection by calling
+     * [SelectionController.beginSelectionWord] with this same position.
+     */
+    onLongPressAt: ((TextPosition, androidx.compose.ui.unit.IntOffset) -> Unit)? = null,
 ): Modifier = composed {
     val hapticFeedback = androidx.compose.ui.platform.LocalHapticFeedback.current
     pointerInput(controller, listState, reverseLayout) {
@@ -193,6 +200,20 @@ fun Modifier.minisTextKitSelectionGesture(
         // user bubble's own long-press → action menu).
         val hit = controller.hitTestStrict(lastWindowPoint) ?: return@awaitEachGesture
         controller.selectionFromMouse.value = false
+        if (onLongPressAt != null) {
+            // nanoMuse: Muse's behaviour — the long press opens the actions
+            // menu; selecting text is one of the actions, not the default.
+            hapticFeedback.performHapticFeedback(HapticFeedbackType.LongPress)
+            onLongPressAt(
+                hit,
+                androidx.compose.ui.unit.IntOffset(
+                    lastWindowPoint.x.toInt(),
+                    lastWindowPoint.y.toInt(),
+                ),
+            )
+            down.consume()
+            return@awaitEachGesture
+        }
         controller.beginSelectionWord(hit)
         // Fired HERE, not at the long-press timeout: the strict hit-test above
         // returns null over a non-selectable region, and buzzing before it

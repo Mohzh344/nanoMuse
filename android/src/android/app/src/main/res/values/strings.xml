@@ -1945,4 +1945,9 @@
     <string name="nm_bubble_color_custom">Another colour</string>
     <string name="nm_bubble_color_default">Back to the default</string>
     <string name="nm_appearance_section_bubble">Chat</string>
+    <!-- nanoMuse: long-press actions on a message -->
+    <string name="nm_msg_reply">Reply</string>
+    <string name="nm_msg_copy">Copy</string>
+    <string name="nm_msg_select">Select</string>
+    <string name="nm_msg_share">Share</string>
 </resources>

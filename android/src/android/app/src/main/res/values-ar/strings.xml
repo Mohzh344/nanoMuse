@@ -1945,4 +1945,9 @@
     <string name="nm_bubble_color_custom">لون آخر</string>
     <string name="nm_bubble_color_default">العودة إلى الافتراضي</string>
     <string name="nm_appearance_section_bubble">المحادثة</string>
+    <!-- nanoMuse: long-press actions on a message -->
+    <string name="nm_msg_reply">رد</string>
+    <string name="nm_msg_copy">نسخ</string>
+    <string name="nm_msg_select">تحديد</string>
+    <string name="nm_msg_share">مشاركة</string>
 </resources>
