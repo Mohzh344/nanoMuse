@@ -11,6 +11,8 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
+import androidx.compose.foundation.layout.calculateStartPadding
+import androidx.compose.foundation.layout.calculateEndPadding
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
@@ -46,6 +48,7 @@ import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -95,75 +98,65 @@ fun SettingsScaffold(
     content: @Composable ColumnScope.() -> Unit,
 ) {
     val pageScroll = rememberScrollState()
-    // nanoMuse: the scrolling content is the blur source for the floating back disc.
     val hazeState = rememberHazeState()
+    val canvas = io.github.nanomuse.ui.home.MuseTones.canvas
+    val lift by androidx.compose.animation.core.animateFloatAsState(
+        targetValue = if (pageScroll.value > 0) 1f else 0f,
+        label = "settings-header-fade",
+    )
     Scaffold(
         topBar = {
-            val titleSlot: @Composable () -> Unit = {
-                Text(
-                    title,
-                    fontWeight = FontWeight.SemiBold,
-                )
-            }
-            val navigationSlot: @Composable () -> Unit = {
-                when {
-                    navigation != null -> navigation()
-                    onBack != null -> IconButton(onClick = onBack) {
-                        Icon(NmIcons.ArrowBack, contentDescription = "Back")
-                    }
-                }
-            }
-            // nanoMuse: Muse's bar on every settings page — the back glyph on a
-            // white disc, the title centred (so `centerTitle` is always true), no
-            // container tint. A custom `navigation` slot (a Cancel text action)
-            // is placed as-is, without the disc.
             io.github.nanomuse.ui.muse.MuseTopAppBar(
-                title = titleSlot,
-                // nanoMuse: only a custom text action (Cancel) stays in the bar; the
-                // back control floats over the page below.
-                navigationIcon = if (navigation != null) navigationSlot else null,
+                title = { Text(title, fontWeight = FontWeight.SemiBold) },
+                navigationIcon = navigation,
                 disc = false,
                 actions = { actions?.invoke() },
-                scrolled = pageScroll.value > 0,
+                transparent = true,
             )
         },
         floatingActionButton = { floatingActionButton?.invoke() },
-        containerColor = MaterialTheme.colorScheme.background,
+        containerColor = canvas,
     ) { padding ->
-        // T183: imePadding() shrinks the scroll container by the IME's
-        // height while the keyboard is up, giving Modifier.bringIntoView()
-        // (used by `bringIntoViewOnFocus`) a meaningful "above the
-        // keyboard" rect to scroll a focused TextField into. Without it,
-        // adjustResize + edge-to-edge leaves the scrollable column at
-        // full height behind the IME and bringIntoView is a no-op.
         val topPad = padding.calculateTopPadding()
         val bottomPad = padding.calculateBottomPadding()
+        val direction = androidx.compose.ui.platform.LocalLayoutDirection.current
         Box(Modifier.fillMaxSize()) {
             Column(
                 modifier = if (scrollable) {
-                    Modifier
-                        .fillMaxSize()
+                    Modifier.fillMaxSize()
+                        .padding(start = padding.calculateStartPadding(direction), end = padding.calculateEndPadding(direction))
                         .imePadding()
-                        // nanoMuse: the surface runs to the top of the screen and the
-                        // clearance lives INSIDE the scroll content, so rows slide under
-                        // the floating disc instead of being clipped at a hard line.
                         .verticalScroll(pageScroll)
                         .hazeSource(hazeState)
                 } else {
                     Modifier.fillMaxSize().padding(padding).imePadding()
                 },
                 content = {
-                    if (scrollable) Spacer(Modifier.height(topPad + 64.dp))
+                    // Clearance moves with the list; the viewport starts at the screen edge.
+                    if (scrollable) Spacer(Modifier.height(topPad))
                     content()
                     if (scrollable) Spacer(Modifier.height(bottomPad))
                 },
             )
-            // nanoMuse: the back control floats in the bar band, above the page, so
-            // rows scroll behind it and the haze blurs them.
+            // Keep the status bar and title readable, then fade into the same canvas.
+            // This is drawn above the list and below the back disc, without clipping rows.
+            if (lift > 0f) {
+                Box(
+                    Modifier.fillMaxWidth().height(topPad + 20.dp)
+                        .background(
+                            androidx.compose.ui.graphics.Brush.verticalGradient(
+                                0f to canvas.copy(alpha = lift),
+                                0.57f to canvas.copy(alpha = 0.96f * lift),
+                                0.79f to canvas.copy(alpha = 0.52f * lift),
+                                1f to Color.Transparent,
+                            ),
+                        ),
+                )
+            }
             if (onBack != null && navigation == null) {
                 io.github.nanomuse.ui.muse.MuseBackDisc(
                     onClick = onBack,
-                    hazeState = hazeState,
+                    hazeState = hazeState.takeIf { scrollable },
                     modifier = Modifier
                         .align(androidx.compose.ui.Alignment.TopStart)
                         .padding(start = 16.dp, top = (topPad - 50.dp).coerceAtLeast(0.dp))

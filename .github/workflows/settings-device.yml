@@ -1,0 +1,60 @@
+name: Settings on Android device
+on: workflow_dispatch
+permissions:
+  contents: read
+jobs:
+  device:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          submodules: recursive
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880
+        with:
+          distribution: temurin
+          java-version: '21'
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5
+        with:
+          go-version: '1.26'
+          cache-dependency-path: android/deps/rclone-mobile/go.sum
+      - uses: android-actions/setup-android@be39fa834029ff78f1a44aa3bb0819b8fc2bd8fd
+        with:
+          packages: platforms;android-36 build-tools;35.0.0 cmake;3.22.1 ndk;27.2.12479018 emulator system-images;android-35;google_apis;x86_64
+      - uses: gradle/actions/setup-gradle@8da46b539cd8fe6ab27ca75128919a18d757604c
+      - name: Build actual app for the x86_64 emulator
+        run: |
+          export ANDROID_NDK_HOME="$ANDROID_HOME/ndk/27.2.12479018"
+          export PATH="$(go env GOPATH)/bin:$PATH"
+          go install golang.org/x/mobile/cmd/gomobile@latest
+          go install golang.org/x/mobile/cmd/gobind@latest
+          gomobile init
+          (cd android && bash deps/build_rclone_android.sh)
+          mkdir -p android/src/android/app/libs
+          cp android/deps/build/rclone/rclone.aar android/src/android/app/libs/
+          cd android/src/android
+          ./gradlew :app:assembleDebug -Pnm.abi=x86_64 --console=plain --no-daemon
+      - name: Launch app and capture the live settings route
+        run: |
+          sudo chmod a+rw /dev/kvm
+          echo no | avdmanager create avd -n visual -k 'system-images;android-35;google_apis;x86_64' --force
+          emulator -avd visual -no-window -no-audio -no-snapshot -gpu swiftshader_indirect -no-boot-anim > /tmp/settings-emulator.log 2>&1 &
+          timeout 300 adb wait-for-device
+          timeout 300 bash -c 'until [[ $(adb shell getprop sys.boot_completed) == 1 ]]; do sleep 3; done'
+          adb shell input keyevent 82
+          adb shell wm size 1080x2340
+          adb shell wm density 420
+          adb install android/src/android/app/build/outputs/apk/debug/app-debug.apk
+          python3 scripts/android/capture-settings.py
+      - name: Diagnostics
+        if: failure()
+        run: |
+          if [ -f /tmp/settings-emulator.log ]; then tail -80 /tmp/settings-emulator.log; fi
+          timeout 20 adb logcat -d -t 350 || true
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        if: always()
+        with:
+          name: live-settings
+          path: settings-device-output/
+          if-no-files-found: ignore
+          retention-days: 14

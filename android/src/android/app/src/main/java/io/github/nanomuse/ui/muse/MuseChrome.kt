@@ -81,6 +81,8 @@ fun MuseTopAppBar(
     scrolled: Boolean = false,
     /** The scrolling content's haze state, so the disc can frost what passes beneath it. */
     hazeState: HazeState? = null,
+    /** The settings scaffold paints its own fade behind this title. */
+    transparent: Boolean = false,
 ) {
     // Muse's bar is flush at rest and lifts the moment content passes under it.
     val lift by androidx.compose.animation.core.animateFloatAsState(
@@ -91,12 +93,8 @@ fun MuseTopAppBar(
     Box(
         modifier = modifier
             .fillMaxWidth()
-            // nanoMuse: the bar paints Muse's canvas instead of letting the
-            // scrolling page show through it. His reference has a clean bar with
-            // the content cut at its edge, not content fading out under a
-            // translucent strip.
             .background(
-                androidx.compose.ui.graphics.lerp(
+                if (transparent) Color.Transparent else androidx.compose.ui.graphics.lerp(
                     MuseTones.canvas,
                     MuseTones.surface,
                     lift * 0.75f,
@@ -142,7 +140,7 @@ fun MuseTopAppBar(
         )
         // nanoMuse: the lift — a short shadow under the bar, only while content
         // is passing beneath it. No blur band, no scrim over the page.
-        if (lift > 0.01f) {
+        if (!transparent && lift > 0.01f) {
             Box(
                 modifier = Modifier
                     .align(Alignment.BottomCenter)
@@ -383,7 +381,7 @@ fun MuseBackDisc(
     ) {
         androidx.compose.material3.Icon(
             imageVector = io.github.nanomuse.ui.icons.NmIcons.ArrowBack,
-            contentDescription = "Back",
+            contentDescription = androidx.compose.ui.res.stringResource(com.openminis.app.R.string.settings_back),
             modifier = Modifier.size(20.dp),
             tint = MaterialTheme.colorScheme.onSurface,
         )
