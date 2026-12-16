@@ -189,5 +189,3 @@ internal fun TypingIndicator() {
         }
     }
 }
-    }
-}
