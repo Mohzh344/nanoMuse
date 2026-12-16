@@ -1,14 +1,19 @@
 package io.github.nanomuse.ui.chat
 
 import androidx.annotation.StringRes
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.Icon
 import androidx.compose.material3.LocalContentColor
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.res.stringResource
@@ -49,6 +54,7 @@ internal fun NmConversationMenuRow(
     DropdownMenuItem(
         enabled = enabled,
         onClick = onClick,
+        contentPadding = PaddingValues(horizontal = 14.dp),
         text = {
             Column {
                 Text(
@@ -67,12 +73,20 @@ internal fun NmConversationMenuRow(
             }
         },
         leadingIcon = {
-            Icon(
-                action.icon,
-                contentDescription = null,
-                modifier = Modifier.size(24.dp),
-                tint = if (action == NmConversationAction.Clear) MaterialTheme.colorScheme.error else LocalContentColor.current,
-            )
+            val danger = action == NmConversationAction.Clear
+            val fill = if (danger) MaterialTheme.colorScheme.error.copy(alpha = 0.14f)
+                else MaterialTheme.colorScheme.onSurface.copy(alpha = 0.10f)
+            Box(
+                Modifier.size(34.dp).background(fill, CircleShape),
+                contentAlignment = Alignment.Center,
+            ) {
+                Icon(
+                    action.icon,
+                    contentDescription = null,
+                    modifier = Modifier.size(24.dp),
+                    tint = if (danger) MaterialTheme.colorScheme.error else LocalContentColor.current,
+                )
+            }
         },
         trailingIcon = trailingIcon,
     )

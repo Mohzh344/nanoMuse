@@ -1,5 +1,7 @@
 name: Settings on Android device
-on: workflow_dispatch
+on:
+  workflow_dispatch:
+  workflow_call:
 permissions:
   contents: read
 jobs:

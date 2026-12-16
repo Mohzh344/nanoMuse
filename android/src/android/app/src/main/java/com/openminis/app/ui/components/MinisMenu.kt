@@ -105,6 +105,7 @@ fun MinisMenu(
     // menu. Vertical placement still goes below the anchor with auto-flip
     // above when there's no room.
     alignEnd: Boolean = false,
+    maxWidth: Dp = 280.dp,
     content: @Composable ColumnScope.() -> Unit,
 ) {
     // [T-android-minis-menu-ios26-anim] BOTH branches (default left-anchored and
@@ -174,6 +175,7 @@ fun MinisMenu(
             MinisMenuCard(
                 modifier = modifier,
                 minWidth = minWidth,
+                maxWidth = maxWidth,
                 shape = shape,
                 containerColor = containerColor,
                 tonalElevation = tonalElevation,
@@ -243,12 +245,13 @@ fun MinisMenuCard(
     tonalElevation: Dp = 3.dp,
     shadowElevation: Dp = 24.dp,
     border: BorderStroke? = null,
+    maxWidth: Dp = 280.dp,
     content: @Composable ColumnScope.() -> Unit,
 ) {
     Surface(
         modifier = modifier
             .width(IntrinsicSize.Max)
-            .widthIn(min = minWidth, max = 280.dp)
+            .widthIn(min = minWidth, max = maxWidth)
             .shadow(
                 elevation = shadowElevation,
                 shape = shape,

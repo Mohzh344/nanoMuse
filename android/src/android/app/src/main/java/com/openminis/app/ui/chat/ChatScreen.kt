@@ -2965,7 +2965,11 @@ fun ChatScreen(
                         MinisMenu(
                             expanded = showChatMenu,
                             onDismissRequest = { showChatMenu = false },
+                            minWidth = 300.dp,
+                            maxWidth = 300.dp,
+                            border = androidx.compose.foundation.BorderStroke(0.5.dp, io.github.nanomuse.ui.home.MuseTones.hairline),
                         ) {
+                            Spacer(Modifier.height(6.dp))
                             // nanoMuse: both layouts use this menu and the same local protection policy.
                             io.github.nanomuse.ui.guard.SessionAccessMenuItem(nmDisplayedSessionId,
                                 persistSessionId = { viewModel.ensureSessionForProtection() }) { showChatMenu = false }
@@ -3225,6 +3229,7 @@ fun ChatScreen(
                                     },
                                 )
                             }
+                            Spacer(Modifier.height(6.dp))
                         }
                     }
                 },

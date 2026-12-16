@@ -578,7 +578,12 @@ class NmRenderTest {
     @Composable
     private fun ChatActionMenu() {
         Box(Modifier.fillMaxSize().padding(12.dp), contentAlignment = Alignment.Center) {
-            MinisMenuCard(minWidth = 248.dp) {
+            MinisMenuCard(
+                minWidth = 300.dp,
+                maxWidth = 300.dp,
+                border = androidx.compose.foundation.BorderStroke(0.5.dp, MuseTones.hairline),
+            ) {
+                Spacer(Modifier.height(6.dp))
                 panelGroups.forEachIndexed { index, group ->
                     if (index > 0) MinisMenuDivider()
                     for (action in group) {
@@ -595,6 +600,7 @@ class NmRenderTest {
                         )
                     }
                 }
+                Spacer(Modifier.height(6.dp))
             }
         }
     }
