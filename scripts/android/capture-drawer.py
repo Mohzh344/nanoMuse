@@ -121,11 +121,21 @@ def screen_px():
 
 
 def strings(folder, *names):
-    root = ET.parse(RES / folder / "strings.xml").getroot()
+    """nanoMuse's own strings live in nm_strings.xml; the rest in strings.xml."""
     out = {}
-    for name in names:
-        node = root.find(f"string[@name='{name}']")
-        out[name] = node.text if node is not None else None
+    for fname in ("strings.xml", "nm_strings.xml"):
+        path = RES / folder / fname
+        if not path.exists():
+            continue
+        root = ET.parse(path).getroot()
+        for name in names:
+            if out.get(name):
+                continue
+            node = root.find(f"string[@name='{name}']")
+            if node is not None and node.text:
+                out[name] = node.text
+    missing = [n for n in names if not out.get(n)]
+    assert not missing, f"Missing strings in {folder}: {missing}"
     return out
 
 

@@ -14,7 +14,7 @@ from pathlib import Path
 PKG = "io.github.nanomuse.app"
 OUT = Path("panel-device-output")
 DUMP = "/sdcard/panel-inspect.xml"
-PREVIEW = "/sdcard/panel-preview.png"
+PREVIEW = "/data/user/0/io.github.nanomuse.app/files/panel-preview.png"
 OUT.mkdir(exist_ok=True)
 
 STEPS = {
@@ -76,8 +76,12 @@ for lang in ("en", "ar"):
     adb("shell", "am", "start", "-W", "-a", "android.settings.SETTINGS")
     time.sleep(3)
     png = adb("exec-out", "screencap", "-p")
-    adb("shell", "sh", "-c", f"cat > {PREVIEW}", data=png)
-    print(f"{lang}: preview {len(png)} bytes pushed", flush=True)
+    # Into the app's own files dir, where a debuggable app can read it without storage
+    # permissions: the panel decodes this as the mirrored screen.
+    adb("shell", "run-as", PKG, "mkdir", "-p", "files")
+    adb("shell", "run-as", PKG, "sh", "-c", "cat > files/panel-preview.png", data=png)
+    preview = f"/data/user/0/{PKG}/files/panel-preview.png"
+    print(f"{lang}: preview {len(png)} bytes written to {preview}", flush=True)
 
     for mode in ("live", "done"):
         show(mode, STEPS[lang])
