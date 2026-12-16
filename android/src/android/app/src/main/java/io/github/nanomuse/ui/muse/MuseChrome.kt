@@ -178,10 +178,12 @@ fun MuseDisc(
     // button, and 44dp is also the platform's comfortable target.
     // The real thing: the content scrolling under the disc is blurred behind it,
     // then a translucent face and a hairline sit on top.
+    // Read the tones here: the haze block is not a composable scope.
+    val face = MuseTones.surface
     val hazeModifier: Modifier = if (hazeState != null) {
         Modifier.hazeEffect(state = hazeState) {
             style = HazeStyle(
-                backgroundColor = MuseTones.surface.copy(alpha = 0.55f),
+                backgroundColor = face.copy(alpha = 0.55f),
                 blurRadius = 18.dp,
                 noiseFactor = 0.06f,
                 tints = emptyList(),
@@ -196,7 +198,7 @@ fun MuseDisc(
             .clip(CircleShape)
             .then(hazeModifier),
         shape = CircleShape,
-        color = MuseTones.surface.copy(alpha = 0.94f),
+        color = face.copy(alpha = 0.94f),
         contentColor = MaterialTheme.colorScheme.onSurface,
         tonalElevation = 6.dp,
         shadowElevation = 12.dp,
