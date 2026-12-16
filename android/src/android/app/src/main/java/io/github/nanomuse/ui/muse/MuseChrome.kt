@@ -18,6 +18,7 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
@@ -160,12 +161,10 @@ fun MuseTopAppBar(
     }
 }
 
-/**
- * The white disc Muse puts under a bar glyph. The slot is a Material `IconButton` on upstream
- * screens (48dp touch target); the disc clips its ripple to 40dp and stays tappable.
- */
+/** A circular composited face over a separate unclipped shadow. */
 @Composable
 fun MuseDisc(
+    onClick: () -> Unit,
     modifier: Modifier = Modifier,
     hazeState: HazeState? = null,
     content: @Composable () -> Unit,
@@ -225,7 +224,13 @@ fun MuseDisc(
             tonalElevation = 6.dp,
             border = androidx.compose.foundation.BorderStroke(0.75.dp, MuseTones.hairline),
         ) {
-            Box(contentAlignment = Alignment.Center) {
+            // Put the press indication inside the face's clip, not on the
+            // outer layout that also owns the shadow and placement padding.
+            Box(
+                modifier = Modifier.fillMaxSize().clip(CircleShape)
+                    .clickable(role = androidx.compose.ui.semantics.Role.Button, onClick = onClick),
+                contentAlignment = Alignment.Center,
+            ) {
                 CompositionLocalProvider(LocalContentColor provides MaterialTheme.colorScheme.onSurface) {
                     content()
                 }
@@ -376,7 +381,8 @@ fun MuseBackDisc(
     modifier: Modifier = Modifier,
 ) {
     MuseDisc(
-        modifier = modifier.clickable(onClick = onClick),
+        onClick = onClick,
+        modifier = modifier,
         hazeState = hazeState,
     ) {
         androidx.compose.material3.Icon(
