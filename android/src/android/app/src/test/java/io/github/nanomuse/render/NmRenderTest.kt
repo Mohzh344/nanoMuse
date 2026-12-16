@@ -1,5 +1,6 @@
 package io.github.nanomuse.render
 
+import io.github.nanomuse.ui.icons.NmIcons
 import androidx.compose.ui.zIndex
 import dev.chrisbanes.haze.hazeSource
 import androidx.compose.foundation.verticalScroll
