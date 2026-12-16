@@ -1,5 +1,6 @@
 package com.openminis.app.ui.settings
 
+import androidx.compose.ui.zIndex
 import dev.chrisbanes.haze.hazeSource
 import dev.chrisbanes.haze.rememberHazeState
 import io.github.nanomuse.ui.icons.NmIcons
@@ -118,11 +119,12 @@ fun SettingsScaffold(
             // is placed as-is, without the disc.
             io.github.nanomuse.ui.muse.MuseTopAppBar(
                 title = titleSlot,
-                navigationIcon = if (navigation != null || onBack != null) navigationSlot else null,
-                disc = navigation == null,
+                // nanoMuse: only a custom text action (Cancel) stays in the bar; the
+                // back control floats over the page below.
+                navigationIcon = if (navigation != null) navigationSlot else null,
+                disc = false,
                 actions = { actions?.invoke() },
                 scrolled = pageScroll.value > 0,
-                hazeState = hazeState,
             )
         },
         floatingActionButton = { floatingActionButton?.invoke() },
@@ -138,14 +140,28 @@ fun SettingsScaffold(
             .fillMaxSize()
             .padding(padding)
             .imePadding()
-        Column(
-            modifier = if (scrollable) {
-                baseMod.verticalScroll(pageScroll).hazeSource(hazeState)
-            } else {
-                baseMod
-            },
-            content = content,
-        )
+        Box(Modifier.fillMaxSize().padding(padding)) {
+            Column(
+                modifier = if (scrollable) {
+                    Modifier.fillMaxSize().imePadding().verticalScroll(pageScroll).hazeSource(hazeState)
+                } else {
+                    Modifier.fillMaxSize().imePadding()
+                },
+                content = content,
+            )
+            // nanoMuse: the back control floats above the page, offset from the top
+            // edge, so rows scroll behind it and the haze blurs them.
+            if (onBack != null && navigation == null) {
+                io.github.nanomuse.ui.muse.MuseBackDisc(
+                    onClick = onBack,
+                    hazeState = hazeState,
+                    modifier = Modifier
+                        .align(androidx.compose.ui.Alignment.TopStart)
+                        .padding(start = 12.dp, top = 10.dp)
+                        .zIndex(2f),
+                )
+            }
+        }
     }
 }
 

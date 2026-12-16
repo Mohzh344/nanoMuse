@@ -124,20 +124,12 @@ fun MuseTopAppBar(
                 Box(contentAlignment = Alignment.Center) { title() }
             }
         }
-        if (navigationIcon != null) {
-            Box(
-                modifier = Modifier
-                    .align(Alignment.CenterStart)
-                    .padding(start = if (disc) 12.dp else 0.dp)
-                    // nanoMuse: the disc hangs below the bar so it floats over the
-                    // page, which is what makes a frosted backdrop possible.
-                    .offset(y = if (disc && hazeState != null) 20.dp else 0.dp),
-            ) {
-                if (disc) {
-                    MuseDisc(hazeState = hazeState) { navigationIcon() }
-                } else {
-                    navigationIcon()
-                }
+        // nanoMuse: a text action (Cancel) still sits in the bar. The back control
+        // does NOT live here any more — it is an overlay above the scrolling
+        // content (see MuseBackDisc), so rows pass behind it.
+        if (navigationIcon != null && !disc) {
+            Box(modifier = Modifier.align(Alignment.CenterStart)) {
+                navigationIcon()
             }
         }
         Row(
@@ -346,3 +338,29 @@ fun MuseSectionLabel(text: String, modifier: Modifier = Modifier) {
 /** Vertical rhythm between cards on a Muse page. */
 @Composable
 fun MuseGap(height: Dp = 12.dp) = Spacer(Modifier.height(height))
+
+
+/**
+ * nanoMuse: the floating back control. It is drawn as an overlay above the
+ * scrolling content — never inside the header — so a list physically passes
+ * behind it: haze blurs what is underneath, the shadow falls on the page, and a
+ * hairline keeps the edge crisp in both directions.
+ */
+@Composable
+fun MuseBackDisc(
+    onClick: () -> Unit,
+    hazeState: dev.chrisbanes.haze.HazeState? = null,
+    modifier: Modifier = Modifier,
+) {
+    MuseDisc(
+        modifier = modifier.clickable(onClick = onClick),
+        hazeState = hazeState,
+    ) {
+        androidx.compose.material3.Icon(
+            imageVector = io.github.nanomuse.ui.icons.NmIcons.ArrowBack,
+            contentDescription = "Back",
+            modifier = Modifier.size(20.dp),
+            tint = MaterialTheme.colorScheme.onSurface,
+        )
+    }
+}
