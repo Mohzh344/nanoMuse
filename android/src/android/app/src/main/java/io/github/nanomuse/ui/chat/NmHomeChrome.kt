@@ -94,11 +94,13 @@ fun NmAssistantBubble(
     Box(modifier = Modifier.fillMaxWidth().padding(vertical = 2.dp), contentAlignment = Alignment.TopStart) {
         Box(
             modifier = Modifier
-                .widthIn(max = 340.dp)
-                .clip(RoundedCornerShape(20.dp))
-                // The assistant's pill: a touch off the canvas, both themes.
+                // nanoMuse: his reference — the assistant's bubble gets the same
+                // generous radius and padding as the person's, and a wider cap so
+                // a paragraph fills the measure instead of wrapping early.
+                .widthIn(max = 420.dp)
+                .clip(RoundedCornerShape(22.dp))
                 .background(ChatColors.assistantBubble)
-                .padding(horizontal = 14.dp, vertical = 10.dp),
+                .padding(horizontal = 16.dp, vertical = 12.dp),
         ) {
             content()
         }
