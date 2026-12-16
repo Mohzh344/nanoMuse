@@ -56,7 +56,7 @@
     <string name="check_update_downloading">جاري التنزيل… %1$d%%</string>
     <string name="check_update_download_failed">فشل التنزيل: %1$s</string>
     <string name="check_update_install_perm_required">السحنات بالتثبيت من هذا التطبيق للمتابعة.</string>
-    <string name="check_update_install_launch_failed">فشل تشغيل مثبت الحزم. تحقق من إذن \\"تثبيت التطبيقات غير المعروفة\\" أو افتح ملف APK المنزّل يدويًا.</string>
+    <string name="check_update_install_launch_failed">فشل تشغيل مثبت الحزم. تحقق من إذن \"تثبيت التطبيقات غير المعروفة\" أو افتح ملف APK المنزّل يدويًا.</string>
     <string name="check_update_install_hint">نصيحة: إذا لم يُعطِ التثبيت أي استجابة، فقد يكون التوقيع غير متطابق — قم بإلغاء تثبيت الإصدار السابق أولاً ثم قم بالتنزيل مرة أخرى.</string>
     <string name="check_update_open_install_settings">فتح الإعدادات</string>
 
@@ -83,7 +83,7 @@
 
     <!-- T46: Session-list search bar -->
     <string name="search_chats_placeholder">البحث في المحادثات...</string>
-    <string name="search_no_results">لا توجد نتائج لـ \\"%1$s\\"</string>
+    <string name="search_no_results">لا توجد نتائج لـ \"%1$s\"</string>
 
     <!-- T14: Per-tool stop button (rendered on RUNNING/STREAMING tool cards) -->
     <string name="stop_tool">إيقاف الأداة</string>
@@ -104,7 +104,7 @@
     <string name="bg_overlay_nudge_channel_name">إذن تراكب الخلفية</string>
     <string name="bg_overlay_nudge_channel_description">يُذكّرك بمنح إذن التراكب للنظام حتى يظهر تراكب مهام الخلفية.</string>
     <string name="bg_overlay_nudge_title">تمكين تراكب الخلفية</string>
-    <string name="bg_overlay_nudge_body">امنح إذن \\"العرض فوق التطبيقات الأخرى\\" للسماح لـ nanoMuse بإظهار الأداة الحالية أثناء التبديل إلى تطبيق آخر. انقر لفتح شاشة الأذونات.</string>
+    <string name="bg_overlay_nudge_body">امنح إذن \"العرض فوق التطبيقات الأخرى\" للسماح لـ nanoMuse بإظهار الأداة الحالية أثناء التبديل إلى تطبيق آخر. انقر لفتح شاشة الأذونات.</string>
     <!-- T-android-overlay-reply-status-34599 — manual-dismiss button on the floating overlay -->
     <string name="overlay_dismiss">تخطي</string>
     <!-- T-android-overlay-finalize item 3 — completion fallback labels -->
@@ -366,7 +366,7 @@
     <string name="session_mcps_empty_title">لا توجد خوادم MCP</string>
     <string name="session_mcps_empty_subtitle">إضافة خوادم من الإعدادات ← تكاملات MCP.</string>
     <string name="skills_search_placeholder">البحث في المهارات</string>
-    <string name="skills_search_no_match">لا توجد مهارات تطابق \\"%1$s\\".</string>
+    <string name="skills_search_no_match">لا توجد مهارات تطابق \"%1$s\".</string>
     <string name="speech_lang_picker_title">لغة الصوت</string>
     <string name="speech_lang_picker_empty">لا توجد لغات متاحة من أداة التعرف النشطة.</string>
     <string name="speech_lang_picker_selected">المحدد</string>
@@ -437,7 +437,7 @@
     <!-- T172 — sandbox / sessions / browser / terminal i18n -->
     <string name="filebrowser_title">الملفات</string>
     <string name="filebrowser_empty_folder">مجلد فارغ</string>
-    <string name="filebrowser_delete_title">حذف \\"%1$s\\"؟</string>
+    <string name="filebrowser_delete_title">حذف \"%1$s\"؟</string>
     <string name="filebrowser_delete_message">لا يمكن التراجع عن هذا الإجراء.</string>
     <string name="filebrowser_error_title">خطأ</string>
     <string name="filebrowser_sort_action">فرز</string>
@@ -592,7 +592,7 @@
     <string name="browser_settings_minutes_label">الدقائق</string>
     <string name="browser_settings_cookies_title">ملفات تعريف الارتباط وبيانات الموقع</string>
     <string name="browser_settings_filter_by_domain">تصفية حسب النطاق</string>
-    <string name="browser_settings_no_domains_match">لا توجد نطاقات تطابق \\"%1$s\\"</string>
+    <string name="browser_settings_no_domains_match">لا توجد نطاقات تطابق \"%1$s\"</string>
     <string name="browser_settings_cookies_stored">يتم تخزين ملفات تعريف الارتباط على هذا الجهاز</string>
     <string name="browser_settings_no_cookies">لا توجد ملفات تعريف ارتباط مخزنة</string>
     <string name="browser_settings_clear_cookies_for">مسح ملفات تعريف الارتباط لـ %1$s</string>
@@ -670,7 +670,7 @@
     <string name="appearance_theme_light">فاتح</string>
     <string name="appearance_theme_dark">داكن</string>
     <string name="appearance_section_launch">بدء الجلسة</string>
-    <string name="appearance_launch_footer">اختر ما يتم عرضه عند بدء التطبيق. يفتح \\"تلقائي\\" دردشة جديدة إذا كانت الجلسة الأخيرة أقدم من 15 دقيقة.</string>
+    <string name="appearance_launch_footer">اختر ما يتم عرضه عند بدء التطبيق. يفتح \"تلقائي\" دردشة جديدة إذا كانت الجلسة الأخيرة أقدم من 15 دقيقة.</string>
     <string name="appearance_launch_auto">تلقائي</string>
     <string name="appearance_launch_last">الجلسة الأخيرة</string>
     <string name="appearance_launch_new">دردشة جديدة</string>
@@ -709,7 +709,7 @@
     <string name="appearance_font_app_base">أساس التطبيق</string>
     <string name="appearance_font_reset">إعادة تعيين إلى الافتراضي</string>
     <string name="appearance_section_language">اللغة</string>
-    <string name="appearance_language_footer">تجاوز لغة العرض لهذا التطبيق. خيار \\"النظام\\" يتبع لغة جهازك.</string>
+    <string name="appearance_language_footer">تجاوز لغة العرض لهذا التطبيق. خيار \"النظام\" يتبع لغة جهازك.</string>
     <!-- T-android-dynamic-app-icon: launcher-icon picker section. -->
     <string name="appearance_section_app_icon">أيقونة التطبيق</string>
     <string name="appearance_app_icon_footer">تغيير أيقونة المشغل. قد تستغرق أيقونة الشاشة الرئيسية بضع ثوانٍ ليتم تحديثها بعد النقر.</string>
@@ -894,13 +894,13 @@
     <string name="skill_import_url_instruction">أدخل عنوان URL الخاص بملف SKILL.md (روابط GitHub مدعومة).</string>
     <string name="skill_import_url_label">URL</string>
     <string name="skill_import_url_placeholder">github.com/user/repo/blob/main/SKILL.md</string>
-    <string name="skill_import_paste_instruction">ألصق محتويات ملف SKILL.md. يجب أن يتضمن ترويسة YAML تحتوي على حقل \\'name\\'.</string>
+    <string name="skill_import_paste_instruction">ألصق محتويات ملف SKILL.md. يجب أن يتضمن ترويسة YAML تحتوي على حقل \'name\'.</string>
     <string name="skill_import_paste_label">محتوى SKILL.md</string>
     <string name="skill_import_file_instruction">اختر ملف .md أو .zip أو .skill من جهازك.</string>
     <string name="skill_import_file_button">اختيار ملف</string>
     <string name="skill_import_error_no_url">أدخل عنوان URL</string>
     <string name="skill_import_error_invalid">ملف SKILL.md غير صالح أو أن المهارة موجودة مسبقاً</string>
-    <string name="skill_import_error_format">ملف SKILL.md غير صالح. تأكد من وجود ترويسة YAML مع حقل \\'name:\\'.</string>
+    <string name="skill_import_error_format">ملف SKILL.md غير صالح. تأكد من وجود ترويسة YAML مع حقل \'name:\'.</string>
     <string name="skill_import_in_progress">جاري الاستيراد...</string>
     <string name="skill_import_submit">استيراد</string>
     <string name="skill_detail_label_name">الاسم</string>
@@ -923,7 +923,7 @@
     <string name="skill_file_edit">تعديل</string>
     <string name="skill_detail_status_reading">جاري قراءة الملف...</string>
     <string name="skill_detail_error_empty">الملف فارغ أو غير قابل للقراءة</string>
-    <string name="skill_detail_error_invalid">ليس ملف SKILL.md صالحاً (ترويسة \\'name:\\' مفقودة)</string>
+    <string name="skill_detail_error_invalid">ليس ملف SKILL.md صالحاً (ترويسة \'name:\' مفقودة)</string>
     <string name="skill_detail_error_update_failed">فشل التحديث</string>
     <string name="skill_detail_status_downloading">جاري التنزيل...</string>
     <string name="skill_detail_status_rescanning">جاري إعادة الفحص...</string>
@@ -1033,7 +1033,7 @@
     <string name="share_provider_json_message">يبدو ملف JSON هذا كأنه مزود مصدّر. ماذا تريد أن تفعل؟</string>
     <string name="share_provider_json_import">استيراد مزود</string>
     <string name="share_provider_json_attach">إضافة كمرفق دردشة</string>
-    <string name="share_provider_json_imported">تم استيراد المزود \\"%1$s\\"</string>
+    <string name="share_provider_json_imported">تم استيراد المزود \"%1$s\"</string>
     <string name="share_provider_json_import_failed">ملف إعدادات المزود غير صالح</string>
     <string name="share_open_app_failed">تم حفظ المحتوى. تعذر فتح nanoMuse تلقائياً - يرجى فتح التطبيق للمتابعة.</string>
     <string name="provider_list_api_key">مفتاح API</string>
@@ -1080,7 +1080,7 @@
     <string name="add_provider_credential">بيانات الاعتماد</string>
     <string name="add_provider_your_key_is_stored_securely_in_encrypted">يتم تخزين مفتاحك بشكل آمن في التخزين المشفر ولا يغادر الجهاز أبداً.</string>
     <string name="add_provider_endpoint">نقطة النهاية</string>
-    <string name="add_provider_endpoint_anthropic_hint">استخدم نقطة نهاية Anthropic الرسمية كما هي. بالنسبة للخدمات الخارجية المتوافقة مع Anthropic (مثل Mimo)، قد يحتاج عنوان URL الأساسي إلى لاحقة مسار مثل \\"/anthropic\\" — تحقق من وثائق المزود الخاص بك. يتم استخدام عنوان URL حرفياً مع إضافة \\"/v1/messages\\" إليه.</string>
+    <string name="add_provider_endpoint_anthropic_hint">استخدم نقطة نهاية Anthropic الرسمية كما هي. بالنسبة للخدمات الخارجية المتوافقة مع Anthropic (مثل Mimo)، قد يحتاج عنوان URL الأساسي إلى لاحقة مسار مثل \"/anthropic\" — تحقق من وثائق المزود الخاص بك. يتم استخدام عنوان URL حرفياً مع إضافة \"/v1/messages\" إليه.</string>
     <string name="add_provider_custom_api_base_optional">عنوان API Base المخصص (اختياري)</string>
     <string name="add_provider_authentication">المصادقة</string>
     <string name="add_provider_sign_in_succeeded_the_token_is_stored_in">تم تسجيل الدخول بنجاح. يتم تخزين الرمز في وحدة التخزين المشفرة. اضغط على حفظ لإضافة المزود.</string>
@@ -1202,12 +1202,12 @@
     <string name="add_provider_subtitle_openrouter">يجمع بين GPT و Claude و Gemini و Llama وغيرها من النماذج الرئيسية</string>
     <string name="add_provider_subtitle_xai">يعمل مع سلسلة نماذج Grok</string>
     <string name="add_provider_configure_provider">تكوين %1$s</string>
-    <string name="add_provider_auto_append_v1_quoted">إلحاق \\"/v1\\" تلقائياً</string>
+    <string name="add_provider_auto_append_v1_quoted">إلحاق \"/v1\" تلقائياً</string>
     <string name="add_models_to_group_add_count">إضافة (%1$d)</string>
     <string name="provider_detail_https_api_example_placeholder">https://api.example.com</string>
     <string name="provider_detail_models_count_header">النماذج (%1$d)</string>
-    <string name="provider_detail_delete_provider_confirm">هل أنت متأكد من رغبتك في حذف \\"%1$s\\"؟ لا يمكن التراجع عن هذا الإجراء.</string>
-    <string name="provider_detail_delete_model_confirm">هل أنت متأكد من رغبتك في حذف \\"%1$s\\"؟ لا يمكن التراجع عن هذا الإجراء.</string>
+    <string name="provider_detail_delete_provider_confirm">هل أنت متأكد من رغبتك في حذف \"%1$s\"؟ لا يمكن التراجع عن هذا الإجراء.</string>
+    <string name="provider_detail_delete_model_confirm">هل أنت متأكد من رغبتك في حذف \"%1$s\"؟ لا يمكن التراجع عن هذا الإجراء.</string>
     <string name="agent_loop_models_model_count_singular">نموذج واحد</string>
     <string name="agent_loop_models_model_count_plural">%1$d نماذج</string>
     <string name="model_group_detail_models_header_count">النماذج (%1$d)</string>
@@ -1215,9 +1215,9 @@
          summary row when every member belongs to a currently-disabled
          provider — clarifies why the group appears empty in chat. -->
     <string name="model_group_no_usable_models_badge">لا توجد نماذج قابلة للاستخدام</string>
-    <string name="model_group_detail_remove_named_model_confirm">إزالة \\"%1$s\\" من المجموعة؟</string>
+    <string name="model_group_detail_remove_named_model_confirm">إزالة \"%1$s\" من المجموعة؟</string>
     <string name="model_group_detail_remove_this_model_fallback">هذا النموذج</string>
-    <string name="model_group_detail_delete_named_group_confirm">هل أنت متأكد من رغبتك في حذف \\"%1$s\\"؟ لا يمكن التراجع عن هذا.</string>
+    <string name="model_group_detail_delete_named_group_confirm">هل أنت متأكد من رغبتك في حذف \"%1$s\"؟ لا يمكن التراجع عن هذا.</string>
     <string name="provider_list_models_count">%1$d نماذج</string>
 
     <!-- T180-bg-notif — Task Notifications toggle + completion notification
@@ -1546,7 +1546,7 @@
     <string name="mount_folders_title">المجلدات المثبتة</string>
     <string name="mount_folders_info_banner">يتم ربط المجلدات المحددة في /var/minis/mounts/&amp;lt;name&amp;gt;. يمكن تثبيت حتى 10 مجلدات في نفس الوقت.</string>
     <string name="mount_picker_intro_title">اختر مجلداً</string>
-    <string name="mount_picker_intro_message">لا يسمح أندرويد بتثبيت وحدة التخزين الداخلية بالكامل — اختر مجلداً معيناً بداخلها، مثل Documents أو Download.\n\nمنتقي الملفات الذي سيفتح لاحقاً يتبع للنظام. إذا ظهر في مجلد ما رسالة \u201ccan\u2019t use this folder\u201d، فانتقل إلى أحد مجلداته الفرعية، أو استخدم إيماءة الرجوع في النظام للعودة إلى هنا.</string>
+    <string name="mount_picker_intro_message">لا يسمح أندرويد بتثبيت وحدة التخزين الداخلية بالكامل — اختر مجلداً معيناً بداخلها، مثل Documents أو Download.\n\nمنتقي الملفات الذي سيفتح لاحقاً يتبع للنظام. إذا ظهر في مجلد ما رسالة “can’t use this folder”، فانتقل إلى أحد مجلداته الفرعية، أو استخدم إيماءة الرجوع في النظام للعودة إلى هنا.</string>
     <string name="mount_picker_intro_continue">اختيار المجلد</string>
     <string name="mount_folders_empty_title">لا توجد مجلدات مثبتة</string>
     <string name="mount_folders_empty_subtitle">اضغط على + لاختيار مجلد</string>
@@ -1570,7 +1570,7 @@
     <string name="mount_detail_title">تعديل التثبيت</string>
     <string name="mount_detail_browse_files">استعراض الملفات</string>
     <string name="mount_detail_browse_files_toast">يمكنك الوصول إلى هذا التثبيت من إشارات @ في المحادثة.</string>
-    <string name="mount_detail_name_invalid">يجب ألا يكون اسم التثبيت فارغاً، أو يحتوي على \\'/\\'، أو يكون \\'.\\' أو \\'..\\'</string>
+    <string name="mount_detail_name_invalid">يجب ألا يكون اسم التثبيت فارغاً، أو يحتوي على \'/\'، أو يكون \'.\' أو \'..\'</string>
     <string name="mount_path_unavailable">المسار غير متوفر</string>
     <string name="mount_add_failed">تعذر إضافة التثبيت. قد يكون الاسم مستخدماً أو غير صالح.</string>
 
@@ -1698,12 +1698,12 @@
     <string name="system_permissions_a11y_disabled">معطل — انقر للتفعيل في إعدادات النظام</string>
     <string name="system_permissions_a11y_footer">مطلوب بواسطة android-a11y-cli لقراءة شجرة واجهة المستخدم، حقن الإيماءات، ومراقبة الأحداث. بدون هذا، لا يمكن للوكلاء التحكم في التطبيقات الأخرى. قم بتفعيل المفتاح أسفل nanoMuse في الشاشة التالية.</string>
     <string name="system_permissions_a11y_oem_header">الخدمة تتوقف عن العمل باستمرار؟</string>
-    <string name="system_permissions_a11y_oem_footer">قد يعرض %1$s رسالة \\"فشلت هذه الخدمة\\" ويوقف خدمة إمكانية الوصول في الخلفية. قم بإضافة التطبيق إلى القائمة البيضاء للتشغيل التلقائي وأزل قيود البطارية ليبقى متصلاً.</string>
+    <string name="system_permissions_a11y_oem_footer">قد يعرض %1$s رسالة \"فشلت هذه الخدمة\" ويوقف خدمة إمكانية الوصول في الخلفية. قم بإضافة التطبيق إلى القائمة البيضاء للتشغيل التلقائي وأزل قيود البطارية ليبقى متصلاً.</string>
     <string name="system_permissions_a11y_oem_autostart">الإضافة إلى القائمة البيضاء للتشغيل التلقائي</string>
     <string name="system_permissions_a11y_oem_autostart_sub">افتح مدير التشغيل التلقائي وقم بتفعيل nanoMuse</string>
     <string name="system_permissions_a11y_oem_battery">إزالة قيود الخلفية / البطارية</string>
-    <string name="system_permissions_a11y_oem_battery_sub">اضبط استخدام البطارية على \\"بلا قيود\\"</string>
-    <string name="system_permissions_a11y_restricted_header">المفتاح باهت؟ (\\"إعداد مقيد\\")</string>
+    <string name="system_permissions_a11y_oem_battery_sub">اضبط استخدام البطارية على \"بلا قيود\"</string>
+    <string name="system_permissions_a11y_restricted_header">المفتاح باهت؟ (\"إعداد مقيد\")</string>
     <string name="system_permissions_a11y_restricted_footer">يمنع نظام Android تبديل إمكانية الوصول للتطبيقات المثبتة من ملف APK تم تنزيله. هذه سياسة أمان لنظام التشغيل وليست خطأ في nanoMuse — لا يوجد خطأ في تثبيتك. السماح بالإعدادات المقيدة يعيد تفعيل المفتاح فقط؛ ولا يمنح أي شيء من تلقاء نفسه، ويبقى لك الخيار فيما إذا كنت تريد تشغيل الخدمة أم لا.</string>
     <string name="system_permissions_a11y_restricted_manual">السماح بالإعدادات المقيدة</string>
     <string name="system_permissions_a11y_restricted_manual_sub">معلومات التطبيق ← قائمة ⋮ (أعلى اليمين) ← السماح بالإعدادات المقيدة</string>
@@ -1832,7 +1832,7 @@
     <string name="scheduled_task_save">حفظ</string>
     <string name="scheduled_task_delete">حذف</string>
     <string name="scheduled_task_delete_title">حذف المهمة المجدولة؟</string>
-    <string name="scheduled_task_delete_body">إزالة \\"%1$s\\" من القائمة المجدولة. جلسات المحادثة التي تم إنشاؤها مسبقاً ستبقى.</string>
+    <string name="scheduled_task_delete_body">إزالة \"%1$s\" من القائمة المجدولة. جلسات المحادثة التي تم إنشاؤها مسبقاً ستبقى.</string>
     <string name="scheduled_task_delete_confirm">حذف</string>
     <string name="scheduled_task_run_now_done">اكتملت المهمة</string>
     <string name="scheduled_task_run_now_done_body">تم تشغيل المهمة المجدولة وأنتجت رداً.</string>

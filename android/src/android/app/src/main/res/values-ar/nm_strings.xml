@@ -1176,7 +1176,7 @@
     <string name="nm_models_media_more_sub">اكتب اسم نموذج، أو تعرف على ما يتوقف بدون كل نموذج، أو تحقق مرة أخرى من نماذج الفيديو التي يمكن للمفتاح استخدامها.</string>
     <string name="nm_models_cloud_switch">استخدام نماذج nanoMuse Cloud</string>
     <string name="nm_models_cloud_on_sub">يعد nanoMuse Cloud أحد المصادر للأسطر أدناه؛ وما يتم تشغيله عليه يتم خصمه من رصيدك.</string>
-    <string name="nm_models_cloud_off_sub">متوقف، لا شيء يعمل على nanoMuse Cloud ما لم تنقر على \\"استخدام nanoMuse Cloud هذه المرة\\". تظل مسجلاً الدخول للمزامنة وأجهزتك.</string>
+    <string name="nm_models_cloud_off_sub">متوقف، لا شيء يعمل على nanoMuse Cloud ما لم تنقر على \"استخدام nanoMuse Cloud هذه المرة\". تظل مسجلاً الدخول للمزامنة وأجهزتك.</string>
     <string name="nm_models_cloud_off_refused">أضف مزوداً خاصاً بك أولاً؛ مع إيقاف nanoMuse Cloud، لن يتمكن أي شيء آخر من الرد.</string>
     <string name="nm_chat_no_model">لا يمكن لأي نموذج الرد الآن. اختر واحداً ضمن الإعدادات › النماذج.</string>
     <string name="nm_cloud_provider_no_delete">هذا المزود هو حساب nanoMuse Cloud الخاص بك. قم بإيقاف تشغيله أعلاه للتوقف عن استخدام نماذجه؛ ولتسجيل الخروج، افتح الإعدادات › nanoMuse Cloud.</string>
