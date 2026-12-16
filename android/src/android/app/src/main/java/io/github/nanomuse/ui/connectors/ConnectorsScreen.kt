@@ -310,16 +310,6 @@ internal fun ConnectorRow(connector: Connector, state: Connectors.State, onClick
                 textAlign = labelAlign,
                 modifier = Modifier.fillMaxWidth(),
             )
-            Text(
-                connector.about(),
-                fontSize = 12.5.sp,
-                lineHeight = 17.sp,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-                maxLines = 1,
-                overflow = TextOverflow.Ellipsis,
-                textAlign = labelAlign,
-                modifier = Modifier.fillMaxWidth(),
-            )
         }
         // nanoMuse: Muse puts a plain word at the end of the row, not a chevron,
         // in a fixed slot so every row's action lines up.
