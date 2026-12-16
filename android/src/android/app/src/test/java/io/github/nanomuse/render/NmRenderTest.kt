@@ -61,7 +61,10 @@ import java.util.Locale
  * Output: PNGs under app/build/reports/render/
  */
 @RunWith(RobolectricTestRunner::class)
-@Config(sdk = [34])
+// A plain Application: MinisApp.onCreate wires the sandbox, the relay and the
+// database, none of which a render needs, and it dies in a JVM test on the
+// external files dir being absent.
+@Config(sdk = [34], application = android.app.Application::class)
 class NmRenderTest {
 
     @get:Rule
