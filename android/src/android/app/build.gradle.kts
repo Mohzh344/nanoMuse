@@ -134,6 +134,14 @@ android {
                 // sometimes; a one-line "NullPointerException at File.java:278"
                 // is not enough to fix it from a CI log.
                 it.testLogging { exceptionFormat = org.gradle.api.tasks.testing.logging.TestExceptionFormat.FULL }
+                // nanoMuse: Robolectric fetches its android-all jar from Maven
+                // Central at test time, and a shared CI runner gets 429s there.
+                // The workflow downloads the jar once (with retries) and points
+                // Robolectric at it, offline.
+                System.getenv("NM_ROBOLECTRIC_DIR")?.let { dir ->
+                    it.systemProperty("robolectric.offline", "true")
+                    it.systemProperty("robolectric.dependency.dir", dir)
+                }
             }
         }
     }

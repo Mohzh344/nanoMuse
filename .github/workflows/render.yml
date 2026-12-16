@@ -62,9 +62,28 @@ jobs:
           fi
           ls -l android/src/android/app/libs/rclone.aar
 
+      - name: Robolectric's android-all jar (Maven Central rate-limits runners, so fetch it here with retries)
+        run: |
+          set -euo pipefail
+          JAR=android-all-instrumented-14-robolectric-10818077-i7.jar
+          DIR="$GITHUB_WORKSPACE/robolectric-deps"
+          mkdir -p "$DIR"
+          if [ -s "$DIR/$JAR" ]; then echo "already present"; exit 0; fi
+          for url in "https://repo1.maven.org/maven2" "https://repo.maven.apache.org/maven2"; do
+            for attempt in 1 2 3 4 5 6; do
+              if curl -fsSL --retry 3 -o "$DIR/$JAR" \
+                "$url/org/robolectric/android-all-instrumented/14-robolectric-10818077-i7/$JAR"; then
+                ls -l "$DIR/$JAR"; exit 0
+              fi
+              echo "attempt $attempt failed, waiting"; sleep 15
+            done
+          done
+          echo "could not download the android-all jar" >&2; exit 1
+
       - name: Render
         working-directory: android/src/android
         env:
+          NM_ROBOLECTRIC_DIR: ${{ github.workspace }}/robolectric-deps
           NM_RENDER_OUT: ${{ github.workspace }}/render-out
         run: |
           mkdir -p "$NM_RENDER_OUT"
