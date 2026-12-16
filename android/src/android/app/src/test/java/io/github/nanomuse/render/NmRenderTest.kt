@@ -58,7 +58,7 @@ import java.util.Locale
  * `captureToImage` hands back the pixels.
  *
  * Run: ./gradlew :app:testDebugUnitTest --tests 'io.github.nanomuse.render.*'
- * Output: app/build/reports/render/*.png
+ * Output: PNGs under app/build/reports/render/
  */
 @RunWith(RobolectricTestRunner::class)
 @Config(sdk = [34])
