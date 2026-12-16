@@ -351,16 +351,11 @@ private fun LetterMark(connector: Connector, size: androidx.compose.ui.unit.Dp) 
         val hi = maxOf(la, lb); val lo = minOf(la, lb)
         return (hi + 0.05f) / (lo + 0.05f)
     }
-    var tint = brand
-    var ink = Color.White
-    if (contrast(Color.White, brand) < 3.2f) {
-        // deepen the tile toward its own hue until the white mark reads
-        var k = 0.82f
-        while (k > 0.3f && contrast(Color.White, Color(brand.red * k, brand.green * k, brand.blue * k, 1f)) < 3.2f) k -= 0.08f
-        tint = Color(brand.red * k, brand.green * k, brand.blue * k, 1f)
-        ink = Color.White
-    }
-    if (contrast(ink, tint) < 3.2f) ink = Color(0xFF0A0A0A)
+    // nanoMuse: whichever ink reads better on the brand's own tile wins — white
+    // on dark brands, near-black on light ones (HubSpot, Neon, monday). The tile
+    // keeps the brand colour instead of being greyed down.
+    val tint = brand
+    val ink = if (contrast(Color(0xFF0A0A0A), brand) > contrast(Color.White, brand)) Color(0xFF0A0A0A) else Color.White
     val mark = ConnectorIcons.forId(connector.id)
     Box(
         modifier = Modifier.size(size).clip(RoundedCornerShape(size / 3.4f)).background(tint),
