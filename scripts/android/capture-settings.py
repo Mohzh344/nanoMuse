@@ -71,14 +71,17 @@ def capture_back_press(center, lang):
     # A stationary swipe holds the genuine Android pointer down. Take the
     # screenshot during the gesture, then let the resulting click go back.
     with subprocess.Popen(
-        ["adb", "shell", "input", "swipe", x, y, x, y, "1600"],
+        ["adb", "shell", "input", "swipe", x, y, x, y, "5200"],
         stdout=subprocess.PIPE, stderr=subprocess.PIPE,
     ) as press:
-        time.sleep(0.48)
+        started = time.monotonic()
+        time.sleep(0.42)
         png = adb("exec-out", "screencap", "-p")
-        if press.poll() is not None:
-            raise RuntimeError(f"Back press ended before capture: {lang}")
         (OUT / f"settings-{lang}-pressed.png").write_bytes(png)
+        elapsed = time.monotonic() - started
+        if press.poll() is not None:
+            raise RuntimeError(f"Back press ended before capture: {lang} ({elapsed:.2f}s)")
+        print(f"Captured {lang} back press after {elapsed:.2f}s, pointer still down", flush=True)
         _, stderr = press.communicate(timeout=8)
         if press.returncode:
             raise RuntimeError(f"Press input failed: {lang}: {stderr.decode(errors='replace')}")
