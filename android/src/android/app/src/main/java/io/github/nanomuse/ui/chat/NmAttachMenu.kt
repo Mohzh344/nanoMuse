@@ -44,6 +44,53 @@ data class NmAttachItem(
  * thin icons from the app's single set, tall rows with room to breathe, and the
  * icon on the leading edge so it mirrors in Arabic without special cases.
  */
+/**
+ * The card itself, without the popup, so its shape can be rendered and checked
+ * off-device.
+ */
+@Composable
+fun NmAttachMenuCard(
+    items: List<NmAttachItem>,
+    onPick: (NmAttachItem) -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    Column(
+        modifier = modifier
+            .widthIn(min = 188.dp, max = 232.dp)
+            .shadow(18.dp, RoundedCornerShape(22.dp), clip = false)
+            .clip(RoundedCornerShape(22.dp))
+            .background(MuseTones.surface)
+            .border(0.75.dp, MuseTones.hairline, RoundedCornerShape(22.dp))
+            .padding(vertical = 6.dp),
+        verticalArrangement = Arrangement.spacedBy(2.dp),
+    ) {
+        items.forEach { item ->
+            Row(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .clickable { onPick(item) }
+                    .padding(horizontal = 16.dp, vertical = 11.dp),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                Icon(
+                    imageVector = item.icon,
+                    contentDescription = null,
+                    tint = MaterialTheme.colorScheme.onSurface,
+                    modifier = Modifier.size(18.dp),
+                )
+                Spacer(Modifier.width(12.dp))
+                Text(
+                    text = item.label,
+                    fontFamily = NmType.forText(item.label),
+                    fontSize = 15.5.sp,
+                    lineHeight = 20.sp,
+                    color = MaterialTheme.colorScheme.onSurface,
+                )
+            }
+        }
+    }
+}
+
 @Composable
 fun NmAttachMenu(
     expanded: Boolean,
@@ -59,13 +106,17 @@ fun NmAttachMenu(
         animationSpec = androidx.compose.animation.core.tween(120, easing = androidx.compose.animation.core.FastOutSlowInEasing),
         label = "nm-attach-menu",
     )
-    val maxWidth = minOf(232, LocalConfiguration.current.screenWidthDp - 40).dp
     Popup(
         alignment = Alignment.BottomStart,
         onDismissRequest = onDismiss,
         properties = PopupProperties(focusable = true),
     ) {
-        Column(
+        NmAttachMenuCard(
+            items = items,
+            onPick = { item ->
+                onDismiss()
+                item.onClick()
+            },
             modifier = Modifier
                 .graphicsLayer {
                     alpha = progress
@@ -74,42 +125,7 @@ fun NmAttachMenu(
                     scaleY = sc
                     transformOrigin = androidx.compose.ui.graphics.TransformOrigin(0f, 1f)
                 }
-                .padding(start = 12.dp, bottom = 8.dp)
-                .widthIn(min = 188.dp, max = maxWidth)
-                .shadow(18.dp, RoundedCornerShape(22.dp), clip = false)
-                .clip(RoundedCornerShape(22.dp))
-                .background(MuseTones.surface)
-                .border(0.75.dp, MuseTones.hairline, RoundedCornerShape(22.dp))
-                .padding(vertical = 6.dp),
-            verticalArrangement = Arrangement.spacedBy(2.dp),
-        ) {
-            items.forEach { item ->
-                Row(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .clickable {
-                            onDismiss()
-                            item.onClick()
-                        }
-                        .padding(horizontal = 16.dp, vertical = 11.dp),
-                    verticalAlignment = Alignment.CenterVertically,
-                ) {
-                    Icon(
-                        imageVector = item.icon,
-                        contentDescription = null,
-                        tint = MaterialTheme.colorScheme.onSurface,
-                        modifier = Modifier.size(18.dp),
-                    )
-                    Spacer(Modifier.width(12.dp))
-                    Text(
-                        text = item.label,
-                        fontFamily = NmType.forText(item.label),
-                        fontSize = 15.5.sp,
-                        lineHeight = 20.sp,
-                        color = MaterialTheme.colorScheme.onSurface,
-                    )
-                }
-            }
-        }
+                .padding(start = 12.dp, bottom = 8.dp),
+        )
     }
 }

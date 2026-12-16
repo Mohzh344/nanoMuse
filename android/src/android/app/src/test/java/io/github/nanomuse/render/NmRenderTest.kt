@@ -137,6 +137,21 @@ class NmRenderTest {
     /** Every connector mark on its own tile, six to a row, for a whole-set check. */
     /** A settings-style list scrolled so a row passes under the floating back disc. */
     @Composable
+    private fun AttachMenuCard(strings: android.content.Context) {
+        Box(Modifier.fillMaxSize().background(MuseTones.canvas), contentAlignment = Alignment.Center) {
+            io.github.nanomuse.ui.chat.NmAttachMenuCard(
+                items = listOf(
+                    io.github.nanomuse.ui.chat.NmAttachItem(strings.getString(R.string.nm_attach_commands), NmIcons.Terminal, {}),
+                    io.github.nanomuse.ui.chat.NmAttachItem(strings.getString(R.string.chat_attach_take_photo), NmIcons.CameraAlt, {}),
+                    io.github.nanomuse.ui.chat.NmAttachItem(strings.getString(R.string.chat_attach_choose_photos_videos), NmIcons.PhotoLibrary, {}),
+                    io.github.nanomuse.ui.chat.NmAttachItem(strings.getString(R.string.chat_attach_add_file), NmIcons.Description, {}),
+                ),
+                onPick = {},
+            )
+        }
+    }
+
+    @Composable
     private fun ScrolledWithDisc(strings: android.content.Context) {
         val scroll = androidx.compose.foundation.rememberScrollState()
         val haze = dev.chrisbanes.haze.rememberHazeState()
@@ -443,6 +458,12 @@ class NmRenderTest {
         io.github.nanomuse.ui.chat.NmReactions.toggle(localized("ar"), "render-reacted", "\u2764\uFE0F")
         shot("reacted-ar", "ar", rtl = true) { ReactedBubbles() }
     }
+
+    @Test
+    fun attachMenuEnglish() = shot("attach-menu-en", "en", rtl = false) { AttachMenuCard(localized("en")) }
+
+    @Test
+    fun attachMenuArabic() = shot("attach-menu-ar", "ar", rtl = true) { AttachMenuCard(localized("ar")) }
 
     @Test
     fun discOverScrolledListEnglish() = shot("disc-scrolled-en", "en", rtl = false) { ScrolledWithDisc(localized("en")) }
