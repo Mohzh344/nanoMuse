@@ -115,12 +115,12 @@ class NmRenderTest {
                 MuseRowDivider()
                 MuseRow(strings.getString(R.string.nm_connectors_title), {}, Icons.Outlined.Link)
                 MuseRowDivider()
-                MuseRow(strings.getString(R.string.nm_hands_title), {}, Icons.Outlined.TouchApp, value = "On")
+                MuseRow(strings.getString(R.string.nm_devices_title), {}, Icons.Outlined.TouchApp, value = "On")
             }
             MuseCard {
                 MuseRow(strings.getString(R.string.settings_section_permissions), {}, Icons.Outlined.Shield)
                 MuseRowDivider()
-                MuseRow(strings.getString(R.string.nm_computers_title), {}, Icons.Outlined.Computer, value = "1")
+                MuseRow(strings.getString(R.string.nm_devices_title), {}, Icons.Outlined.Computer, value = "1")
                 MuseRowDivider()
                 MuseRow(strings.getString(R.string.nm_cloud_title), {}, Icons.Outlined.CloudQueue, value = "zh***@gmail.com")
             }
