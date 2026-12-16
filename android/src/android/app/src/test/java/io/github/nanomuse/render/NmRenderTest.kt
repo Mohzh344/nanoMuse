@@ -579,14 +579,7 @@ class NmRenderTest {
     private fun ChatActionMenu() {
         Box(Modifier.fillMaxSize().padding(12.dp), contentAlignment = Alignment.Center) {
             MinisMenuCard(minWidth = 248.dp) {
-                val groups = listOf(
-                    listOf(NmConversationAction.Protect, NmConversationAction.NewChat, NmConversationAction.Rename, NmConversationAction.Model),
-                    listOf(NmConversationAction.Clear),
-                    listOf(NmConversationAction.Terminal, NmConversationAction.Browser, NmConversationAction.Files),
-                    listOf(NmConversationAction.Skills, NmConversationAction.Servers, NmConversationAction.Memory, NmConversationAction.ReadReplies),
-                    listOf(NmConversationAction.TokenUsage, NmConversationAction.AutoCompact),
-                )
-                groups.forEachIndexed { index, group ->
+                panelGroups.forEachIndexed { index, group ->
                     if (index > 0) MinisMenuDivider()
                     for (action in group) {
                         val toggle: (@Composable () -> Unit)? = when (action) {
@@ -605,6 +598,15 @@ class NmRenderTest {
             }
         }
     }
+
+    @Test
+    fun panelCapsulesArabic() = shot("panel-A-capsules-ar", "ar", rtl = true) { ConversationPanelOption(PanelLayout.Capsules) }
+
+    @Test
+    fun panelIconChipsArabic() = shot("panel-B-icon-chips-ar", "ar", rtl = true) { ConversationPanelOption(PanelLayout.IconChips) }
+
+    @Test
+    fun panelGridArabic() = shot("panel-C-grid-ar", "ar", rtl = true) { ConversationPanelOption(PanelLayout.Grid) }
 
     @Test
     fun chatActionsEnglish() = shot("chat-actions-en", "en", rtl = false) { ChatActionMenu() }
