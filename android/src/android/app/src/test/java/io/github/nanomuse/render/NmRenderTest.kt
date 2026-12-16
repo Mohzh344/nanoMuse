@@ -1,0 +1,178 @@
+package io.github.nanomuse.render
+
+import android.content.res.Configuration
+import android.graphics.Bitmap
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.outlined.AutoAwesome
+import androidx.compose.material.icons.outlined.CloudQueue
+import androidx.compose.material.icons.outlined.Computer
+import androidx.compose.material.icons.outlined.Description
+import androidx.compose.material.icons.outlined.Extension
+import androidx.compose.material.icons.outlined.Face
+import androidx.compose.material.icons.outlined.Link
+import androidx.compose.material.icons.outlined.Psychology
+import androidx.compose.material.icons.outlined.Shield
+import androidx.compose.material.icons.outlined.TouchApp
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.asAndroidBitmap
+import androidx.compose.ui.platform.LocalLayoutDirection
+import androidx.compose.ui.test.captureToImage
+import androidx.compose.ui.test.junit4.createComposeRule
+import androidx.compose.ui.test.onRoot
+import androidx.compose.ui.unit.LayoutDirection
+import androidx.compose.ui.unit.dp
+import com.openminis.app.R
+import com.openminis.app.ui.markdown.MarkdownText
+import com.openminis.app.ui.theme.ChatColors
+import com.openminis.app.ui.theme.MinisTheme
+import io.github.nanomuse.ui.home.MuseTones
+import io.github.nanomuse.ui.muse.MuseCard
+import io.github.nanomuse.ui.muse.MuseRow
+import io.github.nanomuse.ui.muse.MuseRowDivider
+import io.github.nanomuse.ui.muse.MuseSectionLabel
+import org.junit.Rule
+import org.junit.Test
+import org.junit.runner.RunWith
+import org.robolectric.RobolectricTestRunner
+import org.robolectric.RuntimeEnvironment
+import org.robolectric.annotation.Config
+import java.io.File
+import java.io.FileOutputStream
+import java.util.Locale
+
+/**
+ * nanoMuse: headless renders of the real composables, so a screen can be looked
+ * at without a device or an emulator. Robolectric's native graphics draws with
+ * the same Skia the phone uses, including real bidi and the bundled fonts, and
+ * `captureToImage` hands back the pixels.
+ *
+ * Run: ./gradlew :app:testDebugUnitTest --tests 'io.github.nanomuse.render.*'
+ * Output: app/build/reports/render/*.png
+ */
+@RunWith(RobolectricTestRunner::class)
+@Config(sdk = [34])
+class NmRenderTest {
+
+    @get:Rule
+    val compose = createComposeRule()
+
+    private val outDir = File("build/reports/render").apply { mkdirs() }
+
+    private fun localized(language: String) =
+        RuntimeEnvironment.getApplication().let { base ->
+            val config = Configuration(base.resources.configuration)
+            config.setLocale(Locale(language))
+            base.createConfigurationContext(config)
+        }
+
+    private fun shot(name: String, rtl: Boolean, content: @Composable () -> Unit) {
+        compose.setContent {
+            MinisTheme(darkTheme = true) {
+                CompositionLocalProvider(
+                    LocalLayoutDirection provides if (rtl) LayoutDirection.Rtl else LayoutDirection.Ltr,
+                ) {
+                    Box(Modifier.fillMaxSize().background(MuseTones.canvas)) { content() }
+                }
+            }
+        }
+        val bitmap = compose.onRoot().captureToImage().asAndroidBitmap()
+        FileOutputStream(File(outDir, "$name.png")).use {
+            bitmap.compress(Bitmap.CompressFormat.PNG, 100, it)
+        }
+    }
+
+    @Composable
+    private fun SettingsPage(strings: android.content.Context) {
+        Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+            Text(
+                text = strings.getString(R.string.settings_title),
+                style = MaterialTheme.typography.titleLarge,
+                color = MaterialTheme.colorScheme.onSurface,
+                modifier = Modifier.padding(start = 20.dp, top = 20.dp),
+            )
+            MuseSectionLabel(strings.getString(R.string.nm_appearance_section_bubble))
+            MuseCard {
+                MuseRow(strings.getString(R.string.settings_soul), {}, Icons.Outlined.AutoAwesome)
+                MuseRowDivider()
+                MuseRow(strings.getString(R.string.nm_avatar_title), {}, Icons.Outlined.Face)
+                MuseRowDivider()
+                MuseRow(strings.getString(R.string.settings_memory), {}, Icons.Outlined.Psychology)
+                MuseRowDivider()
+                MuseRow(strings.getString(R.string.nm_sysfiles_title), {}, Icons.Outlined.Description)
+                MuseRowDivider()
+                MuseRow(strings.getString(R.string.settings_skills), {}, Icons.Outlined.Extension)
+                MuseRowDivider()
+                MuseRow(strings.getString(R.string.nm_connectors_title), {}, Icons.Outlined.Link)
+                MuseRowDivider()
+                MuseRow(strings.getString(R.string.nm_hands_title), {}, Icons.Outlined.TouchApp, value = "On")
+            }
+            MuseCard {
+                MuseRow(strings.getString(R.string.settings_section_permissions), {}, Icons.Outlined.Shield)
+                MuseRowDivider()
+                MuseRow(strings.getString(R.string.nm_computers_title), {}, Icons.Outlined.Computer, value = "1")
+                MuseRowDivider()
+                MuseRow(strings.getString(R.string.nm_cloud_title), {}, Icons.Outlined.CloudQueue, value = "zh***@gmail.com")
+            }
+        }
+    }
+
+    /** The bidi case from his screenshot: Arabic prose carrying numbers, brackets and Latin words. */
+    private val mixed = """
+        النظام: Linux على نواة Ubuntu 24.04 (معالج aarch64)
+        مدة التشغيل: يومان و55 دقيقة دون انقطاع
+        القرص: 193GB إجمالي — مستخدم 35GB (19%) — 158GB متبقٍ
+        كل ما يمكنني فعله على الحاسوب:
+        1. تشغيل أوامر shell — كما فعلت الآن
+        2. نقل الملفات — رفع ملفات إليه أو سحب منها إلى هذه المحادثة
+    """.trimIndent()
+
+    @Composable
+    private fun ChatBubbles() {
+        Column(
+            Modifier.fillMaxWidth().padding(16.dp),
+            verticalArrangement = Arrangement.spacedBy(10.dp),
+        ) {
+            Box(
+                Modifier
+                    .fillMaxWidth(0.86f)
+                    .background(ChatColors.assistantBubble, androidx.compose.foundation.shape.RoundedCornerShape(22.dp))
+                    .padding(horizontal = 16.dp, vertical = 12.dp),
+            ) { MarkdownText(mixed, color = ChatColors.primaryText) }
+            Box(
+                Modifier
+                    .fillMaxWidth(0.6f)
+                    .background(ChatColors.userBubble, androidx.compose.foundation.shape.RoundedCornerShape(22.dp))
+                    .padding(horizontal = 16.dp, vertical = 11.dp),
+            ) {
+                Text(
+                    text = "هل وش كتقدر تهدر بالعربية؟ Hello, 2026",
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = ChatColors.onUserBubble,
+                )
+            }
+        }
+    }
+
+    @Test
+    fun settingsEnglish() = shot("settings-en", rtl = false) { SettingsPage(localized("en")) }
+
+    @Test
+    fun settingsArabic() = shot("settings-ar", rtl = true) { SettingsPage(localized("ar")) }
+
+    @Test
+    fun chatMixedEnglishUi() = shot("chat-mixed-ltr", rtl = false) { ChatBubbles() }
+
+    @Test
+    fun chatMixedArabicUi() = shot("chat-mixed-rtl", rtl = true) { ChatBubbles() }
+}
