@@ -145,6 +145,7 @@ class NmRenderTest {
             Column(
                 Modifier
                     .fillMaxSize()
+                    .padding(top = 64.dp)
                     .verticalScroll(scroll)
                     .hazeSource(haze),
             ) {
@@ -167,7 +168,7 @@ class NmRenderTest {
                 hazeState = haze,
                 modifier = Modifier
                     .align(Alignment.TopStart)
-                    .padding(start = 12.dp, top = 10.dp)
+                    .padding(start = 16.dp, top = 14.dp)
                     .zIndex(2f),
             )
         }

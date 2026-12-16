@@ -143,7 +143,14 @@ fun SettingsScaffold(
         Box(Modifier.fillMaxSize().padding(padding)) {
             Column(
                 modifier = if (scrollable) {
-                    Modifier.fillMaxSize().imePadding().verticalScroll(pageScroll).hazeSource(hazeState)
+                    Modifier
+                        .fillMaxSize()
+                        .imePadding()
+                        // Clear the floating disc so the first row starts clean; rows
+                        // only pass behind it once the list scrolls.
+                        .padding(top = 64.dp)
+                        .verticalScroll(pageScroll)
+                        .hazeSource(hazeState)
                 } else {
                     Modifier.fillMaxSize().imePadding()
                 },
@@ -157,7 +164,7 @@ fun SettingsScaffold(
                     hazeState = hazeState,
                     modifier = Modifier
                         .align(androidx.compose.ui.Alignment.TopStart)
-                        .padding(start = 12.dp, top = 10.dp)
+                        .padding(start = 16.dp, top = 14.dp)
                         .zIndex(2f),
                 )
             }

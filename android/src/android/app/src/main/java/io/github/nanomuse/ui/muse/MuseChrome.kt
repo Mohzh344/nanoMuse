@@ -1,5 +1,6 @@
 package io.github.nanomuse.ui.muse
 
+import androidx.compose.ui.draw.blur
 import dev.chrisbanes.haze.hazeEffect
 import dev.chrisbanes.haze.HazeStyle
 import dev.chrisbanes.haze.HazeState
@@ -183,7 +184,9 @@ fun MuseDisc(
     val hazeModifier: Modifier = if (hazeState != null) {
         Modifier.hazeEffect(state = hazeState) {
             style = HazeStyle(
-                backgroundColor = face.copy(alpha = 0.55f),
+                // Nearly opaque over the blur: what passes behind is a hint, the
+                // arrow stays crisp.
+                backgroundColor = face.copy(alpha = 0.92f),
                 blurRadius = 18.dp,
                 noiseFactor = 0.06f,
                 tints = emptyList(),
@@ -192,25 +195,42 @@ fun MuseDisc(
     } else {
         Modifier
     }
-    androidx.compose.material3.Surface(
-        modifier = modifier
-            .size(44.dp)
-            // A cast shadow that survives a dark page: two layers, a tight one and
-            // a wider soft one, both nearly black.
-            .shadow(6.dp, CircleShape, clip = false, ambientColor = Color.Black.copy(alpha = 0.55f), spotColor = Color.Black.copy(alpha = 0.65f))
-            .shadow(18.dp, CircleShape, clip = false, ambientColor = Color.Black.copy(alpha = 0.45f), spotColor = Color.Black.copy(alpha = 0.55f))
-            .clip(CircleShape)
-            .then(hazeModifier),
-        shape = CircleShape,
-        color = face.copy(alpha = 0.94f),
-        contentColor = MaterialTheme.colorScheme.onSurface,
-        tonalElevation = 6.dp,
-        shadowElevation = 12.dp,
-        border = androidx.compose.foundation.BorderStroke(0.75.dp, MuseTones.hairline),
-    ) {
-        Box(contentAlignment = Alignment.Center) {
-            CompositionLocalProvider(LocalContentColor provides MaterialTheme.colorScheme.onSurface) {
-                content()
+    Box(modifier = modifier.size(44.dp)) {
+        // nanoMuse: a real cast shadow, offset down so it separates the disc from
+        // whatever it floats over. A blurred dark disc does the work on API 31+;
+        // older devices fall back to a Material shadow.
+        if (android.os.Build.VERSION.SDK_INT >= 31) {
+            Box(
+                modifier = Modifier
+                    .matchParentSize()
+                    .offset(y = 5.dp)
+                    .blur(9.dp)
+                    .background(Color.Black.copy(alpha = 0.62f), CircleShape),
+            )
+        } else {
+            Box(
+                modifier = Modifier
+                    .matchParentSize()
+                    .offset(y = 3.dp)
+                    .shadow(10.dp, CircleShape, clip = false, ambientColor = Color.Black.copy(alpha = 0.6f), spotColor = Color.Black.copy(alpha = 0.7f))
+                    .background(Color.Black.copy(alpha = 0.5f), CircleShape),
+            )
+        }
+        androidx.compose.material3.Surface(
+            modifier = Modifier
+                .matchParentSize()
+                .clip(CircleShape)
+                .then(hazeModifier),
+            shape = CircleShape,
+            color = face.copy(alpha = 0.92f),
+            contentColor = MaterialTheme.colorScheme.onSurface,
+            tonalElevation = 6.dp,
+            border = androidx.compose.foundation.BorderStroke(0.75.dp, MuseTones.hairline),
+        ) {
+            Box(contentAlignment = Alignment.Center) {
+                CompositionLocalProvider(LocalContentColor provides MaterialTheme.colorScheme.onSurface) {
+                    content()
+                }
             }
         }
     }
