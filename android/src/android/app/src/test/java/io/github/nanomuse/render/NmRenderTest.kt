@@ -217,7 +217,7 @@ class NmRenderTest {
                     io.github.nanomuse.ui.muse.MuseRowDivider()
                     Row1(strings, R.string.nm_sysfiles_title, NmIcons.Description)
                     io.github.nanomuse.ui.muse.MuseRowDivider()
-                    Row1(strings, R.string.settings_skills, NmIcons.Extension)
+                    Row1(strings, R.string.settings_skills, NmIcons.StarOutline)
                     io.github.nanomuse.ui.muse.MuseRowDivider()
                     Row1(strings, R.string.nm_connectors_title, NmIcons.Link)
                     io.github.nanomuse.ui.muse.MuseRowDivider()

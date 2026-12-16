@@ -28,7 +28,7 @@ internal enum class NmConversationAction(@StringRes val label: Int, val icon: Im
     Terminal(R.string.chat_menu_open_terminal, NmIcons.Terminal),
     Browser(R.string.chat_menu_open_browser, NmIcons.Language),
     Files(R.string.chat_menu_browse_chat_files, NmIcons.Description),
-    Skills(R.string.session_skills_title, NmIcons.Extension),
+    Skills(R.string.session_skills_title, NmIcons.StarOutline),
     Servers(R.string.session_mcps_title, NmIcons.Dns),
     Memory(R.string.session_memory_title, NmIcons.Psychology),
     ReadReplies(R.string.voice_panel_read_replies, NmIcons.RecordVoiceOver),

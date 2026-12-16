@@ -214,7 +214,7 @@ fun SettingsScreen(
             io.github.nanomuse.ui.muse.MuseRowDivider()
             io.github.nanomuse.ui.muse.MuseRow(title = stringResource(R.string.nm_sysfiles_title), icon = NmIcons.Description, onClick = onSystemFilesClick)
             io.github.nanomuse.ui.muse.MuseRowDivider()
-            io.github.nanomuse.ui.muse.MuseRow(title = stringResource(R.string.settings_skills), icon = NmIcons.Extension, onClick = onSkillsClick)
+            io.github.nanomuse.ui.muse.MuseRow(title = stringResource(R.string.settings_skills), icon = NmIcons.StarOutline, onClick = onSkillsClick)
             io.github.nanomuse.ui.muse.MuseRowDivider()
             // nanoMuse: one entry for every service the agent can be let into — the connectors
             // catalogue, with the person's own MCP servers behind it (the MCP page is reached from there).
