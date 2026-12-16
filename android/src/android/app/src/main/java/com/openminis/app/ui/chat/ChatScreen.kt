@@ -1,5 +1,7 @@
 package com.openminis.app.ui.chat
 
+import io.github.nanomuse.ui.chat.NmConversationAction
+import io.github.nanomuse.ui.chat.NmConversationMenuRow
 import io.github.nanomuse.ui.icons.NmIcons
 
 // nanoMuse: equipment rows reuse the file mention picker.
@@ -2977,8 +2979,8 @@ fun ChatScreen(
                             // [T-new-chat-menu-entry] New Chat — first item
                             // (iOS parity: square.and.pencil at the top of the
                             // "..." menu). Streaming sessions confirm first.
-                            DropdownMenuItem(
-                                text = { Text(stringResource(R.string.chat_menu_new_chat)) },
+                            NmConversationMenuRow(
+                                action = NmConversationAction.NewChat,
                                 onClick = {
                                     showChatMenu = false
                                     if (isStreaming) {
@@ -2987,142 +2989,99 @@ fun ChatScreen(
                                         onNewChat()
                                     }
                                 },
-                                leadingIcon = {
-                                    Icon(NmIcons.Forum, contentDescription = null)
-                                },
                             )
                             // nanoMuse: the top-bar pill now carries the agent's
                             // name, so the session edit sheet (title / emoji)
                             // moved here from the title tap.
-                            DropdownMenuItem(
-                                text = { Text(stringResource(R.string.nm_chat_menu_rename)) },
+                            NmConversationMenuRow(
+                                action = NmConversationAction.Rename,
                                 onClick = {
                                     showChatMenu = false
                                     coroutineScope.launch {
                                         editingSession = viewModel.loadSessionEntity()
                                     }
                                 },
-                                leadingIcon = {
-                                    Icon(NmIcons.Edit, contentDescription = null)
-                                },
                             )
                             // nanoMuse: with the model rows off the header, the
                             // picker opens from here.
                             if (nmHideModelRows) {
-                                DropdownMenuItem(
-                                    text = {
-                                        // the model answering right now, so the menu says what
-                                        // "Model" would change
-                                        Column {
-                                            Text(stringResource(R.string.nm_chat_menu_model))
-                                            if (modelName.isNotBlank()) {
-                                                Text(
-                                                    modelName,
-                                                    style = MaterialTheme.typography.bodySmall,
-                                                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                                                    maxLines = 1,
-                                                )
-                                            }
-                                        }
-                                    },
+                                NmConversationMenuRow(
+                                    action = NmConversationAction.Model,
+                                    detail = modelName,
                                     onClick = {
                                         showChatMenu = false
                                         showModelPicker = true
-                                    },
-                                    leadingIcon = {
-                                        Icon(NmIcons.Tune, contentDescription = null)
                                     },
                                 )
                             }
                             MinisMenuDivider()
                             // Clear Chat (iOS parity, red)
-                            DropdownMenuItem(
-                                text = { Text(stringResource(R.string.chat_menu_clear_chat), color = MaterialTheme.colorScheme.error) },
+                            NmConversationMenuRow(
+                                action = NmConversationAction.Clear,
                                 onClick = {
                                     showChatMenu = false
                                     showClearChatDialog = true
                                 },
-                                leadingIcon = {
-                                    Icon(NmIcons.Delete, contentDescription = null, tint = MaterialTheme.colorScheme.error)
-                                },
                             )
                             MinisMenuDivider()
                             // Open Terminal (iOS parity) — session-bound, starts in /var/minis
-                            DropdownMenuItem(
-                                text = { Text(stringResource(R.string.chat_menu_open_terminal)) },
+                            NmConversationMenuRow(
+                                action = NmConversationAction.Terminal,
                                 onClick = {
                                     showChatMenu = false
                                     onOpenTerminal()
                                 },
-                                leadingIcon = {
-                                    Icon(NmIcons.Terminal, contentDescription = null)
-                                },
                             )
                             // Open Browser (iOS parity)
-                            DropdownMenuItem(
-                                text = { Text(stringResource(R.string.chat_menu_open_browser)) },
+                            NmConversationMenuRow(
+                                action = NmConversationAction.Browser,
                                 onClick = {
                                     showChatMenu = false
                                     viewModel.toggleBrowserSheet()
                                 },
-                                leadingIcon = {
-                                    Icon(NmIcons.Language, contentDescription = null)
-                                },
                             )
                             // Browse Chat Files (iOS parity) — opens file browser at /var/minis
-                            DropdownMenuItem(
-                                text = { Text(stringResource(R.string.chat_menu_browse_chat_files)) },
+                            NmConversationMenuRow(
+                                action = NmConversationAction.Files,
                                 onClick = {
                                     showChatMenu = false
                                     onBrowseChatFiles()
-                                },
-                                leadingIcon = {
-                                    Icon(NmIcons.Description, contentDescription = null)
                                 },
                             )
                             MinisMenuDivider()
                             // Session Skills (iOS parity)
                             if (skillRepository != null) {
-                                DropdownMenuItem(
-                                    text = { Text(stringResource(R.string.session_skills_title)) },
+                                NmConversationMenuRow(
+                                    action = NmConversationAction.Skills,
                                     onClick = {
                                         showChatMenu = false
                                         showSkillsSheet = true
-                                    },
-                                    leadingIcon = {
-                                        Icon(NmIcons.Build, contentDescription = null)
                                     },
                                 )
                             }
                             // [T-mcp-integration-android] MCPs in Session, next to Skills.
                             if (mcpRepository != null) {
-                                DropdownMenuItem(
-                                    text = { Text(stringResource(R.string.session_mcps_title)) },
+                                NmConversationMenuRow(
+                                    action = NmConversationAction.Servers,
                                     onClick = {
                                         showChatMenu = false
                                         showMcpsSheet = true
-                                    },
-                                    leadingIcon = {
-                                        Icon(NmIcons.Extension, contentDescription = null)
                                     },
                                 )
                             }
                             // Session Memory (iOS parity)
                             if (memoryRepository != null && menuMemoryEnabled) {
-                                DropdownMenuItem(
-                                    text = { Text(stringResource(R.string.session_memory_title)) },
+                                NmConversationMenuRow(
+                                    action = NmConversationAction.Memory,
                                     onClick = {
                                         showChatMenu = false
                                         viewModel.toggleMemorySheet()
                                     },
-                                    leadingIcon = {
-                                        Icon(NmIcons.Psychology, contentDescription = null)
-                                    },
                                 )
                             }
                             // nanoMuse: Read replies toggle right in the overflow menu (iOS parity).
-                            DropdownMenuItem(
-                                text = { Text(stringResource(R.string.voice_panel_read_replies)) },
+                            NmConversationMenuRow(
+                                action = NmConversationAction.ReadReplies,
                                 onClick = {
                                     val s = com.openminis.app.speech.VoiceOutputState
                                     if (nmReadReplies) {
@@ -3132,13 +3091,6 @@ fun ChatScreen(
                                         s.setMuted(false)
                                         s.setEnabled(true)
                                     }
-                                },
-                                leadingIcon = {
-                                    Icon(
-                                        if (nmReadReplies) NmIcons.VolumeUp
-                                        else NmIcons.VolumeOff,
-                                        contentDescription = null,
-                                    )
                                 },
                                 trailingIcon = {
                                     SettingsSwitch(
@@ -3158,14 +3110,11 @@ fun ChatScreen(
                             )
                             MinisMenuDivider()
                             // Token Usage (iOS parity)
-                            DropdownMenuItem(
-                                text = { Text(stringResource(R.string.settings_token_usage)) },
+                            NmConversationMenuRow(
+                                action = NmConversationAction.TokenUsage,
                                 onClick = {
                                     showChatMenu = false
                                     showTokenUsageSheet = true
-                                },
-                                leadingIcon = {
-                                    Icon(NmIcons.DataUsage, contentDescription = null)
                                 },
                             )
                             // Enhanced Cache (iOS parity, commit 57aaf122):
@@ -3177,8 +3126,8 @@ fun ChatScreen(
                             val showEnhancedCache by viewModel.showEnhancedCacheToggle.collectAsState()
                             val enhancedCacheOn by viewModel.enhancedCacheEnabled.collectAsState()
                             if (showEnhancedCache) {
-                                DropdownMenuItem(
-                                    text = { Text(stringResource(R.string.chat_menu_enhanced_cache)) },
+                                NmConversationMenuRow(
+                                    action = NmConversationAction.EnhancedCache,
                                     onClick = {
                                         if (enhancedCacheOn) {
                                             viewModel.setEnhancedCacheEnabled(false)
@@ -3188,9 +3137,6 @@ fun ChatScreen(
                                             showChatMenu = false
                                             showEnhancedCacheDialog = true
                                         }
-                                    },
-                                    leadingIcon = {
-                                        Icon(NmIcons.Bolt, contentDescription = null)
                                     },
                                     trailingIcon = {
                                         SettingsSwitch(
@@ -3222,12 +3168,9 @@ fun ChatScreen(
                             val showFastMode by viewModel.showFastModeToggle.collectAsState()
                             val fastModeOn by viewModel.fastModeEnabled.collectAsState()
                             if (showFastMode) {
-                                DropdownMenuItem(
-                                    text = { Text(stringResource(R.string.chat_menu_fast_mode)) },
+                                NmConversationMenuRow(
+                                    action = NmConversationAction.FastMode,
                                     onClick = { viewModel.setFastModeEnabled(!fastModeOn) },
-                                    leadingIcon = {
-                                        Icon(NmIcons.Bolt, contentDescription = null)
-                                    },
                                     trailingIcon = {
                                         SettingsSwitch(
                                             checked = fastModeOn,
@@ -3243,12 +3186,9 @@ fun ChatScreen(
                             // beside Fast Mode because both are model-invocation
                             // controls the user flips mid-conversation.
                             val autoCompactOn by viewModel.autoCompactEnabled.collectAsState()
-                            DropdownMenuItem(
-                                text = { Text(stringResource(R.string.chat_menu_auto_compact)) },
+                            NmConversationMenuRow(
+                                action = NmConversationAction.AutoCompact,
                                 onClick = { viewModel.setAutoCompactEnabled(!autoCompactOn) },
-                                leadingIcon = {
-                                    Icon(NmIcons.Compress, contentDescription = null)
-                                },
                                 trailingIcon = {
                                     SettingsSwitch(
                                         checked = autoCompactOn,

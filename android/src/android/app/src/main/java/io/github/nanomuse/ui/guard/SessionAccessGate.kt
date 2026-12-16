@@ -12,6 +12,8 @@ import androidx.lifecycle.LifecycleEventObserver
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import com.openminis.app.R
 import io.github.nanomuse.guard.SessionAccess
+import io.github.nanomuse.ui.chat.NmConversationAction
+import io.github.nanomuse.ui.chat.NmConversationMenuRow
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 
@@ -55,8 +57,9 @@ fun SessionAccessMenuItem(sessionId: String, persistSessionId: suspend () -> Str
     val authenticate = rememberAccessAuthenticator()
     val scope = rememberCoroutineScope()
     var busy by remember { mutableStateOf(false) }
-    val title = stringResource(if (sessionId in protected) R.string.nm_session_unprotect else R.string.nm_session_protect)
-    DropdownMenuItem(enabled = !busy, text = { Text(title) }, onClick = {
+    val action = if (sessionId in protected) NmConversationAction.Unprotect else NmConversationAction.Protect
+    val title = stringResource(action.label)
+    NmConversationMenuRow(action = action, enabled = !busy, onClick = {
         busy = true
         authenticate(title) { success ->
             scope.launch {

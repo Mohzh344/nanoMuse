@@ -2,6 +2,11 @@ package io.github.nanomuse.render
 
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.Spacer
+import io.github.nanomuse.ui.chat.NmConversationAction
+import io.github.nanomuse.ui.chat.NmConversationMenuRow
+import com.openminis.app.ui.components.MinisMenuCard
+import com.openminis.app.ui.components.MinisMenuDivider
+import com.openminis.app.ui.settings.SettingsSwitch
 import io.github.nanomuse.ui.icons.NmIcons
 import androidx.compose.ui.zIndex
 import dev.chrisbanes.haze.hazeSource
@@ -569,6 +574,43 @@ class NmRenderTest {
         io.github.nanomuse.ui.chat.NmReactions.toggle(localized("ar"), "render-reacted", "\u2764\uFE0F")
         shot("reacted-ar", "ar", rtl = true) { ReactedBubbles() }
     }
+
+    @Composable
+    private fun ChatActionMenu() {
+        Box(Modifier.fillMaxSize().padding(12.dp), contentAlignment = Alignment.Center) {
+            MinisMenuCard(minWidth = 248.dp) {
+                val groups = listOf(
+                    listOf(NmConversationAction.Protect, NmConversationAction.NewChat, NmConversationAction.Rename, NmConversationAction.Model),
+                    listOf(NmConversationAction.Clear),
+                    listOf(NmConversationAction.Terminal, NmConversationAction.Browser, NmConversationAction.Files),
+                    listOf(NmConversationAction.Skills, NmConversationAction.Servers, NmConversationAction.Memory, NmConversationAction.ReadReplies),
+                    listOf(NmConversationAction.TokenUsage, NmConversationAction.AutoCompact),
+                )
+                groups.forEachIndexed { index, group ->
+                    if (index > 0) MinisMenuDivider()
+                    for (action in group) {
+                        val toggle: (@Composable () -> Unit)? = when (action) {
+                            NmConversationAction.ReadReplies -> ({ SettingsSwitch(checked = false, onCheckedChange = {}) })
+                            NmConversationAction.AutoCompact -> ({ SettingsSwitch(checked = true, onCheckedChange = {}) })
+                            else -> null
+                        }
+                        NmConversationMenuRow(
+                            action = action,
+                            detail = if (action == NmConversationAction.Model) "Qwen 3.5" else null,
+                            onClick = {},
+                            trailingIcon = toggle,
+                        )
+                    }
+                }
+            }
+        }
+    }
+
+    @Test
+    fun chatActionsEnglish() = shot("chat-actions-en", "en", rtl = false) { ChatActionMenu() }
+
+    @Test
+    fun chatActionsArabic() = shot("chat-actions-ar", "ar", rtl = true) { ChatActionMenu() }
 
     @Test
     fun conversationMenuEnglish() = shot("conv-menu-en", "en", rtl = false) { ConversationMenu(localized("en")) }
