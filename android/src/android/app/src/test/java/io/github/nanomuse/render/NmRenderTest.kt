@@ -159,6 +159,42 @@ class NmRenderTest {
     }
 
     @Composable
+    private fun ChatBubbles() {
+        // Mirrors how ChatScreen lays a turn out: the assistant's bubble on the
+        // conversation's start side, the person's bubble on its end side. That
+        // side follows the UI direction (End flips with the layout), never the
+        // direction of the message text — an Arabic message in an English UI is
+        // still the person's own message and stays on the right.
+        Column(
+            Modifier.fillMaxWidth().padding(16.dp),
+            verticalArrangement = Arrangement.spacedBy(10.dp),
+        ) {
+            Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.TopStart) {
+                Box(
+                    Modifier
+                        .widthIn(max = 420.dp)
+                        .background(ChatColors.assistantBubble, androidx.compose.foundation.shape.RoundedCornerShape(22.dp))
+                        .padding(horizontal = 16.dp, vertical = 12.dp),
+                ) { MarkdownText(mixed, color = ChatColors.primaryText) }
+            }
+            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.End) {
+                Box(
+                    Modifier
+                        .widthIn(max = 320.dp)
+                        .background(ChatColors.userBubble, androidx.compose.foundation.shape.RoundedCornerShape(22.dp))
+                        .padding(horizontal = 16.dp, vertical = 11.dp),
+                ) {
+                    Text(
+                        text = "هل وش كتقدر تهدر بالعربية؟ Hello, 2026 عام",
+                        style = MaterialTheme.typography.bodyMedium,
+                        color = ChatColors.onUserBubble,
+                    )
+                }
+            }
+        }
+    }
+
+    @Composable
     private fun ConnectorList(strings: android.content.Context) {
         val catalogue = io.github.nanomuse.connectors.ConnectorsCatalogue.parse(
             strings.assets.open("nanomuse/connectors.json").bufferedReader().readText(),
