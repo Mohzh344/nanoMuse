@@ -1,5 +1,6 @@
 package io.github.nanomuse.ui.muse
 
+import androidx.compose.runtime.getValue
 import androidx.compose.foundation.layout.offset
 import androidx.compose.ui.draw.drawBehind
 import io.github.nanomuse.ui.icons.NmIcons
