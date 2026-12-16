@@ -1,5 +1,7 @@
 package io.github.nanomuse.ui.muse
 
+import androidx.compose.foundation.layout.offset
+import androidx.compose.ui.draw.drawBehind
 import io.github.nanomuse.ui.icons.NmIcons
 
 import androidx.compose.foundation.background
@@ -70,7 +72,15 @@ fun MuseTopAppBar(
     windowInsets: WindowInsets = TopAppBarDefaults.windowInsets,
     colors: TopAppBarColors? = null,
     scrollBehavior: TopAppBarScrollBehavior? = null,
+    /** True once content has scrolled under the bar: a soft shadow and a denser surface fade in. */
+    scrolled: Boolean = false,
 ) {
+    // Muse's bar is flush at rest and lifts the moment content passes under it.
+    val lift by androidx.compose.animation.core.animateFloatAsState(
+        targetValue = if (scrolled) 1f else 0f,
+        animationSpec = androidx.compose.animation.core.tween(durationMillis = 140),
+        label = "nm-bar-lift",
+    )
     Box(
         modifier = modifier
             .fillMaxWidth()
@@ -78,7 +88,13 @@ fun MuseTopAppBar(
             // scrolling page show through it. His reference has a clean bar with
             // the content cut at its edge, not content fading out under a
             // translucent strip.
-            .background(MuseTones.canvas)
+            .background(
+                androidx.compose.ui.graphics.lerp(
+                    MuseTones.canvas,
+                    MuseTones.surface,
+                    lift * 0.75f,
+                ),
+            )
             .windowInsetsPadding(windowInsets)
             .height(expandedHeight),
     ) {
@@ -118,6 +134,25 @@ fun MuseTopAppBar(
             verticalAlignment = Alignment.CenterVertically,
             content = actions,
         )
+        // nanoMuse: the lift — a short shadow under the bar, only while content
+        // is passing beneath it. No blur band, no scrim over the page.
+        if (lift > 0.01f) {
+            Box(
+                modifier = Modifier
+                    .align(Alignment.BottomCenter)
+                    .fillMaxWidth()
+                    .height(10.dp)
+                    .offset(y = 10.dp)
+                    .drawBehind {
+                        drawRect(
+                            brush = androidx.compose.ui.graphics.Brush.verticalGradient(
+                                0f to Color.Black.copy(alpha = 0.30f * lift),
+                                1f to Color.Transparent,
+                            ),
+                        )
+                    },
+            )
+        }
     }
 }
 
@@ -133,7 +168,15 @@ fun MuseDisc(modifier: Modifier = Modifier, content: @Composable () -> Unit) {
             // Material icon button, and 44dp is also the platform's minimum
             // comfortable target.
             .size(44.dp)
-            .shadow(2.dp, CircleShape, clip = false, ambientColor = Color.Black.copy(alpha = 0.16f), spotColor = Color.Black.copy(alpha = 0.16f))
+            // nanoMuse: a genuinely floating control — a real cast shadow under the
+            // disc, not a flat circle printed on the bar.
+            .shadow(
+                elevation = 8.dp,
+                shape = CircleShape,
+                clip = false,
+                ambientColor = Color.Black.copy(alpha = 0.45f),
+                spotColor = Color.Black.copy(alpha = 0.55f),
+            )
             .clip(CircleShape)
             .background(MuseTones.surface),
         contentAlignment = Alignment.Center,

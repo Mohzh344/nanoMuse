@@ -91,6 +91,7 @@ fun SettingsScaffold(
     scrollable: Boolean = true,
     content: @Composable ColumnScope.() -> Unit,
 ) {
+    val pageScroll = rememberScrollState()
     Scaffold(
         topBar = {
             val titleSlot: @Composable () -> Unit = {
@@ -116,6 +117,7 @@ fun SettingsScaffold(
                 navigationIcon = if (navigation != null || onBack != null) navigationSlot else null,
                 disc = navigation == null,
                 actions = { actions?.invoke() },
+                scrolled = pageScroll.value > 0,
             )
         },
         floatingActionButton = { floatingActionButton?.invoke() },
@@ -132,7 +134,7 @@ fun SettingsScaffold(
             .padding(padding)
             .imePadding()
         Column(
-            modifier = if (scrollable) baseMod.verticalScroll(rememberScrollState()) else baseMod,
+            modifier = if (scrollable) baseMod.verticalScroll(pageScroll) else baseMod,
             content = content,
         )
     }
