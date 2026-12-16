@@ -20,7 +20,7 @@ on:
         type: boolean
         default: false
       tag:
-        description: "Release tag (defaults to v<versionName>-arm64)"
+        description: "Release tag (defaults to v<versionName>-build<versionCode>-arm64)"
         required: false
         default: ""
   push:
@@ -134,18 +134,23 @@ jobs:
         run: |
           set -euo pipefail
           APK=$(ls out/*.apk | head -1)
-          NAME=$(basename "$APK")
+          VERSION=$(grep -oP 'versionName = "\K[^"]+' android/src/android/app/build.gradle.kts | head -1)
+          CODE=$(grep -oP 'versionCode = \K[0-9]+' android/src/android/app/build.gradle.kts | head -1)
           if [ -z "$TAG" ]; then
-            VERSION=$(grep -oP 'versionName = "\K[^"]+' android/src/android/app/build.gradle.kts | head -1)
-            TAG="v${VERSION}-arm64"
+            TAG="v${VERSION}-build${CODE}-arm64"
           fi
-          [[ "$TAG" =~ ^v[0-9]+\.[0-9]+\.[0-9]+-arm64$ ]] || { echo "Invalid release tag" >&2; exit 1; }
+          [[ "$TAG" =~ ^v[0-9]+\.[0-9]+\.[0-9]+(-build[0-9]+)?-arm64$ ]] || { echo "Invalid release tag" >&2; exit 1; }
           if gh release view "$TAG" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
-            gh release upload "$TAG" "$APK" --repo "$GITHUB_REPOSITORY" --clobber
-          else
-            gh release create "$TAG" "$APK" --repo "$GITHUB_REPOSITORY" \
-              --title "nanoMuse fork $TAG" \
-              --notes "Signed arm64-v8a release APK built by GitHub Actions from $(git rev-parse --short HEAD)."
+            echo "Release already exists. Use a new build tag rather than replacing a published APK." >&2
+            exit 1
           fi
+          TAG_SHA=$(gh api "repos/$GITHUB_REPOSITORY/commits/$TAG" --jq .sha 2>/dev/null || true)
+          if [ -n "$TAG_SHA" ] && [ "$TAG_SHA" != "$GITHUB_SHA" ]; then
+            echo "Existing tag does not match this build's source commit." >&2
+            exit 1
+          fi
+          SRC="${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/tree/${GITHUB_SHA}"
+          printf '%s\n\n%s\n\n%s\n'             "Signed Android arm64-v8a release APK. Version $VERSION, build $CODE."             "Exact corresponding source: [$GITHUB_SHA]($SRC). GNU GPL version 3 or later; see the LICENSE and NOTICE in that source tree."             "The step-by-step build is in the release workflow at that commit." > /tmp/release-notes.md
+          gh release create "$TAG" "$APK" --repo "$GITHUB_REPOSITORY"             --target "$GITHUB_SHA" --title "nanoMuse Android $VERSION (build $CODE, ARM64)"             --notes-file /tmp/release-notes.md
           echo "release=$TAG" >> "$GITHUB_STEP_SUMMARY"
           cat /tmp/badging.txt >> "$GITHUB_STEP_SUMMARY"
