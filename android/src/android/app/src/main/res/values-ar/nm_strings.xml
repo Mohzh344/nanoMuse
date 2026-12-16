@@ -1033,7 +1033,7 @@
     <string name="nm_devices_notifications_hint"> اسمح بالإشعارات لكي يبقى الهاتف متاحاً في الخلفية.</string>
     <string name="nm_library_share_failed"> تعذر مشاركة الملف.</string>
     <!-- 0.1.32: Settings → Connectors: the services the agent can be let into (the desktop's catalogue) -->
-    <string name="nm_connectors_title"> الموصلات</string>
+    <string name="nm_connectors_title">الموصلات</string>
     <string name="nm_connectors_intro"> اسمح للوكيل بالوصول إلى الخدمات التي تستخدمها. كل منها هو خادم MCP عن بعد خاص بالمورد؛ معظمها يسجل الدخول بالحساب الذي تملكه بالفعل، والقليل منها يتطلب مفتاحاً. الخدمة المتصلة هي إدخال خادم MCP يمكن للوكيل استخدامه في أي محادثة.</string>
     <string name="nm_connectors_connected_n"> تم توصيل %1$d</string>
     <string name="nm_connectors_manage"> الإدارة في MCP</string>

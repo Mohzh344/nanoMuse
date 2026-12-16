@@ -119,81 +119,41 @@ class NmRenderTest {
 
     @Composable
     private fun SettingsPage(strings: android.content.Context) {
-        Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(12.dp)) {
-            Text(
-                text = strings.getString(R.string.settings_title),
-                style = MaterialTheme.typography.titleLarge,
-                color = MaterialTheme.colorScheme.onSurface,
-                modifier = Modifier.padding(start = 20.dp, top = 20.dp),
-            )
-            MuseSectionLabel(strings.getString(R.string.nm_appearance_section_bubble))
-            MuseCard {
-                MuseRow(strings.getString(R.string.settings_soul), {}, Icons.Outlined.AutoAwesome)
-                MuseRowDivider()
-                MuseRow(strings.getString(R.string.nm_avatar_title), {}, Icons.Outlined.Face)
-                MuseRowDivider()
-                MuseRow(strings.getString(R.string.settings_memory), {}, Icons.Outlined.Psychology)
-                MuseRowDivider()
-                MuseRow(strings.getString(R.string.nm_sysfiles_title), {}, Icons.Outlined.Description)
-                MuseRowDivider()
-                MuseRow(strings.getString(R.string.settings_skills), {}, Icons.Outlined.Extension)
-                MuseRowDivider()
-                MuseRow(strings.getString(R.string.nm_connectors_title), {}, Icons.Outlined.Link)
-                MuseRowDivider()
-                MuseRow(strings.getString(R.string.nm_devices_title), {}, Icons.Outlined.TouchApp, value = "On")
-            }
-            MuseCard {
-                MuseRow(strings.getString(R.string.settings_section_permissions), {}, Icons.Outlined.Shield)
-                MuseRowDivider()
-                MuseRow(strings.getString(R.string.nm_devices_title), {}, Icons.Outlined.Computer, value = "1")
-                MuseRowDivider()
-                MuseRow(strings.getString(R.string.nm_cloud_title), {}, Icons.Outlined.CloudQueue, value = "zh***@gmail.com")
-            }
-        }
+        com.openminis.app.ui.settings.SettingsScreen(
+            onBack = {},
+            onProvidersClick = {},
+            onModelGroupsClick = {},
+            onLockSettingsClick = {},
+        )
     }
 
-    /** The bidi case from his screenshot: Arabic prose carrying numbers, brackets and Latin words. */
-    private val mixed = """
-        النظام: Linux على نواة Ubuntu 24.04 (معالج aarch64)
-        مدة التشغيل: يومان و55 دقيقة دون انقطاع
-        القرص: 193GB إجمالي — مستخدم 35GB (19%) — 158GB متبقٍ
-        كل ما يمكنني فعله على الحاسوب:
-        1. تشغيل أوامر shell — كما فعلت الآن
-        2. نقل الملفات — رفع ملفات إليه أو سحب منها إلى هذه المحادثة
-    """.trimIndent()
-
     @Composable
-    private fun ChatBubbles() {
-        // Mirrors how ChatScreen lays a turn out: the assistant's bubble on the
-        // conversation's start side, the person's bubble on its end side. That
-        // side follows the UI direction (End flips with the layout), never the
-        // direction of the message text — an Arabic message in an English UI is
-        // still the person's own message and stays on the right.
-        Column(
-            Modifier.fillMaxWidth().padding(16.dp),
-            verticalArrangement = Arrangement.spacedBy(10.dp),
-        ) {
-            Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.TopStart) {
-                Box(
-                    Modifier
-                        .widthIn(max = 420.dp)
-                        .background(ChatColors.assistantBubble, androidx.compose.foundation.shape.RoundedCornerShape(22.dp))
-                        .padding(horizontal = 16.dp, vertical = 12.dp),
-                ) { MarkdownText(mixed, color = ChatColors.primaryText) }
-            }
-            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.End) {
-                Box(
-                    Modifier
-                        .widthIn(max = 320.dp)
-                        .background(ChatColors.userBubble, androidx.compose.foundation.shape.RoundedCornerShape(22.dp))
-                        .padding(horizontal = 16.dp, vertical = 11.dp),
-                ) {
-                    Text(
-                        text = "هل وش كتقدر تهدر بالعربية؟ Hello, 2026 عام",
-                        style = MaterialTheme.typography.bodyMedium,
-                        color = ChatColors.onUserBubble,
-                    )
-                }
+    private fun SettingsRows(strings: android.content.Context) {
+        Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+            MuseSectionLabel(strings.getString(R.string.nm_appearance_section_bubble))
+            MuseCard {
+                MuseRow(
+                    strings.getString(R.string.nm_hands_title),
+                    {},
+                    Icons.Outlined.TouchApp,
+                    value = strings.getString(R.string.nm_hands_on),
+                )
+                MuseRowDivider()
+                MuseRow(
+                    strings.getString(R.string.nm_pc_title),
+                    {},
+                    Icons.Outlined.Computer,
+                    value = "1",
+                )
+                MuseRowDivider()
+                MuseRow(
+                    strings.getString(R.string.nm_coding_title),
+                    {},
+                    Icons.Outlined.Terminal,
+                    value = "1",
+                )
+                MuseRowDivider()
+                MuseRow(strings.getString(R.string.nm_connectors_title), {}, Icons.Outlined.Link)
             }
         }
     }
@@ -307,6 +267,12 @@ class NmRenderTest {
 
     @Test
     fun settingsArabic() = shot("settings-ar", "ar", rtl = true) { SettingsPage(localized("ar")) }
+
+    @Test
+    fun settingsRowsEnglish() = shot("settings-rows-en", "en", rtl = false) { SettingsRows(localized("en")) }
+
+    @Test
+    fun settingsRowsArabic() = shot("settings-rows-ar", "ar", rtl = true) { SettingsRows(localized("ar")) }
 
     @Test
     fun chatMixedEnglishUi() = shot("chat-mixed-ltr", "en", rtl = false) { ChatBubbles() }
