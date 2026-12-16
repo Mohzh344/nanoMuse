@@ -73,6 +73,13 @@ jobs:
           export ANDROID_AVD_HOME="$ANDROID_USER_HOME/avd"
           adb start-server
           python3 scripts/android/capture-drawer.py
+      - name: Capture the live tool panel in both languages
+        run: |
+          export ANDROID_USER_HOME="$RUNNER_TEMP/settings-android"
+          export ANDROID_EMULATOR_HOME="$ANDROID_USER_HOME"
+          export ANDROID_AVD_HOME="$ANDROID_USER_HOME/avd"
+          adb start-server
+          python3 scripts/android/capture-panel.py
       - name: Diagnostics
         if: failure()
         run: |
@@ -85,5 +92,6 @@ jobs:
           path: |
             settings-device-output/
             drawer-device-output/
+            panel-device-output/
           if-no-files-found: ignore
           retention-days: 14

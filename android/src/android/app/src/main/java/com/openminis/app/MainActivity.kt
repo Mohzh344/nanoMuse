@@ -300,6 +300,33 @@ class MainActivity : ComponentActivity() {
             return
         }
 
+        // nanoMuse capture harness: a DEBUG build can open the tool panel straight away with
+        // synthetic step data (nm_debug_panel=live|done), so the installed app's panel can be
+        // photographed in both languages without a model or a live screen run. Release builds
+        // never reach this branch.
+        if (com.openminis.app.BuildConfig.DEBUG) {
+            val panelMode = intent?.getStringExtra("nm_debug_panel")
+            if (!panelMode.isNullOrBlank()) {
+                val showcaseStep = intent?.getStringExtra("nm_debug_step")
+                val showcasePreview = intent?.getStringExtra("nm_debug_preview")
+                val showcaseTheme = when (getAppearancePrefs(this).getInt(KEY_THEME_MODE, 0)) {
+                    1 -> false
+                    2 -> true
+                    else -> isSystemInDarkTheme()
+                }
+                setContent {
+                    MinisTheme(darkTheme = showcaseTheme, fontScale = 1f) {
+                        io.github.nanomuse.debug.ToolPanelShowcase(
+                            mode = panelMode,
+                            step = showcaseStep,
+                            previewPath = showcasePreview,
+                        )
+                    }
+                }
+                return
+            }
+        }
+
         // T166: if we were killed by LMK while the user was inside a
         // chat, restore the sessionId now so the synthesised deep-link
         // re-opens it before any composable is composed. ChatViewModel

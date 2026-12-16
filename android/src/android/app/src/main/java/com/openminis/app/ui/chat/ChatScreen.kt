@@ -4912,12 +4912,14 @@ fun ChatScreen(
             // nanoMuse: tools and composer are siblings in one footer, so their
             // bounds cannot overlap regardless of composer/preview height.
             if (nmToolBarShown) {
+                // nanoMuse: the tile shares the composer's own inset, so the two read as
+                // one attached group instead of a box floating over the input.
                 Box(
                     modifier = Modifier
                         .widthIn(max = CHAT_MAX_CONTENT_WIDTH)
                         .fillMaxWidth()
                         .align(Alignment.CenterHorizontally)
-                        .padding(horizontal = 12.dp)
+                        .padding(horizontal = 16.dp)
                         .padding(bottom = 6.dp),
                 ) {
                     FloatingToolStatusBar(

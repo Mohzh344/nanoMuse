@@ -824,186 +824,103 @@ internal fun FloatingToolStatusBar(
     onStop: (() -> Unit)? = null,
     modifier: Modifier = Modifier,
     onOpenTerminalWithCommand: (String) -> Unit = {},
-    // T261: detail open routes through ChatViewModel state so this bar
-    // shares one always-mounted sheet with the in-list pills (no more
-    // dueling local-remember sheets, no LaunchedEffect(lastIndex) page
-    // jumps when a new tool starts mid-view).
     onOpenDetail: (String) -> Unit = {},
 ) {
-    var currentIndex by remember { mutableStateOf(toolBlocks.lastIndex.coerceAtLeast(0)) }
-    val lastIndex = toolBlocks.lastIndex
-    LaunchedEffect(lastIndex) {
-        val block = toolBlocks.getOrNull(currentIndex)
-        val isCurrentActive = block?.toolStatus == ToolBlockStatus.RUNNING ||
-            block?.toolStatus == ToolBlockStatus.STREAMING ||
-            block?.toolStatus == ToolBlockStatus.PENDING
-        if (!isCurrentActive) currentIndex = lastIndex.coerceAtLeast(0)
-    }
-    val block = toolBlocks.getOrNull(currentIndex) ?: return
-    // T261: sheet is hoisted to ChatScreen top-level; this bar only emits
-    // open events. The current-displayed block id is what we want shown
-    // when the user opens the sheet from this surface (not necessarily
-    // the latest tool — the user may have paged via the chevrons).
-    val onOpenCurrentDetail: () -> Unit = { onOpenDetail(block.id) }
-
+    val block = toolBlocks.lastOrNull() ?: return
+    val isRunning = block.toolStatus == ToolBlockStatus.RUNNING ||
+        block.toolStatus == ToolBlockStatus.STREAMING ||
+        block.toolStatus == ToolBlockStatus.PENDING
     val isDone = block.toolStatus == ToolBlockStatus.SUCCESS
     val isFailed = block.toolStatus == ToolBlockStatus.FAILED ||
         block.toolStatus == ToolBlockStatus.TIMEOUT
     val isCancelled = block.toolStatus == ToolBlockStatus.CANCELLED
-    val isRunning = block.toolStatus == ToolBlockStatus.RUNNING ||
-        block.toolStatus == ToolBlockStatus.STREAMING ||
-        block.toolStatus == ToolBlockStatus.PENDING
     val toolAccent = toolAccentColor(block.toolName)
     val previewEnabled = LocalToolPreviewEnabled.current
-
-    // iOS layout: ZStack(alignment: .bottomLeading)
-    // Thumbnail (100×65dp) floats ABOVE the status bar (38dp tall)
-    val thumbnailWidth = 100.dp
-    val thumbnailHeight = 65.dp
-    val barHeight = 38.dp
-    val thumbnailOverhang = thumbnailHeight - barHeight  // 14dp above bar
-    val thumbnailInset = 10.dp
-    val barStartPadding = if (previewEnabled) thumbnailWidth + thumbnailInset + 8.dp else 12.dp
-
-    Box(
+    // nanoMuse: his brief, from Manus — the collapsed state is ONE small tile that sits
+    // directly on the composer, not a bar with a thumbnail floating over it. A square
+    // thumbnail inside the tile (only for tools that have a picture), one line of step
+    // text, and a single accent for the live dot. Tapping opens the full panel.
+    val hasPicture = previewEnabled && block.toolName in setOf("hands_run", "browser_use", "read_image")
+    val fallbackImagePath = remember(block.id, toolBlocks) {
+        if (block.toolName != "browser_use" || block.imageFilePath != null) null
+        else {
+            val blockIdx = toolBlocks.indexOfFirst { it.id == block.id }
+            if (blockIdx <= 0) null
+            else (blockIdx - 1 downTo 0).firstNotNullOfOrNull { i ->
+                val prev = toolBlocks[i]
+                if (prev.toolName == "browser_use") prev.imageFilePath else null
+            }
+        }
+    }
+    val stepText = if (isRunning && !block.handsProgress.isNullOrBlank()) {
+        block.handsProgress
+    } else {
+        block.toolTitle.ifEmpty { block.toolName }
+    }
+    Row(
         modifier = modifier
             .fillMaxWidth()
-            .padding(top = if (previewEnabled) thumbnailOverhang else 0.dp),  // reserve space for overhang
+            .height(46.dp)
+            .clip(RoundedCornerShape(23.dp))
+            .background(ChatColors.inputBg)
+            .border(0.5.dp, ChatColors.toolBorder, RoundedCornerShape(23.dp))
+            .clickable(
+                interactionSource = remember { MutableInteractionSource() },
+                indication = null,
+            ) { onOpenDetail(block.id) }
+            .padding(start = if (hasPicture) 6.dp else 14.dp, end = 14.dp),
+        verticalAlignment = Alignment.CenterVertically,
     ) {
-        // Layer 1: Status bar (bottom layer, fills from bottom)
-        Row(
-            modifier = Modifier
-                .fillMaxWidth()
-                .height(barHeight)
-                .align(Alignment.BottomCenter)
-                .shadow(elevation = 8.dp, shape = RoundedCornerShape(10.dp), ambientColor = Color.Black.copy(alpha = 0.06f), spotColor = Color.Black.copy(alpha = 0.12f))
-                .background(ChatColors.inputBg, RoundedCornerShape(10.dp))
-                .border(0.5.dp, ChatColors.toolBorder, RoundedCornerShape(10.dp))
-                .padding(start = barStartPadding, end = 12.dp),
-            verticalAlignment = Alignment.CenterVertically,
-        ) {
-            // Status icon
-            if (isRunning) {
-                CircularProgressIndicator(
-                    modifier = Modifier.size(15.dp),
-                    color = toolAccent,
-                    strokeWidth = 1.5.dp,
-                )
-            } else {
-                val (icon, tint) = when {
-                    isDone -> NmIcons.CheckCircle to ToolCheckColor
-                    isFailed -> NmIcons.Error to ToolErrorColor
-                    isCancelled -> NmIcons.Close to ToolCancelColor
-                    else -> NmIcons.Build to MaterialTheme.colorScheme.onSurfaceVariant
-                }
-                Icon(icon, contentDescription = null, tint = tint, modifier = Modifier.size(15.dp))
-            }
-
-            Spacer(modifier = Modifier.width(6.dp))
-
-            // [T-step-timestamp v2 aa8b1128] Inline HH:mm:ss prefix
-            // removed — see ToolDetailSheet header for the new
-            // "HH:mm:ss · 3s" display, surfaced only inside the
-            // tapped-open detail sheet so the always-visible status bar
-            // stays clean.
-
-            // Tool title
-            // nanoMuse: a finished browser step reads "<title> · Done", the way Muse closes its browser card.
-            val nmTitle = if (isRunning && !block.handsProgress.isNullOrBlank()) {
-                block.handsProgress
-            } else {
-                block.toolTitle.ifEmpty { block.toolName }
-            }
-            Text(
-                text = if (isDone && block.toolName == "browser_use") "$nmTitle · ${stringResource(R.string.nm_tool_done)}" else nmTitle,
-                fontSize = 13.sp,
-                fontWeight = FontWeight.Medium,
-                color = ChatColors.primaryText,
-                maxLines = if (block.toolName == "hands_run") 2 else 1,
-                modifier = Modifier
-                    .weight(1f)
-                    .clickable(
-                        indication = null,
-                        interactionSource = remember { MutableInteractionSource() },
-                    ) { onOpenCurrentDetail() },
-                overflow = TextOverflow.Ellipsis,
-            )
-
-            // Pagination
-            if (toolBlocks.size > 1) {
-                Row(
-                    verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.spacedBy(0.dp),
-                ) {
-                    Icon(
-                        NmIcons.ChevronLeft,
-                        contentDescription = "Previous",
-                        tint = if (currentIndex > 0) MaterialTheme.colorScheme.onSurface
-                               else MaterialTheme.colorScheme.onSurface.copy(alpha = 0.25f),
-                        modifier = Modifier
-                            .size(18.dp)
-                            .clickable(
-                                enabled = currentIndex > 0,
-                                indication = null,
-                                interactionSource = remember { MutableInteractionSource() },
-                            ) { if (currentIndex > 0) currentIndex-- },
-                    )
-                    Text(
-                        "${currentIndex + 1}/${toolBlocks.size}",
-                        fontSize = 11.sp,
-                        fontWeight = FontWeight.Medium,
-                        fontFamily = FontFamily.Monospace,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    )
-                    Icon(
-                        NmIcons.ChevronRight,
-                        contentDescription = "Next",
-                        tint = if (currentIndex < toolBlocks.lastIndex) MaterialTheme.colorScheme.onSurface
-                               else MaterialTheme.colorScheme.onSurface.copy(alpha = 0.25f),
-                        modifier = Modifier
-                            .size(18.dp)
-                            .clickable(
-                                enabled = currentIndex < toolBlocks.lastIndex,
-                                indication = null,
-                                interactionSource = remember { MutableInteractionSource() },
-                            ) { if (currentIndex < toolBlocks.lastIndex) currentIndex++ },
-                    )
-                }
-            }
-            // T170: stop button removed from the floating bar — only the
-            // in-list ToolCallPill keeps the red square. Two stop affordances
-            // on the same active tool felt redundant on tight screens.
-        }
-
-        // Layer 2: Thumbnail floating above the bar (iOS: ZStack overlay)
-        if (previewEnabled) {
+        if (hasPicture) {
             Box(
                 modifier = Modifier
-                    .align(Alignment.TopStart)
-                    .padding(start = thumbnailInset),
+                    .size(34.dp)
+                    .clip(RoundedCornerShape(11.dp))
+                    .background(ChatColors.secondaryBg),
+                contentAlignment = Alignment.Center,
             ) {
-                // [T-android-browser-preview-thumb] Resolve the previous
-                // browser_use screenshot fallback here (toolBlocks is in
-                // scope); ToolPreviewThumbnail uses it for browser_use blocks
-                // whose action did not produce a screenshot.
-                val fallbackImagePath = remember(block.id, toolBlocks) {
-                    if (block.toolName != "browser_use" || block.imageFilePath != null) null
-                    else {
-                        val blockIdx = toolBlocks.indexOfFirst { it.id == block.id }
-                        if (blockIdx <= 0) null
-                        else (blockIdx - 1 downTo 0).firstNotNullOfOrNull { i ->
-                            val prev = toolBlocks[i]
-                            if (prev.toolName == "browser_use") prev.imageFilePath else null
-                        }
-                    }
-                }
                 ToolPreviewThumbnail(
                     block = block,
                     toolAccent = toolAccent,
-                    onClick = { onOpenCurrentDetail() },
+                    onClick = { onOpenDetail(block.id) },
                     fallbackImagePath = fallbackImagePath,
                 )
             }
+            Spacer(Modifier.width(10.dp))
+        } else {
+            Icon(
+                toolIconFor(block.toolName),
+                contentDescription = null,
+                tint = toolAccent,
+                modifier = Modifier.size(17.dp),
+            )
+            Spacer(Modifier.width(10.dp))
+        }
+        Text(
+            text = stepText,
+            fontSize = 13.sp,
+            fontWeight = FontWeight.Medium,
+            color = ChatColors.primaryText,
+            maxLines = 1,
+            overflow = TextOverflow.Ellipsis,
+            modifier = Modifier.weight(1f),
+        )
+        Spacer(Modifier.width(10.dp))
+        if (isRunning) {
+            Box(
+                modifier = Modifier
+                    .size(7.dp)
+                    .clip(CircleShape)
+                    .background(toolAccent),
+            )
+        } else {
+            val (icon, tint) = when {
+                isDone -> NmIcons.CheckCircle to ToolCheckColor
+                isFailed -> NmIcons.Error to ToolErrorColor
+                isCancelled -> NmIcons.Close to ToolCancelColor
+                else -> NmIcons.Build to MaterialTheme.colorScheme.onSurfaceVariant
+            }
+            Icon(icon, contentDescription = null, tint = tint, modifier = Modifier.size(16.dp))
         }
     }
 }

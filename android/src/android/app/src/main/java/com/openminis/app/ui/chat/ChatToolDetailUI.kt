@@ -311,6 +311,10 @@ internal fun ToolDetailSheet(
         sheetState = sheetState,
         dragHandle = null,
         contentWindowInsets = { WindowInsets(0) },
+        // nanoMuse: the panel is one rounded surface in the app's own canvas colour, not
+        // Material's grey sheet with a banded header.
+        containerColor = ChatColors.background,
+        shape = androidx.compose.foundation.shape.RoundedCornerShape(topStart = 26.dp, topEnd = 26.dp),
     ) {
         // nanoMuse (issue #67): inside the sheet's own window, so the back
         // gesture reaches it — the one outside would never be asked.
@@ -319,22 +323,22 @@ internal fun ToolDetailSheet(
             modifier = Modifier
                 .fillMaxWidth()
                 .fillMaxHeight(0.85f)
-                .background(ChatColors.secondaryBg),
+                // nanoMuse: one surface — the header, the frame and the live bar sit on
+                // the same canvas, the way Manus's panel does. No bands, no dividers.
+                .background(ChatColors.background),
         ) {
             // ── Top Nav Bar (iOS: X button + "nanoMuse Computer" + action button) ──
             Row(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .background(ChatColors.sheetHeaderBg)
-                    .padding(horizontal = 16.dp, vertical = 10.dp),
+                    .padding(horizontal = 12.dp, vertical = 10.dp),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
                 // Close button (iOS: xmark in circle)
                 Box(
                     modifier = Modifier
-                        .size(32.dp)
-                        .background(ChatColors.secondaryBg, CircleShape)
-                        .border(0.5.dp, ChatColors.inputIconBorder, CircleShape)
+                        .size(34.dp)
+                        .background(ChatColors.inputBg, CircleShape)
                         .clip(CircleShape)
                         .clickable(onClick = dismiss), // nanoMuse (issue #67)
                     contentAlignment = Alignment.Center,
@@ -410,9 +414,8 @@ internal fun ToolDetailSheet(
                 val hasBrowserUrl = isBrowserTool && browserActionUrl.isNotEmpty()
                 Box(
                     modifier = Modifier
-                        .size(32.dp)
-                        .background(ChatColors.secondaryBg, CircleShape)
-                        .border(0.5.dp, ChatColors.inputIconBorder, CircleShape)
+                        .size(34.dp)
+                        .background(ChatColors.inputBg, CircleShape)
                         .clip(CircleShape)
                         .clickable {
                             if (isShellTool) {
@@ -469,9 +472,6 @@ internal fun ToolDetailSheet(
                     }
                 }
             }
-
-            // Divider
-            HorizontalDivider(thickness = 1.dp, color = ChatColors.sheetHeaderBorder)
 
             // ── Content Area (iOS: tool-specific rendering) ──
             val outputScrollState = rememberScrollState()
@@ -1131,68 +1131,131 @@ internal fun ToolDetailSheet(
                         val stepText = activeHands?.let { io.github.nanomuse.hands.HandsRunProgress.describe(handsContext, it) }
                             ?: block.handsProgress
                             ?: block.toolTitle.ifEmpty { block.toolName }
+                        val pastSteps = activeHands?.history?.dropLast(1).orEmpty()
                         Column(
                             modifier = Modifier
                                 .fillMaxSize()
-                                .background(ChatColors.background)
                                 .verticalScroll(outputScrollState)
-                                .padding(16.dp),
-                            horizontalAlignment = Alignment.CenterHorizontally,
-                            verticalArrangement = Arrangement.spacedBy(12.dp),
+                                .padding(horizontal = 16.dp)
+                                .padding(top = 4.dp, bottom = 8.dp),
                         ) {
-                            if (bitmap != null) {
-                                Image(
-                                    bitmap = bitmap!!.asImageBitmap(),
-                                    contentDescription = "Screen operation preview",
-                                    contentScale = ContentScale.Fit,
-                                    modifier = Modifier
-                                        .fillMaxWidth()
-                                        .heightIn(min = 200.dp, max = 460.dp)
-                                        .clip(RoundedCornerShape(14.dp)),
-                                )
-                            } else {
-                                Box(
-                                    modifier = Modifier
-                                        .fillMaxWidth()
-                                        .height(200.dp)
-                                        .clip(RoundedCornerShape(14.dp))
-                                        .background(ChatColors.inputBg),
-                                    contentAlignment = Alignment.Center,
-                                ) {
-                                    Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                            // nanoMuse: Manus's shape — the mirrored screen sits inside ONE
+                            // rounded, borderless frame and is the centre of attention.
+                            Box(
+                                modifier = Modifier
+                                    .fillMaxWidth()
+                                    .clip(RoundedCornerShape(18.dp))
+                                    .background(ChatColors.inputBg),
+                                contentAlignment = Alignment.Center,
+                            ) {
+                                if (bitmap != null) {
+                                    Image(
+                                        bitmap = bitmap!!.asImageBitmap(),
+                                        contentDescription = "Screen operation preview",
+                                        contentScale = ContentScale.Fit,
+                                        modifier = Modifier
+                                            .fillMaxWidth()
+                                            .heightIn(min = 220.dp, max = 470.dp),
+                                    )
+                                } else {
+                                    Column(
+                                        modifier = Modifier
+                                            .fillMaxWidth()
+                                            .height(220.dp),
+                                        horizontalAlignment = Alignment.CenterHorizontally,
+                                        verticalArrangement = Arrangement.Center,
+                                    ) {
                                         Icon(
                                             toolIconFor(block.toolName),
                                             contentDescription = null,
-                                            tint = toolAccent.copy(alpha = 0.55f),
-                                            modifier = Modifier.size(36.dp),
+                                            tint = toolAccent,
+                                            modifier = Modifier.size(30.dp),
                                         )
-                                        Spacer(Modifier.height(8.dp))
+                                        Spacer(Modifier.height(10.dp))
                                         Text(
                                             text = stepText,
                                             color = ChatColors.secondaryText,
                                             fontSize = 13.sp,
-                                            modifier = Modifier.padding(horizontal = 16.dp),
                                         )
                                     }
                                 }
                             }
-                            if (bitmap != null && stepText.isNotBlank()) {
+                            Spacer(Modifier.height(12.dp))
+                            // nanoMuse: one quiet bar under the frame — a single accent for
+                            // the live state, the current step on one line, the steps before it
+                            // in one tidy row beneath, and the stop action at the trailing edge.
+                            Row(
+                                modifier = Modifier.fillMaxWidth(),
+                                verticalAlignment = Alignment.CenterVertically,
+                            ) {
+                                if (isLive) {
+                                    Box(
+                                        modifier = Modifier
+                                            .size(7.dp)
+                                            .clip(CircleShape)
+                                            .background(toolAccent),
+                                    )
+                                } else {
+                                    Icon(
+                                        NmIcons.CheckCircle,
+                                        contentDescription = null,
+                                        tint = ToolCheckColor,
+                                        modifier = Modifier.size(14.dp),
+                                    )
+                                }
+                                Spacer(Modifier.width(8.dp))
                                 Text(
                                     text = stepText,
+                                    fontSize = 13.sp,
+                                    lineHeight = 17.sp,
                                     color = ChatColors.primaryText,
-                                    fontSize = 14.sp,
-                                    modifier = Modifier.fillMaxWidth(),
+                                    maxLines = 1,
+                                    overflow = TextOverflow.Ellipsis,
+                                    modifier = Modifier.weight(1f),
                                 )
-                            }
-                            if (isLive) {
-                                androidx.compose.material3.TextButton(onClick = { io.github.nanomuse.hands.Hands.stopCurrent("Stopped from chat") }) {
+                                val timing = listOfNotNull(
+                                    block.durationMs.takeIf { it > 0 && !isLive }?.let { formatToolDuration(it) },
+                                    block.startTimeMs.takeIf { it > 0L }?.let { formatStepTimestamp(it) },
+                                ).joinToString(" · ")
+                                if (timing.isNotEmpty()) {
+                                    Spacer(Modifier.width(8.dp))
+                                    Text(
+                                        text = timing,
+                                        fontSize = 10.sp,
+                                        fontFamily = FontFamily.Monospace,
+                                        color = ChatColors.tertiaryText,
+                                        maxLines = 1,
+                                    )
+                                }
+                                if (isLive) {
+                                    Spacer(Modifier.width(6.dp))
                                     Text(
                                         text = stringResource(R.string.nm_hands_stop_run),
+                                        fontSize = 12.sp,
+                                        fontWeight = FontWeight.Medium,
                                         color = MaterialTheme.colorScheme.error,
+                                        modifier = Modifier
+                                            .clip(CircleShape)
+                                            .clickable {
+                                                io.github.nanomuse.hands.Hands.stopCurrent("Stopped from chat")
+                                            }
+                                            .padding(horizontal = 8.dp, vertical = 4.dp),
                                     )
                                 }
                             }
+                            if (pastSteps.isNotEmpty()) {
+                                Spacer(Modifier.height(6.dp))
+                                Text(
+                                    text = pastSteps.joinToString("  ·  "),
+                                    fontSize = 11.sp,
+                                    color = ChatColors.tertiaryText,
+                                    maxLines = 1,
+                                    overflow = TextOverflow.Ellipsis,
+                                    modifier = Modifier.fillMaxWidth(),
+                                )
+                            }
                             if (block.content.isNotBlank()) {
+                                Spacer(Modifier.height(12.dp))
                                 androidx.compose.foundation.text.selection.SelectionContainer {
                                     LazyRevealToolText(
                                         bodyText = block.content,
@@ -1264,8 +1327,9 @@ internal fun ToolDetailSheet(
                     .background(ChatColors.background)
                     .navigationBarsPadding(),
             ) {
-                HorizontalDivider(thickness = 0.5.dp, color = ChatColors.separator)
-
+                // nanoMuse: a screen run's step text lives in its own bar under the frame,
+                // so the title/duration block is skipped there and the bottom row stays quiet.
+                if (block.toolName != "hands_run") {
                 // Tool info row: status icon + title/subtitle + duration
                 Row(
                     modifier = Modifier
@@ -1346,44 +1410,50 @@ internal fun ToolDetailSheet(
                     }
                 }
 
-                // Navigation row: |< ... 1/N ... >|
-                // nanoMuse (issue #67): the arrows only when there is
-                // somewhere to go — a single step showed "1 / 1" between
-                // two dead arrows.
+                }
+
+                // nanoMuse: Manus's rhythm — rewind, one state word, forward, evenly spaced,
+                // no timestamp column and no second status line in this row.
                 val pager = toolBlocks.size > 1
+                val stateLabel = if (isLive) {
+                    null
+                } else if (pager) {
+                    "${currentIdx + 1} / ${toolBlocks.size}"
+                } else when (block.toolStatus) {
+                    ToolBlockStatus.FAILED, ToolBlockStatus.TIMEOUT -> "Failed"
+                    ToolBlockStatus.CANCELLED -> "Stopped"
+                    else -> "Done"
+                }
                 Row(
                     modifier = Modifier
                         .fillMaxWidth()
-                        .padding(horizontal = 24.dp)
-                        .padding(bottom = 8.dp),
+                        .padding(horizontal = 22.dp)
+                        .padding(top = 8.dp, bottom = 10.dp),
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
-                    // Back button (iOS: backward.end.fill)
-                    if (pager) IconButton( // nanoMuse: no arrows for a single step
-                        onClick = { if (currentIdx > 0) currentIdx-- },
-                        enabled = currentIdx > 0,
-                        modifier = Modifier.size(32.dp),
-                    ) {
+                    if (pager) {
                         Icon(
                             NmIcons.SkipPrevious,
                             contentDescription = "Previous",
                             tint = if (currentIdx > 0) ChatColors.primaryText else ChatColors.disabledText,
-                            modifier = Modifier.size(22.dp),
+                            modifier = Modifier
+                                .size(30.dp)
+                                .clip(CircleShape)
+                                .clickable(enabled = currentIdx > 0) { if (currentIdx > 0) currentIdx-- }
+                                .padding(4.dp),
                         )
                     }
-
-                    Spacer(modifier = Modifier.weight(1f))
-
-                    // Center: Live indicator or pagination
+                    Spacer(Modifier.weight(1f))
                     if (isLive) {
                         Row(
                             verticalAlignment = Alignment.CenterVertically,
-                            horizontalArrangement = Arrangement.spacedBy(4.dp),
+                            horizontalArrangement = Arrangement.spacedBy(6.dp),
                         ) {
                             Box(
                                 modifier = Modifier
                                     .size(7.dp)
-                                    .background(Color(0xFF34C759), CircleShape),
+                                    .clip(CircleShape)
+                                    .background(toolAccent),
                             )
                             Text(
                                 "Live",
@@ -1394,34 +1464,28 @@ internal fun ToolDetailSheet(
                         }
                     } else {
                         Text(
-                            // nanoMuse (issue #67): one step says so; a count of one is not a position.
-                            if (pager) "${currentIdx + 1} / ${toolBlocks.size}" else when (block.toolStatus) {
-                                ToolBlockStatus.FAILED, ToolBlockStatus.TIMEOUT -> "Failed"
-                                ToolBlockStatus.CANCELLED -> "Stopped"
-                                else -> "Done"
-                            },
+                            stateLabel ?: "Done",
                             fontSize = 13.sp,
                             fontWeight = FontWeight.Medium,
-                            fontFamily = FontFamily.Monospace,
                             color = ChatColors.secondaryText,
                         )
                     }
-
-                    Spacer(modifier = Modifier.weight(1f))
-
-                    // Forward button (iOS: forward.end.fill)
-                    if (pager) IconButton( // nanoMuse: no arrows for a single step
-                        onClick = { if (currentIdx < toolBlocks.lastIndex) currentIdx++ },
-                        enabled = currentIdx < toolBlocks.lastIndex,
-                        modifier = Modifier.size(32.dp),
-                    ) {
+                    Spacer(Modifier.weight(1f))
+                    if (pager) {
                         Icon(
                             NmIcons.SkipNext,
                             contentDescription = "Next",
                             tint = if (currentIdx < toolBlocks.lastIndex) ChatColors.primaryText else ChatColors.disabledText,
-                            modifier = Modifier.size(22.dp),
+                            modifier = Modifier
+                                .size(30.dp)
+                                .clip(CircleShape)
+                                .clickable(enabled = currentIdx < toolBlocks.lastIndex) {
+                                    if (currentIdx < toolBlocks.lastIndex) currentIdx++
+                                }
+                                .padding(4.dp),
                         )
                     }
+                }
                 }
             }
         }

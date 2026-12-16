@@ -62,6 +62,8 @@ internal object HandsRunProgress {
         val action: Action?,
         val summary: String? = null,
         val previewPath: String? = null,
+        /** The last few step summaries, oldest first, for the panel's step row. */
+        val history: List<String> = emptyList(),
     ) {
         val active: Boolean get() = !phase.terminal
     }
@@ -111,6 +113,12 @@ internal object HandsRunProgress {
         if (current.phase.terminal) return false
         val nextSummary = summary?.trim()?.takeIf { it.isNotEmpty() } ?: current.summary
         val nextPreview = previewPath?.takeIf { it.isNotBlank() } ?: current.previewPath
+        // A new step joins the history; the panel lists the ones before it in one row.
+        val nextHistory = if (nextSummary != null && nextSummary != current.history.lastOrNull()) {
+            (current.history + nextSummary).takeLast(6)
+        } else {
+            current.history
+        }
         _state.value = current.copy(
             phase = phase,
             step = step ?: current.step,
@@ -118,6 +126,7 @@ internal object HandsRunProgress {
             appLabel = appLabel ?: current.appLabel,
             summary = nextSummary,
             previewPath = nextPreview,
+            history = nextHistory,
         )
         return true
     }
