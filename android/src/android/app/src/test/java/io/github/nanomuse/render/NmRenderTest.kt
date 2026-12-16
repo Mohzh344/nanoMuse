@@ -241,7 +241,7 @@ class NmRenderTest {
             io.github.nanomuse.ui.home.NmDrawerRow(
                 label = strings.getString(R.string.nm_devices_title),
                 icon = Icons.Outlined.Devices,
-                value = strings.getString(R.string.nm_hub_service_devices, 1),
+                value = strings.resources.getQuantityString(R.plurals.nm_hub_service_devices, 2, 2),
                 onClick = {},
             )
             io.github.nanomuse.ui.home.NmDrawerRow(
