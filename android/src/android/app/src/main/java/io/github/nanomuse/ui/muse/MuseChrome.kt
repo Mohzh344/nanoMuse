@@ -176,26 +176,25 @@ fun MuseDisc(
     // hairline edge and a slightly translucent face so the content beneath reads
     // through it. 44dp: Muse's control is a touch larger than a Material icon
     // button, and 44dp is also the platform's comfortable target.
+    // The real thing: the content scrolling under the disc is blurred behind it,
+    // then a translucent face and a hairline sit on top.
+    val hazeModifier: Modifier = if (hazeState != null) {
+        Modifier.hazeEffect(state = hazeState) {
+            style = HazeStyle(
+                backgroundColor = MuseTones.surface.copy(alpha = 0.55f),
+                blurRadius = 18.dp,
+                noiseFactor = 0.06f,
+                tints = emptyList(),
+            )
+        }
+    } else {
+        Modifier
+    }
     androidx.compose.material3.Surface(
         modifier = modifier
             .size(44.dp)
             .clip(CircleShape)
-            // The real thing: the content scrolling under the disc is blurred
-            // behind it, then a translucent face and a hairline sit on top.
-            .then(
-                if (hazeState != null) {
-                    Modifier.hazeEffect(state = hazeState) {
-                        style = HazeStyle(
-                            backgroundColor = MuseTones.surface.copy(alpha = 0.55f),
-                            blurRadius = 18.dp,
-                            noiseFactor = 0.06f,
-                            tints = emptyList(),
-                        )
-                    }
-                } else {
-                    Modifier
-                },
-            ),
+            .then(hazeModifier),
         shape = CircleShape,
         color = MuseTones.surface.copy(alpha = 0.94f),
         contentColor = MaterialTheme.colorScheme.onSurface,
