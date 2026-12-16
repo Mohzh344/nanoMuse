@@ -128,7 +128,13 @@ android {
     testOptions {
         unitTests {
             isIncludeAndroidResources = true
-            all { it.maxHeapSize = "3g" }
+            all {
+                it.maxHeapSize = "3g"
+                // nanoMuse: the render harness fails inside Robolectric/Compose
+                // sometimes; a one-line "NullPointerException at File.java:278"
+                // is not enough to fix it from a CI log.
+                it.testLogging { exceptionFormat = org.gradle.api.tasks.testing.logging.TestExceptionFormat.FULL }
+            }
         }
     }
 
