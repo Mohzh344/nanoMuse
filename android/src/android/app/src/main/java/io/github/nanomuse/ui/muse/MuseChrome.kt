@@ -195,6 +195,10 @@ fun MuseDisc(
     androidx.compose.material3.Surface(
         modifier = modifier
             .size(44.dp)
+            // A cast shadow that survives a dark page: two layers, a tight one and
+            // a wider soft one, both nearly black.
+            .shadow(6.dp, CircleShape, clip = false, ambientColor = Color.Black.copy(alpha = 0.55f), spotColor = Color.Black.copy(alpha = 0.65f))
+            .shadow(18.dp, CircleShape, clip = false, ambientColor = Color.Black.copy(alpha = 0.45f), spotColor = Color.Black.copy(alpha = 0.55f))
             .clip(CircleShape)
             .then(hazeModifier),
         shape = CircleShape,
