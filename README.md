@@ -15,10 +15,10 @@ This is an independent Android fork of the open-source [nanoMuse](https://github
 
 ### More improvements
 
-- **58 official connector brand marks** replace letter tiles.
+- **Real logos for 58 connectors** replace letter tiles.
 - **Material Symbols Rounded throughout**, with a specific glyph for each conversation action, including protection, token usage, Skills, MCP servers, Memory, and Read replies.
 - **Compact, animated composer menu**, plus a grey rounded conversation menu with circular icon chips.
-- **A floating Back disc** with backdrop blur and a soft shadow; the header fades out scrolling content below the title.
+- **A floating Back disc** with backdrop blur and a soft shadow; the header keeps its title clear while the list scrolls beneath it.
 - **Cleaner Settings labels** in English sentence case, correctly mirrored Arabic rows, and a selectable color for your own chat bubbles.
 
 ## Screenshots
@@ -58,10 +58,10 @@ An update from this fork normally keeps your data. The official upstream APK use
 </ul>
 <h3>تحسينات أخرى</h3>
 <ul>
-<li><b>58 شعارًا رسميًا للخدمات المتكاملة</b> بدل المربعات التي تحمل الحروف الأولى.</li>
+<li><b>الشعارات الحقيقية لـ58 خدمة متكاملة</b> بدل المربعات التي تحمل الحروف الأولى.</li>
 <li><b>أيقونات Material Symbols Rounded في أنحاء التطبيق.</b> لكل إجراء في قائمة المحادثة رمز يدل عليه، مثل الحماية واستخدام الرموز والمهارات وخوادم MCP والذاكرة وقراءة الردود.</li>
 <li><b>قائمة مرفقات مدمجة ومتحرّكة</b>، وقائمة محادثة رمادية بحواف مستديرة وأيقونات داخل دوائر.</li>
-<li><b>زر رجوع عائم</b> يموّه المحتوى خلفه وله ظل خفيف، مع تلاشي الصفوف أسفل عنوان الصفحة أثناء التمرير.</li>
+<li><b>زر رجوع عائم</b> يموّه المحتوى خلفه وله ظل خفيف، ويبقى عنوان الصفحة واضحًا بينما تمرّ القائمة أسفله.</li>
 <li><b>تسميات إنجليزية متّسقة في الإعدادات</b>، وصفوف تنعكس في الواجهة العربية، وخيار لتغيير لون فقاعة رسائلك.</li>
 </ul>
 <h3>التثبيت</h3>
