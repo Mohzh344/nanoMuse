@@ -1486,7 +1486,6 @@ internal fun ToolDetailSheet(
                         )
                     }
                 }
-                }
             }
         }
     }

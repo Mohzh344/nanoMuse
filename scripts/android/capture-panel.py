@@ -71,9 +71,10 @@ def show(mode, step):
 
 for lang in ("en", "ar"):
     seed(lang)
-    # A real screen to stand in for the mirrored device: the app's own home, photographed.
-    adb("shell", "am", "start", "-W", "-n", f"{PKG}/com.openminis.app.MainActivity")
-    time.sleep(4)
+    # A real screen to stand in for the mirrored device: the system settings page, photographed
+    # the way the hands run photographs whatever app it is driving.
+    adb("shell", "am", "start", "-W", "-a", "android.settings.SETTINGS")
+    time.sleep(3)
     png = adb("exec-out", "screencap", "-p")
     adb("shell", "sh", "-c", f"cat > {PREVIEW}", data=png)
     print(f"{lang}: preview {len(png)} bytes pushed", flush=True)

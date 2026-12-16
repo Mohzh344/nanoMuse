@@ -136,11 +136,25 @@ for lang in ("en", "ar"):
         "nm_open_drawer", "nm_drawer_main_chat", "nm_drawer_search",
         "nm_drawer_settings", "nm_drawer_new_chat", "nm_drawer_side_chats",
         "nm_devices_title", "nm_tab_feed", "nm_tab_ideas", "nm_tab_goals", "nm_tab_library",
+        "nm_setup_start",
     )
     seed(lang)
 
+    # A fresh install can still land on the last setup page (the provider mirror does not
+    # always count), so take its Start button first; the home then shows the hamburger.
+    def drawer_button(n):
+        return n.get("content-desc") == s["nm_open_drawer"]
+
+    first = hierarchy()
+    if not [n for n in nodes(first) if n.get("package") == PKG and drawer_button(n)]:
+        start = [n for n in nodes(first) if n.get("package") == PKG and (n.get("text") or "") == s["nm_setup_start"]]
+        if start:
+            x, y = center_of(start[0])
+            adb("shell", "input", "tap", str(x), str(y))
+            time.sleep(3)
+
     # Home: the round hamburger labelled with the drawer's name.
-    button = wait_node(lambda n: n.get("content-desc") == s["nm_open_drawer"], lang, "drawer-button")
+    button = wait_node(drawer_button, lang, "drawer-button")
     (OUT / f"drawer-{lang}-home.png").write_bytes(adb("exec-out", "screencap", "-p"))
     x, y = center_of(button)
     adb("shell", "input", "tap", str(x), str(y))
