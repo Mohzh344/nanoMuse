@@ -81,13 +81,15 @@ jobs:
             JAR="android-all-instrumented-$VERSION.jar"
             if [ -s "$DIR/$JAR" ]; then echo "$JAR present"; continue; fi
             ok=0
+            # Fast, un-throttled mirrors first: Maven Central's own hosts answer a
+            # shared runner with 429 and each attempt can burn minutes.
             for base in \
-              "https://repo1.maven.org/maven2" \
-              "https://repo.maven.apache.org/maven2" \
               "https://maven.aliyun.com/repository/public" \
-              "https://maven-central.storage-download.googleapis.com/maven2"; do
+              "https://maven-central.storage-download.googleapis.com/maven2" \
+              "https://repo1.maven.org/maven2" \
+              "https://repo.maven.apache.org/maven2"; do
               echo "trying $base for $JAR"
-              if curl -fsSL --connect-timeout 20 --max-time 420 --retry 2 -o "$DIR/$JAR.part" \
+              if curl -fsSL --connect-timeout 15 --max-time 120 --retry 1 -o "$DIR/$JAR.part" \
                 "$base/org/robolectric/android-all-instrumented/$VERSION/$JAR"; then
                 mv "$DIR/$JAR.part" "$DIR/$JAR"; ls -l "$DIR/$JAR"; ok=1; break
               fi
