@@ -1,12 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- nanoMuse: official brand mark, converted from the vendor's own SVG and
-     normalised to its own ink bounds so every tile reads at the same optical size. -->
+<!-- nanoMuse: official brand mark, converted from the vendor's own SVG, path rewritten
+     to fully spaced commands (Android's parser mis-reads the packed arc flags some
+     vendors emit) and normalised to its own ink bounds. -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
     android:width="24dp"
     android:height="24dp"
     android:viewportWidth="24"
     android:viewportHeight="24">
     <group android:translateX="0" android:translateY="0">
-        <path android:fillColor="#FFFFFFFF" android:pathData="M24 0V24l-9.365-8.045V24H0V0ZM2.942 21.087h8.751V9.563l9.365 8.204V2.919L2.942 2.914Z" />
+        <path android:fillColor="#FFFFFFFF" android:pathData="M 24.000 0.000 L 24.000 24.000 L 14.635 15.955 L 14.635 24.000 L 0.000 24.000 L 0.000 0.000 L 24.000 0.000 Z M 2.942 21.087 L 11.693 21.087 L 11.693 9.563 L 21.058 17.767 L 21.058 2.919 L 2.942 2.914 L 2.942 21.087 Z" />
     </group>
 </vector>

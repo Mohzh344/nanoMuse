@@ -1,12 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- nanoMuse: official brand mark, converted from the vendor's own SVG and
-     normalised to its own ink bounds so every tile reads at the same optical size. -->
+<!-- nanoMuse: official brand mark, converted from the vendor's own SVG, path rewritten
+     to fully spaced commands (Android's parser mis-reads the packed arc flags some
+     vendors emit) and normalised to its own ink bounds. -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
     android:width="24dp"
     android:height="24dp"
     android:viewportWidth="24"
     android:viewportHeight="24">
     <group android:translateX="0" android:translateY="0">
-        <path android:fillColor="#FFFFFFFF" android:pathData="M6.49 19.04h-.23L5.13 17.9v-.23l1.73-1.71h1.2l.15.15v1.2L6.5 19.04ZM5.13 6.31V6.1l1.13-1.13h.23L8.2 6.68v1.2l-.15.15h-1.2L5.13 6.31Zm9.96 9.09h-1.65l-.14-.13v-3.83c0-.68-.27-1.2-1.1-1.23-.42 0-.9 0-1.43.02l-.07.08v4.96l-.14.14H8.9l-.13-.14V8.73l.13-.14h3.7a2.6 2.6 0 0 1 2.61 2.6v4.08l-.13.14Zm-8.37-2.44H.14L0 12.82v-1.64l.14-.14h6.58l.14.14v1.64l-.14.14Zm17.14 0h-6.58l-.14-.14v-1.64l.14-.14h6.58l.14.14v1.64l-.14.14ZM11.05 6.55V1.64l.14-.14h1.65l.14.14v4.9l-.14.14h-1.65l-.14-.13Zm0 15.81v-4.9l.14-.14h1.65l.14.13v4.91l-.14.14h-1.65l-.14-.14Z" />
+        <path android:fillColor="#FFFFFFFF" android:pathData="M 6.490 19.040 L 6.260 19.040 L 5.130 17.900 L 5.130 17.670 L 6.860 15.960 L 8.060 15.960 L 8.210 16.110 L 8.210 17.310 L 6.500 19.040 L 6.490 19.040 Z M 5.130 6.310 L 5.130 6.100 L 6.260 4.970 L 6.490 4.970 L 8.200 6.680 L 8.200 7.880 L 8.050 8.030 L 6.850 8.030 L 5.130 6.310 Z M 15.090 15.400 L 13.440 15.400 L 13.300 15.270 L 13.300 11.440 C 13.300 10.760 13.030 10.240 12.200 10.210 C 11.780 10.210 11.300 10.210 10.770 10.230 L 10.700 10.310 L 10.700 15.270 L 10.560 15.410 L 8.900 15.410 L 8.770 15.270 L 8.770 8.730 L 8.900 8.590 L 12.600 8.590 C 13.291 8.587 13.955 8.860 14.445 9.348 C 14.935 9.836 15.210 10.499 15.210 11.190 L 15.210 15.270 L 15.080 15.410 L 15.090 15.400 Z M 6.720 12.960 L 0.140 12.960 L 0.000 12.820 L 0.000 11.180 L 0.140 11.040 L 6.720 11.040 L 6.860 11.180 L 6.860 12.820 L 6.720 12.960 Z M 23.860 12.960 L 17.280 12.960 L 17.140 12.820 L 17.140 11.180 L 17.280 11.040 L 23.860 11.040 L 24.000 11.180 L 24.000 12.820 L 23.860 12.960 Z M 11.050 6.550 L 11.050 1.640 L 11.190 1.500 L 12.840 1.500 L 12.980 1.640 L 12.980 6.540 L 12.840 6.680 L 11.190 6.680 L 11.050 6.550 Z M 11.050 22.360 L 11.050 17.460 L 11.190 17.320 L 12.840 17.320 L 12.980 17.450 L 12.980 22.360 L 12.840 22.500 L 11.190 22.500 L 11.050 22.360 Z" />
     </group>
 </vector>

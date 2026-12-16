@@ -1,12 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- nanoMuse: official brand mark, converted from the vendor's own SVG and
-     normalised to its own ink bounds so every tile reads at the same optical size. -->
+<!-- nanoMuse: official brand mark, converted from the vendor's own SVG, path rewritten
+     to fully spaced commands (Android's parser mis-reads the packed arc flags some
+     vendors emit) and normalised to its own ink bounds. -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
     android:width="24dp"
     android:height="24dp"
-    android:viewportWidth="24.0008"
-    android:viewportHeight="24.0008">
-    <group android:translateX="0.000361111" android:translateY="0.000721851">
-        <path android:fillColor="#FFFFFFFF" android:pathData="M.168 13.988c.272 1.623.86 3.115 1.69 4.423 3.095-.863 5.817-2.495 6.785-6.132 1.065-4.003-.15-8.199-3.057-10.422C1.626 4.364-.657 9.077.168 13.988m23.664-3.975c1.098 6.534-3.308 12.722-9.844 13.819-1.1.185-2.19.214-3.245.103a12.023 12.023 0 0 1-8.46-4.892l19.428-5.57c.279-.08.207-.349-.024-.333l-8.145.569c1.148-1.108 2.021-2.467 1.915-4.345-.214-3.043-3.311-6.013-9.071-7.967a12.016 12.016 0 0 1 6.87-1.333c5.228.548 9.663 4.512 10.576 9.95" />
+    android:viewportWidth="24.0007"
+    android:viewportHeight="24.0007">
+    <group android:translateX="0.000334225" android:translateY="0.00066808">
+        <path android:fillColor="#FFFFFFFF" android:pathData="M 0.168 13.988 C 0.440 15.611 1.028 17.103 1.858 18.411 C 4.953 17.548 7.675 15.916 8.643 12.279 C 9.708 8.276 8.493 4.080 5.586 1.857 C 1.626 4.364 -0.657 9.077 0.168 13.988 Z M 23.832 10.013 C 24.930 16.547 20.524 22.735 13.988 23.832 C 12.888 24.017 11.798 24.046 10.743 23.935 C 7.358 23.576 4.283 21.798 2.283 19.043 L 21.711 13.473 C 21.990 13.393 21.918 13.124 21.687 13.140 L 13.542 13.709 C 14.690 12.601 15.563 11.242 15.457 9.364 C 15.243 6.321 12.146 3.351 6.386 1.397 C 8.493 0.281 10.884 -0.183 13.256 0.064 C 18.484 0.612 22.919 4.576 23.832 10.014 Z" />
     </group>
 </vector>

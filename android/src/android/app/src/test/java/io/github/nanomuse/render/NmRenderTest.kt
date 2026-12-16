@@ -127,6 +127,35 @@ class NmRenderTest {
         )
     }
 
+    /** Every connector mark on its own tile, six to a row, for a whole-set check. */
+    @Composable
+    private fun BrandMarkGrid(ids: List<String>) {
+        val tile = 44.dp
+        Column(Modifier.fillMaxWidth().padding(12.dp)) {
+            ids.chunked(6).forEach { row ->
+                Row(horizontalArrangement = Arrangement.spacedBy(10.dp), modifier = Modifier.padding(bottom = 10.dp)) {
+                    row.forEach { id ->
+                        val res = io.github.nanomuse.ui.connectors.ConnectorIcons.forId(id)
+                        Box(
+                            modifier = Modifier.size(tile).clip(androidx.compose.foundation.shape.RoundedCornerShape(12.dp))
+                                .background(MuseTones.surface),
+                            contentAlignment = Alignment.Center,
+                        ) {
+                            if (res != null) {
+                                Icon(
+                                    painter = androidx.compose.ui.res.painterResource(res),
+                                    contentDescription = id,
+                                    tint = androidx.compose.ui.graphics.Color.White,
+                                    modifier = Modifier.size(tile * 0.66f),
+                                )
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+
     @Composable
     private fun ReactedBubbles() {
         Column(Modifier.fillMaxWidth().padding(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
@@ -367,6 +396,56 @@ class NmRenderTest {
     fun reactedArabic() {
         io.github.nanomuse.ui.chat.NmReactions.toggle(localized("ar"), "render-reacted", "\u2764\uFE0F")
         shot("reacted-ar", "ar", rtl = true) { ReactedBubbles() }
+    }
+
+    @Test
+    fun brandMarkGrid() {
+        val ctx = localized("en")
+        val catalogue = io.github.nanomuse.connectors.ConnectorsCatalogue.parse(
+            ctx.assets.open("nanomuse/connectors.json").bufferedReader().readText(),
+        ).second
+        val ids = catalogue.map { it.id }.filter { io.github.nanomuse.ui.connectors.ConnectorIcons.forId(it) != null }
+        shot("brand-marks", "en", rtl = false) { BrandMarkGrid(ids) }
+
+        // Assert each mark is centred in its tile and fills the intended fraction of it.
+        val png = File(outDir, "brand-marks.png")
+        val bmp = android.graphics.BitmapFactory.decodeFile(png.absolutePath)
+        val density = compose.activity.resources.displayMetrics.density
+        val tilePx = (44 * density).toInt()
+        val gapPx = (10 * density).toInt()
+        val padPx = (12 * density).toInt()
+        val failures = mutableListOf<String>()
+        ids.chunked(6).forEachIndexed { rowIndex, row ->
+            row.forEachIndexed { colIndex, id ->
+                val left = padPx + colIndex * (tilePx + gapPx)
+                val top = padPx + rowIndex * (tilePx + gapPx)
+                var minX = Int.MAX_VALUE; var maxX = -1; var minY = Int.MAX_VALUE; var maxY = -1
+                for (y in top until (top + tilePx).coerceAtMost(bmp.height)) {
+                    for (x in left until (left + tilePx).coerceAtMost(bmp.width)) {
+                        val c = bmp.getPixel(x, y)
+                        val r = android.graphics.Color.red(c); val g = android.graphics.Color.green(c)
+                        val b = android.graphics.Color.blue(c)
+                        // ink = anything clearly lighter than the tile surface
+                        if (r > 120 && g > 120 && b > 120) {
+                            if (x < minX) minX = x; if (x > maxX) maxX = x
+                            if (y < minY) minY = y; if (y > maxY) maxY = y
+                        }
+                    }
+                }
+                if (maxX < 0) { failures.add("$id: no ink"); return@forEachIndexed }
+                val cx = (minX + maxX) / 2f
+                val cy = (minY + maxY) / 2f
+                val tileCx = left + tilePx / 2f
+                val tileCy = top + tilePx / 2f
+                val offX = kotlin.math.abs(cx - tileCx) / tilePx
+                val offY = kotlin.math.abs(cy - tileCy) / tilePx
+                val fill = maxOf(maxX - minX, maxY - minY) / tilePx.toFloat()
+                if (offX > 0.12f || offY > 0.12f) failures.add("%s: off centre (%.2f, %.2f)".format(id, offX, offY))
+                if (fill < 0.5f || fill > 0.95f) failures.add("%s: fill %.2f".format(id, fill))
+            }
+        }
+        println("BRAND-MARK CHECK: ${ids.size} marks, failures=$failures")
+        org.junit.Assert.assertTrue("brand marks off centre or mis-sized: $failures", failures.isEmpty())
     }
 
     @Test

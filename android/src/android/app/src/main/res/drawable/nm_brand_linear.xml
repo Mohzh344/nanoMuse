@@ -1,12 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- nanoMuse: official brand mark, converted from the vendor's own SVG and
-     normalised to its own ink bounds so every tile reads at the same optical size. -->
+<!-- nanoMuse: official brand mark, converted from the vendor's own SVG, path rewritten
+     to fully spaced commands (Android's parser mis-reads the packed arc flags some
+     vendors emit) and normalised to its own ink bounds. -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
     android:width="24dp"
     android:height="24dp"
     android:viewportWidth="24"
     android:viewportHeight="24">
-    <group android:translateX="2.17554e-06" android:translateY="4.35108e-06">
-        <path android:fillColor="#FFFFFFFF" android:pathData="M2.886 4.18A11.982 11.982 0 0 1 11.99 0C18.624 0 24 5.376 24 12.009c0 3.64-1.62 6.903-4.18 9.105L2.887 4.18ZM1.817 5.626l16.556 16.556c-.524.33-1.075.62-1.65.866L.951 7.277c.247-.575.537-1.126.866-1.65ZM.322 9.163l14.515 14.515c-.71.172-1.443.282-2.195.322L0 11.358a12 12 0 0 1 .322-2.195Zm-.17 4.862 9.823 9.824a12.02 12.02 0 0 1-9.824-9.824Z" />
+    <group android:translateX="2.20607e-06" android:translateY="4.41214e-06">
+        <path android:fillColor="#FFFFFFFF" android:pathData="M 2.886 4.180 C 5.165 1.524 8.491 -0.003 11.990 0.000 C 18.624 0.000 24.000 5.376 24.000 12.009 C 24.000 15.649 22.380 18.912 19.820 21.114 L 2.887 4.180 L 2.886 4.180 Z M 1.817 5.626 L 18.373 22.182 C 17.849 22.512 17.298 22.802 16.723 23.048 L 0.951 7.277 C 1.198 6.702 1.488 6.151 1.817 5.627 L 1.817 5.626 Z M 0.322 9.163 L 14.837 23.678 C 14.127 23.850 13.394 23.960 12.642 24.000 L 0.000 11.358 C 0.039 10.618 0.147 9.883 0.322 9.163 Z M 0.152 14.025 L 9.975 23.849 C 4.948 22.990 1.010 19.052 0.151 14.025 L 0.152 14.025 Z" />
     </group>
 </vector>

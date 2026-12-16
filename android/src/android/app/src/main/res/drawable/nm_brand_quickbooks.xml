@@ -1,12 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- nanoMuse: official brand mark, converted from the vendor's own SVG and
-     normalised to its own ink bounds so every tile reads at the same optical size. -->
+<!-- nanoMuse: official brand mark, converted from the vendor's own SVG, path rewritten
+     to fully spaced commands (Android's parser mis-reads the packed arc flags some
+     vendors emit) and normalised to its own ink bounds. -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
     android:width="24dp"
     android:height="24dp"
     android:viewportWidth="24"
     android:viewportHeight="24">
     <group android:translateX="0" android:translateY="0">
-        <path android:fillColor="#FFFFFFFF" android:pathData="M12 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0zm.642 4.1335c.9554 0 1.7296.776 1.7296 1.7332v9.0667h1.6c1.614 0 2.9275-1.3156 2.9275-2.933 0-1.6173-1.3136-2.9333-2.9276-2.9333h-.6654V7.3334h.6654c2.5722 0 4.6577 2.0897 4.6577 4.667 0 2.5774-2.0855 4.6666-4.6577 4.6666H12.642zM7.9837 7.333h3.3291v12.533c-.9555 0-1.73-.7759-1.73-1.7332V9.0662H7.9837c-1.6146 0-2.9277 1.316-2.9277 2.9334 0 1.6175 1.3131 2.9333 2.9277 2.9333h.6654v1.7332h-.6654c-2.5725 0-4.6577-2.0892-4.6577-4.6665 0-2.5771 2.0852-4.6666 4.6577-4.6666Z" />
+        <path android:fillColor="#FFFFFFFF" android:pathData="M 12.000 0.000 C 5.373 0.000 0.000 5.373 0.000 12.000 C 0.000 18.627 5.373 24.000 12.000 24.000 C 18.627 24.000 24.000 18.627 24.000 12.000 C 24.000 5.373 18.627 0.000 12.000 0.000 Z M 12.642 4.133 C 13.597 4.133 14.372 4.909 14.372 5.867 L 14.372 14.933 L 15.972 14.933 C 17.586 14.933 18.899 13.618 18.899 12.000 C 18.899 10.383 17.585 9.067 15.971 9.067 L 15.306 9.067 L 15.306 7.333 L 15.971 7.333 C 18.544 7.333 20.629 9.423 20.629 12.000 C 20.629 14.578 18.544 16.667 15.971 16.667 L 12.642 16.667 L 12.642 4.133 Z M 7.984 7.333 L 11.313 7.333 L 11.313 19.866 C 10.357 19.866 9.583 19.090 9.583 18.133 L 9.583 9.066 L 7.984 9.066 C 6.369 9.066 5.056 10.382 5.056 12.000 C 5.056 13.617 6.369 14.933 7.984 14.933 L 8.649 14.933 L 8.649 16.666 L 7.984 16.666 C 5.411 16.666 3.326 14.577 3.326 12.000 C 3.326 9.423 5.411 7.333 7.984 7.333 Z" />
     </group>
 </vector>
