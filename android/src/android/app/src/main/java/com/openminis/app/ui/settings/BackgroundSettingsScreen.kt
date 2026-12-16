@@ -355,7 +355,7 @@ private fun BgRow(
     icon: ImageVector,
     iconColor: Color,
     title: String,
-    subtitle: String?,
+    subtitle: String? = null,
     onClick: () -> Unit,
 ) {
     Row(
