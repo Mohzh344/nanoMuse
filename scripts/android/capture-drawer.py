@@ -43,12 +43,23 @@ def adb(*args, data=None):
 
 
 def hierarchy():
-    adb("shell", "uiautomator", "dump", DUMP)
-    return adb("exec-out", "cat", DUMP)
+    # uiautomator returns "null root node" while a window is still coming up; retry
+    # instead of parsing an empty file.
+    last = b""
+    for _ in range(8):
+        adb("shell", "uiautomator", "dump", DUMP)
+        last = adb("exec-out", "cat", DUMP)
+        if last.strip().startswith(b"<"):
+            return last
+        time.sleep(2)
+    raise RuntimeError("uiautomator never returned a hierarchy: " + last[:300].decode(errors="replace"))
 
 
 def nodes(xml):
-    return list(ET.fromstring(xml).iter("node"))
+    try:
+        return list(ET.fromstring(xml).iter("node"))
+    except ET.ParseError:
+        return []
 
 
 def center_of(node):
@@ -60,7 +71,7 @@ def bounds(node):
     return tuple(map(int, re.findall(r"\d+", node.get("bounds"))))
 
 
-def wait_node(pred, lang, what, tries=18):
+def wait_node(pred, lang, what, tries=24):
     for _ in range(tries):
         xml = hierarchy()
         found = [n for n in nodes(xml) if n.get("package") == PKG and pred(n)]
@@ -90,6 +101,12 @@ def seed(lang):
     adb("shell", "cmd", "locale", "set-app-locales", PKG, "--user", "0", "--locales", lang)
     launch = adb("shell", "am", "start", "-W", "-n", f"{PKG}/com.openminis.app.MainActivity")
     print(launch.decode(errors="replace"), flush=True)
+    time.sleep(3)
+    # Leave a trace of what the app actually opened on, so a failed capture says
+    # whether the seeded provider reached the home shell or the setup came back.
+    first = hierarchy()
+    (OUT / f"drawer-{lang}-first.xml").write_bytes(first)
+    print(f"{lang} first screen:", [n.get("text") for n in nodes(first) if n.get("text")][:12], flush=True)
 
 
 def density():
