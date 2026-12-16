@@ -187,7 +187,7 @@ class NmRenderTest {
             // let the list measure first, otherwise maxValue is still 0
             androidx.compose.runtime.withFrameNanos { }
             androidx.compose.runtime.withFrameNanos { }
-            scroll.scrollTo(178)
+            scroll.scrollTo(320)
         }
         Box(Modifier.fillMaxSize()) {
             Column(
