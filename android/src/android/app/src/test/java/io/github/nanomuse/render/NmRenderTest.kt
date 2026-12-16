@@ -9,6 +9,7 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.AutoAwesome
@@ -168,7 +169,7 @@ class NmRenderTest {
             Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.TopStart) {
                 Box(
                     Modifier
-                        .fillMaxWidth(0.86f)
+                        .widthIn(max = 420.dp)
                         .background(ChatColors.assistantBubble, androidx.compose.foundation.shape.RoundedCornerShape(22.dp))
                         .padding(horizontal = 16.dp, vertical = 12.dp),
                 ) { MarkdownText(mixed, color = ChatColors.primaryText) }
@@ -176,7 +177,7 @@ class NmRenderTest {
             Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.End) {
                 Box(
                     Modifier
-                        .fillMaxWidth(0.72f)
+                        .widthIn(max = 320.dp)
                         .background(ChatColors.userBubble, androidx.compose.foundation.shape.RoundedCornerShape(22.dp))
                         .padding(horizontal = 16.dp, vertical = 11.dp),
                 ) {

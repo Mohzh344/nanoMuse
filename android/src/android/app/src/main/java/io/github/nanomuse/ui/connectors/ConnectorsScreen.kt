@@ -293,6 +293,7 @@ internal fun ConnectorRow(connector: Connector, state: Connectors.State, onClick
             Text(connector.about(), fontSize = 12.5.sp, lineHeight = 17.sp, color = MaterialTheme.colorScheme.onSurfaceVariant, maxLines = 1, overflow = TextOverflow.Ellipsis)
         }
         // nanoMuse: Muse puts a plain word at the end of the row, not a chevron.
+        Spacer(Modifier.width(12.dp))
         Text(
             text = when (state) {
                 Connectors.State.Connected -> stringResource(R.string.nm_connectors_action_view)
