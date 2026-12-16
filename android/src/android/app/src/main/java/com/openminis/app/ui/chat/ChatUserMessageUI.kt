@@ -378,7 +378,10 @@ internal fun UserMessageBubble(
                         // the dark theme, inverted in light), not onSurface.
                         val textColor = if (isQueued) secondaryTextColor else ChatColors.onUserBubble
                         val bubbleBg = if (isQueued) Color.Transparent else userBubbleColor
-                        val shape = RoundedCornerShape(18.dp)
+                        // nanoMuse: his reference bubble — a big radius and
+                        // generous padding, so a two-word message still reads as
+                        // a comfortable pill rather than a tight box.
+                        val shape = RoundedCornerShape(22.dp)
                         val dashedStroke = if (isQueued) {
                             Modifier.drawBehind {
                                 val stroke = androidx.compose.ui.graphics.drawscope.Stroke(
@@ -433,13 +436,13 @@ internal fun UserMessageBubble(
                                     // Latin words keeps its order.
                                     style = com.openminis.app.ui.theme.NmFonts.styleFor(
                                         message.content,
-                                        MaterialTheme.typography.bodyMedium.copy(fontSize = 16.5.sp),
+                                        MaterialTheme.typography.bodyMedium.copy(fontSize = 17.sp),
                                     ).copy(textDirection = androidx.compose.ui.text.style.TextDirection.Content),
                                     modifier = bubbleModifier
                                         .background(bubbleBg, shape)
                                         .clip(shape)
                                         .then(dashedStroke)
-                                        .padding(horizontal = 14.dp, vertical = 8.dp),
+                                        .padding(horizontal = 16.dp, vertical = 11.dp),
                                 )
                             }
                         }
