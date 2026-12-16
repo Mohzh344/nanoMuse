@@ -171,7 +171,7 @@ class NmRenderTest {
                 items = listOf(
                     io.github.nanomuse.ui.chat.NmAttachItem(strings.getString(R.string.nm_attach_commands), NmIcons.Terminal, {}),
                     io.github.nanomuse.ui.chat.NmAttachItem(strings.getString(R.string.chat_attach_take_photo), NmIcons.CameraAlt, {}),
-                    io.github.nanomuse.ui.chat.NmAttachItem(strings.getString(R.string.chat_attach_choose_photos_videos), NmIcons.PhotoLibrary, {}),
+                    io.github.nanomuse.ui.chat.NmAttachItem(strings.getString(R.string.nm_attach_photos), NmIcons.PhotoLibrary, {}),
                     io.github.nanomuse.ui.chat.NmAttachItem(strings.getString(R.string.chat_attach_add_file), NmIcons.Description, {}),
                 ),
                 onPick = {},
