@@ -141,12 +141,13 @@ class NmRenderTest {
     @Composable
     private fun ConversationMenu(strings: android.content.Context) {
         Box(Modifier.fillMaxSize().background(MuseTones.canvas), contentAlignment = Alignment.Center) {
+            val ar = strings.resources.configuration.locales[0].language == "ar"
             com.openminis.app.ui.components.MinisMenuCard(minWidth = 220.dp) {
                 MenuRow(strings.getString(R.string.nm_msg_copy), NmIcons.ContentCopy)
-                MenuRow("Rename", NmIcons.Edit)
+                MenuRow(if (ar) "إعادة تسمية" else "Rename", NmIcons.Edit)
                 MenuRow(strings.getString(R.string.nm_msg_share), NmIcons.Share)
-                MenuRow("Pin", NmIcons.PushPin)
-                MenuRow("Delete", NmIcons.Delete)
+                MenuRow(if (ar) "تثبيت" else "Pin", NmIcons.PushPin)
+                MenuRow(if (ar) "حذف" else "Delete", NmIcons.Delete)
             }
         }
     }
@@ -186,7 +187,7 @@ class NmRenderTest {
             // let the list measure first, otherwise maxValue is still 0
             androidx.compose.runtime.withFrameNanos { }
             androidx.compose.runtime.withFrameNanos { }
-            scroll.scrollTo(232)
+            scroll.scrollTo(178)
         }
         Box(Modifier.fillMaxSize()) {
             Column(
