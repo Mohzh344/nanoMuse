@@ -1,8 +1,9 @@
 // SPDX-License-Identifier: Apache-2.0
 
-import io.github.nanomuse.ui.icons.NmIcons
 // Adapted from Mika (Copyright 2026 wangzan101) for nanoMuse background screen wireless setup.
 package io.github.nanomuse.ui.hands
+
+import io.github.nanomuse.ui.icons.NmIcons
 
 import android.Manifest
 import android.content.Context
