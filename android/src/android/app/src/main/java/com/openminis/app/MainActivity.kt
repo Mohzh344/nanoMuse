@@ -309,10 +309,12 @@ class MainActivity : ComponentActivity() {
             if (!panelMode.isNullOrBlank()) {
                 val showcaseStep = intent?.getStringExtra("nm_debug_step")
                 val showcasePreview = intent?.getStringExtra("nm_debug_preview")
+                val nightMode = resources.configuration.uiMode and
+                    android.content.res.Configuration.UI_MODE_NIGHT_MASK
                 val showcaseTheme = when (getAppearancePrefs(this).getInt(KEY_THEME_MODE, 0)) {
                     1 -> false
                     2 -> true
-                    else -> isSystemInDarkTheme()
+                    else -> nightMode == android.content.res.Configuration.UI_MODE_NIGHT_YES
                 }
                 setContent {
                     MinisTheme(darkTheme = showcaseTheme, fontScale = 1f) {
