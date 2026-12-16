@@ -181,6 +181,11 @@ class NmRenderTest {
                     MuseRow(strings.getString(R.string.nm_sysfiles_title), {}, NmIcons.Description)
                     MuseRowDivider()
                     MuseRow(strings.getString(R.string.settings_skills), {}, NmIcons.Extension)
+                    // enough rows that the list actually overflows and can scroll
+                    repeat(10) {
+                        MuseRowDivider()
+                        MuseRow(strings.getString(R.string.settings_soul), {}, NmIcons.AutoAwesome)
+                    }
                 }
             }
             io.github.nanomuse.ui.muse.MuseBackDisc(
