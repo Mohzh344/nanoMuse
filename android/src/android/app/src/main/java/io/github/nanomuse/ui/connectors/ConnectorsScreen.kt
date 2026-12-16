@@ -7,6 +7,7 @@ import android.content.Intent
 import android.net.Uri
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -103,6 +104,9 @@ fun ConnectorsScreen(onBack: () -> Unit, onOpenMcp: () -> Unit) {
     // what the account's other devices connected (contract C3): names and kinds, no credentials
     val others by SharedConnectors.others(context).collectAsState()
     var open by remember { mutableStateOf<Connector?>(null) }
+    // nanoMuse: Muse's two segments. "Available" is the catalogue, "Connected"
+    // is what is already wired into this phone.
+    var segment by remember { mutableStateOf(0) }
 
     // tokens near their end get refreshed on the way in; the entries written by the agent show too
     LaunchedEffect(Unit) {
@@ -129,6 +133,41 @@ fun ConnectorsScreen(onBack: () -> Unit, onOpenMcp: () -> Unit) {
                 .padding(padding)
                 .verticalScroll(rememberScrollState()),
         ) {
+            // ── Available / Connected ──────────────────────────────────────
+            Row(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(horizontal = 16.dp, vertical = 10.dp)
+                    .clip(RoundedCornerShape(999.dp))
+                    .background(MuseTones.fill)
+                    .padding(4.dp),
+                horizontalArrangement = Arrangement.spacedBy(4.dp),
+            ) {
+                listOf(
+                    stringResource(R.string.nm_connectors_segment_available),
+                    stringResource(R.string.nm_connectors_segment_connected),
+                ).forEachIndexed { index, label ->
+                    val selected = segment == index
+                    Box(
+                        modifier = Modifier
+                            .weight(1f)
+                            .clip(RoundedCornerShape(999.dp))
+                            .background(if (selected) MuseTones.surface else Color.Transparent)
+                            .clickable { segment = index }
+                            .padding(vertical = 9.dp),
+                        contentAlignment = Alignment.Center,
+                    ) {
+                        Text(
+                            text = label,
+                            fontFamily = io.github.nanomuse.ui.muse.NmType.forText(label),
+                            fontSize = 15.sp,
+                            fontWeight = if (selected) FontWeight.SemiBold else FontWeight.Normal,
+                            color = if (selected) MaterialTheme.colorScheme.onSurface
+                            else MaterialTheme.colorScheme.onSurfaceVariant,
+                        )
+                    }
+                }
+            }
             MuseCaption(stringResource(R.string.nm_connectors_intro), Modifier.padding(top = 4.dp))
             val connected = connectors.count { Connectors.state(context, it, servers) == Connectors.State.Connected }
             if (connected > 0) {
@@ -150,7 +189,9 @@ fun ConnectorsScreen(onBack: () -> Unit, onOpenMcp: () -> Unit) {
             }
             val order = (categories + connectors.map { it.category }).distinct()
             for (category in order) {
-                val group = connectors.filter { it.category == category }
+                val group = connectors
+                    .filter { it.category == category }
+                    .filter { segment == 0 || Connectors.state(context, it, servers) == Connectors.State.Connected }
                 if (group.isEmpty()) continue
                 MuseSectionLabel(categoryName(category))
                 MuseCard {
@@ -251,11 +292,19 @@ private fun ConnectorRow(connector: Connector, state: Connectors.State, onClick:
             Text(connector.name, fontSize = 16.sp, lineHeight = 21.sp, color = MaterialTheme.colorScheme.onSurface, maxLines = 1, overflow = TextOverflow.Ellipsis)
             Text(connector.about(), fontSize = 12.5.sp, lineHeight = 17.sp, color = MaterialTheme.colorScheme.onSurfaceVariant, maxLines = 1, overflow = TextOverflow.Ellipsis)
         }
-        when (state) {
-            Connectors.State.Connected -> Icon(Icons.Outlined.Check, contentDescription = stringResource(R.string.nm_connectors_connected), tint = MuseTones.action, modifier = Modifier.size(20.dp))
-            Connectors.State.NeedsSignIn -> Text(stringResource(R.string.nm_connectors_needs_sign_in), fontSize = 13.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
-            Connectors.State.Off -> Icon(Icons.AutoMirrored.Filled.KeyboardArrowRight, contentDescription = null, tint = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.55f), modifier = Modifier.size(20.dp))
-        }
+        // nanoMuse: Muse puts a plain word at the end of the row, not a chevron.
+        Text(
+            text = when (state) {
+                Connectors.State.Connected -> stringResource(R.string.nm_connectors_action_view)
+                Connectors.State.NeedsSignIn -> stringResource(R.string.nm_connectors_needs_sign_in)
+                Connectors.State.Off -> stringResource(R.string.nm_connectors_action_connect)
+            },
+            fontFamily = io.github.nanomuse.ui.muse.NmType.forText(connector.name),
+            fontSize = 15.sp,
+            fontWeight = if (state == Connectors.State.Connected) FontWeight.Medium else FontWeight.Normal,
+            color = if (state == Connectors.State.Connected) MuseTones.action
+            else MaterialTheme.colorScheme.onSurfaceVariant,
+        )
     }
 }
 

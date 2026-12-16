@@ -1950,4 +1950,9 @@
     <string name="nm_msg_copy">Copy</string>
     <string name="nm_msg_select">Select</string>
     <string name="nm_msg_share">Share</string>
+    <!-- nanoMuse: the Connectors segments and row actions -->
+    <string name="nm_connectors_segment_available">Available</string>
+    <string name="nm_connectors_segment_connected">Connected</string>
+    <string name="nm_connectors_action_view">View</string>
+    <string name="nm_connectors_action_connect">Connect</string>
 </resources>
