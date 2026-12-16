@@ -25,11 +25,8 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.asAndroidBitmap
 import androidx.compose.ui.platform.LocalLayoutDirection
-import androidx.compose.ui.test.captureToImage
-import androidx.compose.ui.test.junit4.createComposeRule
-import androidx.compose.ui.test.onRoot
+import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import com.openminis.app.R
@@ -67,8 +64,12 @@ import java.util.Locale
 @Config(sdk = [34], application = android.app.Application::class)
 class NmRenderTest {
 
+    // An Activity rule, not a bare compose rule: the picture is taken by drawing
+    // the activity's decor view into a bitmap, which is the one capture path that
+    // works under Robolectric (Compose's own captureToImage waits for a hardware
+    // redraw that never happens in a JVM test).
     @get:Rule
-    val compose = createComposeRule()
+    val compose = createAndroidComposeRule<androidx.activity.ComponentActivity>()
 
     // Absolute on purpose: a relative File resolves through
     // System.getProperty("user.dir"), and inside the Robolectric sandbox that
@@ -93,7 +94,14 @@ class NmRenderTest {
                 }
             }
         }
-        val bitmap = compose.onRoot().captureToImage().asAndroidBitmap()
+        compose.waitForIdle()
+        val view = compose.activity.window.decorView
+        val bitmap = Bitmap.createBitmap(
+            view.width.coerceAtLeast(1),
+            view.height.coerceAtLeast(1),
+            Bitmap.Config.ARGB_8888,
+        )
+        view.draw(android.graphics.Canvas(bitmap))
         FileOutputStream(File(outDir, "$name.png")).use {
             bitmap.compress(Bitmap.CompressFormat.PNG, 100, it)
         }
