@@ -155,7 +155,12 @@ class NmRenderTest {
     private fun ScrolledWithDisc(strings: android.content.Context) {
         val scroll = androidx.compose.foundation.rememberScrollState()
         val haze = dev.chrisbanes.haze.rememberHazeState()
-        androidx.compose.runtime.LaunchedEffect(Unit) { scroll.scrollTo(232) }
+        androidx.compose.runtime.LaunchedEffect(Unit) {
+            // let the list measure first, otherwise maxValue is still 0
+            androidx.compose.runtime.withFrameNanos { }
+            androidx.compose.runtime.withFrameNanos { }
+            scroll.scrollTo(232)
+        }
         Box(Modifier.fillMaxSize()) {
             Column(
                 Modifier
