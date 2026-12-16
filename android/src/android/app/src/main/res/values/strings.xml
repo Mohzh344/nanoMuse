@@ -311,7 +311,7 @@
     <string name="soul_icon_error_title">Can\'t use that image</string>
     <string name="soul_icon_error_unreadable">That image couldn\'t be read. Try a different one.</string>
     <string name="soul_icon_error_too_large">That image is too large to store. Try a simpler one.</string>
-    <string name="settings_env_vars">Environment Variables</string>
+    <string name="settings_env_vars">Environment variables</string>
     <string name="settings_env_vars_subtitle">Variables injected into the sandbox</string>
     <string name="settings_section_storage">Storage</string>
     <string name="settings_storage_subtitle">Manage Alpine Linux rootfs and browse files</string>
@@ -1338,7 +1338,7 @@
     <string name="chat_clear_dialog_confirm">Clear</string>
 
     <!-- T235 — Shared Folders (fixed: Shared / Skills / Memory) -->
-    <string name="settings_shared_folders">Shared Folders</string>
+    <string name="settings_shared_folders">Shared folders</string>
     <string name="settings_shared_folders_subtitle">Browse /var/minis shared, skills, and memory</string>
     <string name="shared_folders_title">Shared Folders</string>
     <string name="shared_folders_info_banner">These directories are visible inside the Linux sandbox. Skills and Memory are maintained by nanoMuse Agent tools — do not edit manually.</string>
@@ -1349,9 +1349,9 @@
     <string name="shared_folder_browse_files">Browse Files</string>
 
     <!-- T219-2 — Mount External Folders settings UI -->
-    <string name="settings_mount_external_folders">Mount External Folders</string>
+    <string name="settings_mount_external_folders">Mount external folders</string>
     <string name="settings_mount_external_folders_subtitle">Bind picked folders into /var/minis/mounts/</string>
-    <string name="settings_backup_restore">Backup &amp; Restore</string>
+    <string name="settings_backup_restore">Backup &amp; restore</string>
     <string name="settings_backup_restore_subtitle">Export an encrypted backup, or restore from one</string>
     <!-- [T-android-backup-ui] Backup & Restore screen -->
     <string name="backup_title">Backup &amp; Restore</string>
