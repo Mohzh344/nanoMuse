@@ -467,6 +467,9 @@ internal fun UserMessageBubble(
                         }
                     }
                 }
+                // nanoMuse: the reaction he put on this message, as a small pill
+                // under the bubble on the message's own side.
+                io.github.nanomuse.ui.chat.NmReactionBadge(message.id)
             }
 
             // Long-press context menu — anchored to the bubble itself.
