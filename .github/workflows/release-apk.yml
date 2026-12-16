@@ -144,7 +144,18 @@ jobs:
             echo "Release already exists. Use a new build tag rather than replacing a published APK." >&2
             exit 1
           fi
-          TAG_SHA=$(gh api "repos/$GITHUB_REPOSITORY/commits/$TAG" --jq .sha 2>/dev/null || true)
+          # Read the tag ref itself. `gh api .../commits/<ref>` prints the 422 body on
+          # stdout, so a missing tag used to arrive here as a "SHA" and the guard below
+          # aborted a perfectly good build.
+          TAG_SHA=""
+          if gh api "repos/$GITHUB_REPOSITORY/git/ref/tags/$TAG" > /tmp/tagref.json 2>/dev/null; then
+            TAG_SHA=$(jq -r '.object.sha // empty' /tmp/tagref.json)
+            if [ "$(jq -r '.object.type // empty' /tmp/tagref.json)" = "tag" ]; then
+              PEELED=$(gh api "repos/$GITHUB_REPOSITORY/git/tags/$TAG_SHA" --jq '.object.sha' 2>/dev/null || true)
+              if [[ "$PEELED" =~ ^[0-9a-f]{40}$ ]]; then TAG_SHA="$PEELED"; fi
+            fi
+            if ! [[ "$TAG_SHA" =~ ^[0-9a-f]{40}$ ]]; then TAG_SHA=""; fi
+          fi
           if [ -n "$TAG_SHA" ] && [ "$TAG_SHA" != "$GITHUB_SHA" ]; then
             echo "Existing tag does not match this build's source commit." >&2
             exit 1

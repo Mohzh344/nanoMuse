@@ -108,6 +108,9 @@ fun SideChatDrawer(
     onSystemFiles: (() -> Unit)? = null,
     onDevices: (() -> Unit)? = null,
     onCoding: (() -> Unit)? = null,
+    // nanoMuse: the five destinations the bottom capsule carries, listed in the panel too.
+    selectedTab: HomeTab = HomeTab.CHAT,
+    onOpenTab: (HomeTab) -> Unit = {},
 ) {
     val scope = rememberCoroutineScope()
     var renameTarget by remember { mutableStateOf<ChatSessionEntity?>(null) }
@@ -168,34 +171,7 @@ fun SideChatDrawer(
             modifier = Modifier.padding(start = 20.dp, top = 22.dp, end = 20.dp, bottom = 18.dp),
         )
 
-        // Main chat row — selected when it is what the chat tab shows.
         val mainSelected = currentSessionId == null || currentSessionId == mainSessionId
-        Row(
-            verticalAlignment = Alignment.CenterVertically,
-            modifier = Modifier
-                .padding(horizontal = 12.dp)
-                .fillMaxWidth()
-                .clip(RoundedCornerShape(12.dp))
-                .background(if (mainSelected) nmRowSelected else Color.Transparent)
-                .clickable(onClick = onOpenMain)
-                .padding(horizontal = 14.dp, vertical = 13.dp),
-        ) {
-            Icon(NmIcons.Home, contentDescription = null, modifier = Modifier.size(22.dp), tint = nmInk)
-            Spacer(Modifier.size(14.dp))
-            Text(
-                text = stringResource(R.string.nm_drawer_main_chat),
-                fontSize = 16.sp,
-                fontWeight = FontWeight.Medium,
-                color = nmInk,
-                modifier = Modifier.weight(1f),
-                maxLines = 1,
-                overflow = TextOverflow.Ellipsis,
-            )
-            Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
-                io.github.nanomuse.ui.chat.ChatRunningIndicator(mainSessionId, nmMuted)
-                io.github.nanomuse.ui.chat.UnreadReplyDot(mainSessionId)
-            }
-        }
 
         // nanoMuse: Devices — the account's other Muses, one tap away like a chat (docs/every-device.md)
         if (onDevices != null) {
@@ -208,7 +184,7 @@ fun SideChatDrawer(
                     .clickable(onClick = onDevices)
                     .padding(horizontal = 14.dp, vertical = 13.dp),
             ) {
-                Icon(NmIcons.Devices, contentDescription = null, modifier = Modifier.size(22.dp), tint = nmInk)
+                Icon(NmIcons.Devices, contentDescription = null, modifier = Modifier.size(26.dp), tint = nmInk)
                 Spacer(Modifier.size(14.dp))
                 Text(
                     text = stringResource(R.string.nm_devices_title),
@@ -240,7 +216,7 @@ fun SideChatDrawer(
                     .clickable(onClick = onCoding)
                     .padding(horizontal = 14.dp, vertical = 13.dp),
             ) {
-                Icon(NmIcons.Terminal, contentDescription = null, modifier = Modifier.size(22.dp), tint = nmInk)
+                Icon(NmIcons.Terminal, contentDescription = null, modifier = Modifier.size(26.dp), tint = nmInk)
                 Spacer(Modifier.size(14.dp))
                 Text(
                     text = stringResource(R.string.nm_coding_title),
@@ -308,6 +284,40 @@ fun SideChatDrawer(
                     }
                 }
             }
+        }
+
+        // nanoMuse: his brief — Muse's TABS live in the panel too: the same five
+        // destinations the bottom capsule carries, same order, same glyphs, so the
+        // drawer reaches them as well. The one you are on keeps a rounded highlight.
+        // The capsule itself is untouched.
+        Spacer(Modifier.height(6.dp))
+        NmDrawerRow(
+            label = stringResource(R.string.nm_drawer_main_chat),
+            // Muse's main chat is a filled speech bubble, not a house.
+            icon = NmIcons.ChatBubble,
+            selected = selectedTab == HomeTab.CHAT && mainSelected,
+            muted = nmMuted,
+            ink = nmInk,
+            onClick = onOpenMain,
+            trailing = {
+                Row(
+                    horizontalArrangement = Arrangement.spacedBy(8.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    io.github.nanomuse.ui.chat.ChatRunningIndicator(mainSessionId, nmMuted)
+                    io.github.nanomuse.ui.chat.UnreadReplyDot(mainSessionId)
+                }
+            },
+        )
+        HomeTab.entries.filter { it != HomeTab.CHAT }.forEach { entry ->
+            NmDrawerRow(
+                label = stringResource(entry.label),
+                icon = entry.icon,
+                selected = selectedTab == entry,
+                muted = nmMuted,
+                ink = nmInk,
+                onClick = { onOpenTab(entry) },
+            )
         }
 
         Row(
@@ -597,7 +607,9 @@ fun NmDrawerRow(
             .clickable(onClick = onClick)
             .padding(horizontal = 14.dp, vertical = 15.dp),
     ) {
-        Icon(icon, contentDescription = null, modifier = Modifier.size(24.dp), tint = ink)
+        // nanoMuse: Muse's drawer glyphs are bigger than the old 24dp and read at the
+        // same optical weight as its rows; every row uses this one size.
+        Icon(icon, contentDescription = null, modifier = Modifier.size(26.dp), tint = ink)
         Spacer(Modifier.size(16.dp))
         Text(
             text = label,

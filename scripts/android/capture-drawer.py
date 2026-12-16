@@ -1,0 +1,188 @@
+"""Capture the real chats drawer of an installed nanoMuse debug APK, in both languages.
+
+The drawer is only reachable from the home shell, and a clean install boots into the
+first-run setup instead. Rather than tapping through the provider form, this seeds the
+same preferences the app writes itself: the setup is marked answered and one enabled
+local OpenAI-compatible provider is written to the provider mirror (which the repository
+imports on first launch). The home then shows exactly what a phone with its own key and
+no model group shows.
+"""
+import json
+import re
+import subprocess
+import time
+import xml.etree.ElementTree as ET
+from pathlib import Path
+from xml.sax.saxutils import escape
+
+PKG = "io.github.nanomuse.app"
+OUT = Path("drawer-device-output")
+RES = Path("android/src/android/app/src/main/res")
+DUMP = "/sdcard/drawer-inspect.xml"
+OUT.mkdir(exist_ok=True)
+
+# One enabled OpenAI-compatible provider pointing at a closed local port: it carries a
+# valid (empty) credential, so the app counts it as a provider and leaves the setup.
+PROVIDER = json.dumps({
+    "instances": [{
+        "id": "capture-local",
+        "label": "Local",
+        "providerType": "openAI",
+        "credentialType": "apiKey",
+        "isEnabled": True,
+        "customBaseURL": "http://127.0.0.1:9",
+        "appendV1Suffix": True,
+    }],
+    "modelEntries": [],
+    "modelGroups": [],
+})
+
+
+def adb(*args, data=None):
+    return subprocess.run(["adb", *args], input=data, stdout=subprocess.PIPE, check=True, timeout=40).stdout
+
+
+def hierarchy():
+    adb("shell", "uiautomator", "dump", DUMP)
+    return adb("exec-out", "cat", DUMP)
+
+
+def nodes(xml):
+    return list(ET.fromstring(xml).iter("node"))
+
+
+def center_of(node):
+    x0, y0, x1, y1 = map(int, re.findall(r"\d+", node.get("bounds")))
+    return (x0 + x1) // 2, (y0 + y1) // 2
+
+
+def bounds(node):
+    return tuple(map(int, re.findall(r"\d+", node.get("bounds"))))
+
+
+def wait_node(pred, lang, what, tries=18):
+    for _ in range(tries):
+        xml = hierarchy()
+        found = [n for n in nodes(xml) if n.get("package") == PKG and pred(n)]
+        if found:
+            return found[0]
+        (OUT / f"drawer-{lang}-wait-{what}.xml").write_bytes(xml)
+        time.sleep(2)
+    (OUT / f"drawer-{lang}-wait-{what}-failed.png").write_bytes(adb("exec-out", "screencap", "-p"))
+    raise RuntimeError(f"Never saw {what} on the live app: {lang}")
+
+
+def prefs(name, body):
+    adb("shell", "run-as", PKG, "mkdir", "-p", "shared_prefs")
+    adb("shell", "run-as", PKG, "tee", f"shared_prefs/{name}", data=body.encode())
+
+
+def seed(lang):
+    adb("shell", "am", "force-stop", PKG)
+    # The same preference files the app writes itself: dark theme, AMOLED black like his
+    # phone, the chosen language, the setup answered, and the provider mirror.
+    prefs("appearance_prefs.xml", f'''<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
+<map><int name="theme_mode" value="2"/><boolean name="nm.theme_amoled" value="true"/><string name="app_language">{lang}</string></map>''')
+    prefs("nanomuse.xml", '''<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
+<map><boolean name="setup.done" value="true"/><boolean name="setup.source_chosen" value="true"/><boolean name="setup.hands_seen" value="true"/></map>''')
+    prefs("provider_config.xml", f'''<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
+<map><string name="config">{escape(PROVIDER)}</string></map>''')
+    adb("shell", "cmd", "locale", "set-app-locales", PKG, "--user", "0", "--locales", lang)
+    launch = adb("shell", "am", "start", "-W", "-n", f"{PKG}/com.openminis.app.MainActivity")
+    print(launch.decode(errors="replace"), flush=True)
+
+
+def density():
+    out = adb("shell", "wm", "density").decode()
+    return int(re.search(r"(\d+)", out.split(":")[-1]).group(1)) / 160.0
+
+
+def screen_px():
+    out = adb("shell", "wm", "size").decode()
+    w, h = re.search(r"(\d+)x(\d+)", out).groups()
+    return int(w), int(h)
+
+
+def strings(folder, *names):
+    root = ET.parse(RES / folder / "strings.xml").getroot()
+    out = {}
+    for name in names:
+        node = root.find(f"string[@name='{name}']")
+        out[name] = node.text if node is not None else None
+    return out
+
+
+for lang in ("en", "ar"):
+    folder = "values-ar" if lang == "ar" else "values"
+    s = strings(
+        folder,
+        "nm_open_drawer", "nm_drawer_main_chat", "nm_drawer_search",
+        "nm_drawer_settings", "nm_drawer_new_chat", "nm_drawer_side_chats",
+        "nm_devices_title", "nm_tab_feed", "nm_tab_ideas", "nm_tab_goals", "nm_tab_library",
+    )
+    seed(lang)
+
+    # Home: the round hamburger labelled with the drawer's name.
+    button = wait_node(lambda n: n.get("content-desc") == s["nm_open_drawer"], lang, "drawer-button")
+    (OUT / f"drawer-{lang}-home.png").write_bytes(adb("exec-out", "screencap", "-p"))
+    x, y = center_of(button)
+    adb("shell", "input", "tap", str(x), str(y))
+    time.sleep(1.6)
+
+    xml = hierarchy()
+    (OUT / f"drawer-{lang}-open.xml").write_bytes(xml)
+    (OUT / f"drawer-{lang}-open.png").write_bytes(adb("exec-out", "screencap", "-p"))
+    all_nodes = nodes(xml)
+
+    def node_with_text(text):
+        found = [n for n in all_nodes if n.get("package") == PKG and (n.get("text") or "") == text]
+        assert found, f"Missing {text!r} in the drawer: {lang}"
+        return found[0]
+
+    d = density()
+    w, h = screen_px()
+
+    # 1. The panel is narrow: the tab rows span the drawer minus its 12dp margins.
+    tabs = [
+        node_with_text(s["nm_drawer_main_chat"]),
+        node_with_text(s["nm_tab_feed"]),
+        node_with_text(s["nm_tab_ideas"]),
+        node_with_text(s["nm_tab_goals"]),
+        node_with_text(s["nm_tab_library"]),
+    ]
+    x0, _, x1, _ = bounds(tabs[0])
+    panel = (x1 - x0) + 24 * d
+    assert abs(panel - 0.80 * w) <= 20, f"Panel width {panel:.0f}px, expected {0.80 * w:.0f}px: {lang}"
+    if lang == "ar":
+        assert abs(x1 + 12 * d - w) <= 12, f"Drawer is not on the right in Arabic: {x1} vs {w}"
+    else:
+        assert abs(x0 - 12 * d) <= 12, f"Drawer is not on the left in English: {x0}"
+
+    # 2. The five destinations are listed in Muse's order, between the device row and
+    #    the side-chats section.
+    centres = [(bounds(n)[1] + bounds(n)[3]) // 2 for n in tabs]
+    assert centres == sorted(centres), f"Tab rows are out of order: {lang} {centres}"
+    devices = node_with_text(s["nm_devices_title"])
+    header = [n for n in all_nodes if n.get("package") == PKG and (n.get("text") or "").upper() == s["nm_drawer_side_chats"].upper()]
+    assert header, f"Missing the side-chats header: {lang}"
+    assert bounds(devices)[3] < centres[0], f"Tabs are not below the device row: {lang}"
+    assert centres[-1] < bounds(header[0])[1], f"Tabs are not above the side chats: {lang}"
+
+    # 3. The bottom strip is untouched: settings, search and new are still down there,
+    #    outside the tab list.
+    by_desc = {}
+    for n in all_nodes:
+        desc = n.get("content-desc") or ""
+        if desc in (s["nm_drawer_settings"], s["nm_drawer_new_chat"]):
+            by_desc[desc] = bounds(n)
+    search = node_with_text(s["nm_drawer_search"])
+    assert s["nm_drawer_settings"] in by_desc and s["nm_drawer_new_chat"] in by_desc, f"Missing bottom controls: {lang}"
+    strip = [
+        (by_desc[s["nm_drawer_settings"]][1] + by_desc[s["nm_drawer_settings"]][3]) // 2,
+        (bounds(search)[1] + bounds(search)[3]) // 2,
+        (by_desc[s["nm_drawer_new_chat"]][1] + by_desc[s["nm_drawer_new_chat"]][3]) // 2,
+    ]
+    assert max(strip) - min(strip) <= 10, f"Bottom controls are not on one row: {lang} {strip}"
+    assert min(strip) > centres[-1], f"Bottom controls moved up into the tab list: {lang}"
+
+    print(f"{lang}: panel {panel:.0f}px of {w}px, tab centres {centres}, strip {strip}", flush=True)

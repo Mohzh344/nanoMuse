@@ -20,6 +20,7 @@ import androidx.compose.foundation.layout.consumeWindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.width
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Menu
 import androidx.compose.material.icons.filled.MoreHoriz
@@ -377,10 +378,21 @@ fun NanoMuseHome(
     ModalNavigationDrawer(
         drawerState = drawerState,
         gesturesEnabled = drawerState.isOpen || tab == HomeTab.CHAT,
+        // nanoMuse: Muse's drawer does not dim the chat it slides over — the chat
+        // stays readable beside the panel instead of sinking under a scrim. The
+        // scrim box is still there, so a tap outside the panel still closes it.
+        scrimColor = androidx.compose.ui.graphics.Color.Transparent,
         drawerContent = {
+            // nanoMuse: Muse's panel is narrow and lets the chat stay visible beside
+            // it. Material's default 360dp sheet covered almost the whole phone, so
+            // the width is a share of the window instead — mirrored, the sheet sits on
+            // the right and the same 80% still leaves the chat showing.
+            val drawerWidth = (androidx.compose.ui.platform.LocalConfiguration.current.screenWidthDp * 0.80f).dp
             ModalDrawerSheet(
+                modifier = Modifier.width(drawerWidth),
                 // nanoMuse: pure canvas like Muse's drawer, not the grey sheet.
                 drawerContainerColor = com.openminis.app.ui.theme.ChatColors.background,
+                // Rounded on the edge that faces the chat in either direction.
                 drawerShape = androidx.compose.foundation.shape.RoundedCornerShape(topEnd = 24.dp, bottomEnd = 24.dp),
             ) {
                 SideChatDrawer(
@@ -415,6 +427,18 @@ fun NanoMuseHome(
                     onSystemFiles = { closeDrawer(); navController.safeNavigate(io.github.nanomuse.ui.sysfiles.ROUTE_SYSTEM_FILES) },
                     onDevices = { closeDrawer(); navController.safeNavigate(io.github.nanomuse.ui.cloud.ROUTE_CLOUD_ACCOUNT) },
                     onCoding = { closeDrawer(); navController.safeNavigate(io.github.nanomuse.ui.coding.ROUTE_CODING) },
+                    // The drawer's tab rows land where the bottom capsule's own
+                    // glyphs land, with the capsule's exact behaviour.
+                    selectedTab = tab,
+                    onOpenTab = { picked ->
+                        closeDrawer()
+                        if (picked == HomeTab.CHAT && tab == HomeTab.CHAT && !isMainChat) {
+                            showMain()
+                        } else {
+                            focusManager.clearFocus(force = true)
+                            tab = picked
+                        }
+                    },
                 )
             }
         },

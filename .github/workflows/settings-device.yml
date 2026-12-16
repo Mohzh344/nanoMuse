@@ -65,6 +65,14 @@ jobs:
           adb shell input keyevent 82
           adb install android/src/android/app/build/outputs/apk/debug/app-debug.apk
           python3 scripts/android/capture-settings.py
+      - name: Capture the live chats drawer in both languages
+        run: |
+          sudo chmod a+rw /dev/kvm
+          export ANDROID_USER_HOME="$RUNNER_TEMP/settings-android"
+          export ANDROID_EMULATOR_HOME="$ANDROID_USER_HOME"
+          export ANDROID_AVD_HOME="$ANDROID_USER_HOME/avd"
+          adb start-server
+          python3 scripts/android/capture-drawer.py
       - name: Diagnostics
         if: failure()
         run: |
@@ -74,6 +82,8 @@ jobs:
         if: always()
         with:
           name: live-settings
-          path: settings-device-output/
+          path: |
+            settings-device-output/
+            drawer-device-output/
           if-no-files-found: ignore
           retention-days: 14
