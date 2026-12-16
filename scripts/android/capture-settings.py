@@ -32,6 +32,13 @@ def open_settings(title, lang):
     for _ in range(12):
         xml = hierarchy()
         nodes = list(ET.fromstring(xml).iter("node"))
+        if any(n.get("package") == "android" and n.get("text", "").startswith("Pixel Launcher") for n in nodes):
+            close = next((n for n in nodes if n.get("resource-id") == "android:id/aerr_close"), None)
+            if close is not None:
+                x, y = center_of(close)
+                adb("shell", "input", "tap", str(x), str(y))
+                time.sleep(1)
+                continue
         for node in nodes:
             if node.get("content-desc") == title and node.get("package") == PKG:
                 x, y = center_of(node)
@@ -59,6 +66,27 @@ def confirm(title, back, lang, state):
     raise RuntimeError(f"Missing real Settings title or back control: {lang} {state}")
 
 
+def capture_back_press(center, lang):
+    x, y = map(str, center)
+    # A stationary swipe holds the genuine Android pointer down. Take the
+    # screenshot during the gesture, then let the resulting click go back.
+    with subprocess.Popen(
+        ["adb", "shell", "input", "swipe", x, y, x, y, "5200"],
+        stdout=subprocess.PIPE, stderr=subprocess.PIPE,
+    ) as press:
+        started = time.monotonic()
+        time.sleep(0.42)
+        png = adb("exec-out", "screencap", "-p")
+        (OUT / f"settings-{lang}-pressed.png").write_bytes(png)
+        elapsed = time.monotonic() - started
+        if press.poll() is not None:
+            raise RuntimeError(f"Back press ended before capture: {lang} ({elapsed:.2f}s)")
+        print(f"Captured {lang} back press after {elapsed:.2f}s, pointer still down", flush=True)
+        _, stderr = press.communicate(timeout=8)
+        if press.returncode:
+            raise RuntimeError(f"Press input failed: {lang}: {stderr.decode(errors='replace')}")
+
+
 for lang in ("en", "ar"):
     folder = "values-ar" if lang == "ar" else "values"
     strings = ET.parse(RES / folder / "strings.xml").getroot()
@@ -82,6 +110,6 @@ for lang in ("en", "ar"):
     scrolled = confirm(title, back, lang, "scrolled")
     assert scrolled == top, f"Back control shifted: {top} to {scrolled}"
     (OUT / f"settings-{lang}-scrolled.png").write_bytes(adb("exec-out", "screencap", "-p"))
-    adb("shell", "input", "tap", str(scrolled[0]), str(scrolled[1]))
+    capture_back_press(scrolled, lang)
     time.sleep(1)
     assert not any(n.get("text") == title for n in ET.fromstring(hierarchy()).iter("node")), f"Back did not exit Settings: {lang}"
