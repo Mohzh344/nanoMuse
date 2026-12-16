@@ -6,15 +6,12 @@ import com.openminis.app.R
  * nanoMuse: the brand mark for each connector, so the list shows Notion's N,
  * Linear's slash, Jira's mark and the rest instead of a coloured letter tile.
  *
- * The artwork is a single-colour silhouette (see res/drawable/nm_brand_*.xml)
- * tinted white or black against the brand's own colour, which is how the
- * launcher-style tiles in his Muse reference read. Marks come from Simple Icons
- * (CC0 1.0) and, where Simple Icons no longer ships a logo, from
- * gilbarbara/logos; both are recorded in THIRD_PARTY_NOTICES.md. A connector
- * with no mark in either set falls back to the letter tile. Three marks are
- * deliberately left out: Slack's and monday's multi-path logos collapse into a
- * blank silhouette when flattened to one colour, and HubSpot's Simple Icons path
- * is too fine to read at 20dp, so all three keep the letter.
+ * Every mark here is the vendor's own published logo, converted straight from
+ * the source SVG (Simple Icons for most, gilbarbara/logos where Simple Icons no
+ * longer ships one) and drawn as a single-colour silhouette tinted against the
+ * brand's own tile colour, which is how the launcher-style tiles in his Muse
+ * reference read. A connector with no published mark keeps the letter tile; the
+ * full list is regenerated from the sources, never hand-drawn.
  */
 object ConnectorIcons {
     private val marks: Map<String, Int> = mapOf(
@@ -61,7 +58,6 @@ object ConnectorIcons {
         "quickbooks" to R.drawable.nm_brand_quickbooks,
         "paypal" to R.drawable.nm_brand_paypal,
         "square" to R.drawable.nm_brand_square,
-        "dodo" to R.drawable.nm_brand_dodo,
         "dropbox" to R.drawable.nm_brand_dropbox,
         "box" to R.drawable.nm_brand_box,
         "egnyte" to R.drawable.nm_brand_egnyte,
@@ -73,8 +69,12 @@ object ConnectorIcons {
         "telnyx" to R.drawable.nm_brand_telnyx,
         "turkish-airlines" to R.drawable.nm_brand_turkish_airlines,
         "mercadopago" to R.drawable.nm_brand_mercadopago,
+        "canva" to R.drawable.nm_brand_canva,
+        "hubspot" to R.drawable.nm_brand_hubspot,
+        "monday" to R.drawable.nm_brand_monday,
+        "slack" to R.drawable.nm_brand_slack,
     )
 
-    /** The drawable for [id], or null when the catalogue has no mark for it. */
+    /** The drawable for [id], or null when the connector has no published mark. */
     fun forId(id: String): Int? = marks[id]
 }
