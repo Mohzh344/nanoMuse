@@ -1,5 +1,6 @@
 package io.github.nanomuse.render
 
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.Spacer
 import io.github.nanomuse.ui.icons.NmIcons
 import androidx.compose.ui.zIndex
