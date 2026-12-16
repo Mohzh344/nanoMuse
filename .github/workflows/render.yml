@@ -68,22 +68,20 @@ jobs:
           DIR="$GITHUB_WORKSPACE/robolectric-deps"
           mkdir -p "$DIR"
           # Robolectric loads the SDK the test asks for AND the one the app's
-          # manifest targets, so fetch both.
-          for JAR in \
-            android-all-instrumented-14-robolectric-10818077-i7.jar \
-            android-all-instrumented-15-robolectric-12650502-i7.jar; do
+          # manifest targets, so fetch both. Path shape:
+          #   org/robolectric/android-all-instrumented/<version>/android-all-instrumented-<version>.jar
+          for VERSION in 14-robolectric-10818077-i7 15-robolectric-12650502-i7; do
+            JAR="android-all-instrumented-$VERSION.jar"
             if [ -s "$DIR/$JAR" ]; then echo "$JAR present"; continue; fi
             ok=0
             for base in \
-              "https://maven.aliyun.com/repository/public" \
               "https://repo1.maven.org/maven2" \
               "https://repo.maven.apache.org/maven2" \
+              "https://maven.aliyun.com/repository/public" \
               "https://maven-central.storage-download.googleapis.com/maven2"; do
-              art="${JAR%.jar}"
-              group="org/robolectric/android-all-instrumented"
               echo "trying $base for $JAR"
               if curl -fsSL --connect-timeout 20 --max-time 420 --retry 2 -o "$DIR/$JAR.part" \
-                "$base/$group/$art/$JAR"; then
+                "$base/org/robolectric/android-all-instrumented/$VERSION/$JAR"; then
                 mv "$DIR/$JAR.part" "$DIR/$JAR"; ls -l "$DIR/$JAR"; ok=1; break
               fi
               rm -f "$DIR/$JAR.part"
