@@ -224,7 +224,13 @@ for lang in ("en", "ar"):
         desc = n.get("content-desc") or ""
         if desc in (s["nm_drawer_settings"], s["nm_drawer_new_chat"]):
             by_desc[desc] = bounds(n)
-    search = node_with_text(s["nm_drawer_search"])
+    # The search field carries no text or label of its own (its placeholder is a sibling
+    # Text the accessibility tree drops), so it is found by its class.
+    search = next(
+        (n for n in all_nodes if "EditText" in (n.get("class") or "")),
+        None,
+    )
+    assert search is not None, f"No search field in the drawer: {lang}"
     assert s["nm_drawer_settings"] in by_desc and s["nm_drawer_new_chat"] in by_desc, f"Missing bottom controls: {lang}"
     strip = [
         (by_desc[s["nm_drawer_settings"]][1] + by_desc[s["nm_drawer_settings"]][3]) // 2,
