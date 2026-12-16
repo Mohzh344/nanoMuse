@@ -1,5 +1,9 @@
 package io.github.nanomuse.ui.muse
 
+import dev.chrisbanes.haze.blur.HazeBlurStyle
+import dev.chrisbanes.haze.blur.HazeInput
+import dev.chrisbanes.haze.blur.hazeBlur
+import dev.chrisbanes.haze.HazeState
 import androidx.compose.runtime.getValue
 import androidx.compose.foundation.layout.offset
 import androidx.compose.ui.draw.drawBehind
@@ -75,6 +79,8 @@ fun MuseTopAppBar(
     scrollBehavior: TopAppBarScrollBehavior? = null,
     /** True once content has scrolled under the bar: a soft shadow and a denser surface fade in. */
     scrolled: Boolean = false,
+    /** The scrolling content's haze state, so the disc can frost what passes beneath it. */
+    hazeState: HazeState? = null,
 ) {
     // Muse's bar is flush at rest and lifts the moment content passes under it.
     val lift by androidx.compose.animation.core.animateFloatAsState(
@@ -123,9 +129,16 @@ fun MuseTopAppBar(
             Box(
                 modifier = Modifier
                     .align(Alignment.CenterStart)
-                    .padding(start = if (disc) 12.dp else 0.dp),
+                    .padding(start = if (disc) 12.dp else 0.dp)
+                    // nanoMuse: the disc hangs below the bar so it floats over the
+                    // page, which is what makes a frosted backdrop possible.
+                    .offset(y = if (disc && hazeState != null) 20.dp else 0.dp),
             ) {
-                if (disc) MuseDisc { navigationIcon() } else navigationIcon()
+                if (disc) {
+                    MuseDisc(hazeState = hazeState) { navigationIcon() }
+                } else {
+                    navigationIcon()
+                }
             }
         }
         Row(
@@ -162,14 +175,34 @@ fun MuseTopAppBar(
  * screens (48dp touch target); the disc clips its ripple to 40dp and stays tappable.
  */
 @Composable
-fun MuseDisc(modifier: Modifier = Modifier, content: @Composable () -> Unit) {
+fun MuseDisc(
+    modifier: Modifier = Modifier,
+    hazeState: HazeState? = null,
+    content: @Composable () -> Unit,
+) {
     // nanoMuse: the floating control, done the Material 3 way — a small Surface
     // with tonal elevation and a real cast shadow, lifted off the bar, with a
     // hairline edge and a slightly translucent face so the content beneath reads
     // through it. 44dp: Muse's control is a touch larger than a Material icon
     // button, and 44dp is also the platform's comfortable target.
     androidx.compose.material3.Surface(
-        modifier = modifier.size(44.dp),
+        modifier = modifier
+            .size(44.dp)
+            .clip(CircleShape)
+            // The real thing: the content scrolling under the disc is blurred
+            // behind it, then a translucent face and a hairline sit on top.
+            .then(
+                if (hazeState != null) {
+                    Modifier.hazeBlur(
+                        input = HazeInput.Backdrop(hazeState),
+                        style = androidx.compose.runtime.remember {
+                            HazeBlurStyle { blurRadius(18.dp) }
+                        },
+                    )
+                } else {
+                    Modifier
+                },
+            ),
         shape = CircleShape,
         color = MuseTones.surface.copy(alpha = 0.94f),
         contentColor = MaterialTheme.colorScheme.onSurface,

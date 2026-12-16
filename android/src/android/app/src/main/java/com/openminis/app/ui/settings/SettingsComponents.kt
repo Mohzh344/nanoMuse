@@ -1,5 +1,7 @@
 package com.openminis.app.ui.settings
 
+import dev.chrisbanes.haze.hazeSource
+import dev.chrisbanes.haze.rememberHazeState
 import io.github.nanomuse.ui.icons.NmIcons
 
 import androidx.compose.foundation.background
@@ -92,6 +94,8 @@ fun SettingsScaffold(
     content: @Composable ColumnScope.() -> Unit,
 ) {
     val pageScroll = rememberScrollState()
+    // nanoMuse: the scrolling content is the blur source for the floating back disc.
+    val hazeState = rememberHazeState()
     Scaffold(
         topBar = {
             val titleSlot: @Composable () -> Unit = {
@@ -118,6 +122,7 @@ fun SettingsScaffold(
                 disc = navigation == null,
                 actions = { actions?.invoke() },
                 scrolled = pageScroll.value > 0,
+                hazeState = hazeState,
             )
         },
         floatingActionButton = { floatingActionButton?.invoke() },
@@ -134,7 +139,11 @@ fun SettingsScaffold(
             .padding(padding)
             .imePadding()
         Column(
-            modifier = if (scrollable) baseMod.verticalScroll(pageScroll) else baseMod,
+            modifier = if (scrollable) {
+                baseMod.verticalScroll(pageScroll).hazeSource(hazeState)
+            } else {
+                baseMod
+            },
             content = content,
         )
     }
