@@ -36,6 +36,7 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.luminance
+import androidx.compose.ui.graphics.toArgb
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.openminis.app.R
@@ -70,7 +71,7 @@ object UserBubbleColor {
 
     fun set(context: Context, color: Color?) {
         getAppearancePrefs(context).edit()
-            .putInt(KEY, color?.value?.let { (it and 0xFFFFFFFFL).toInt() } ?: 0)
+            .putInt(KEY, color?.toArgb() ?: 0)
             .apply()
         override.value = color
     }
