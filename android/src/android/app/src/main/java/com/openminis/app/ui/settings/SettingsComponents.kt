@@ -324,12 +324,17 @@ fun SettingsRow(
                 modifier = Modifier.weight(1f),
                 verticalArrangement = Arrangement.spacedBy(1.dp),
             ) {
+                // nanoMuse: the row's leading edge, whichever way the UI runs.
+                val rtl = androidx.compose.ui.platform.LocalLayoutDirection.current ==
+                    androidx.compose.ui.unit.LayoutDirection.Rtl
                 Text(
                     text = title,
                     fontFamily = io.github.nanomuse.ui.muse.NmType.forText(title),
                     fontSize = 17.sp,
                     lineHeight = 22.sp,
                     color = titleColor,
+                    textAlign = if (rtl) androidx.compose.ui.text.style.TextAlign.Right
+                    else androidx.compose.ui.text.style.TextAlign.Left,
                     maxLines = 2,
                     overflow = TextOverflow.Ellipsis,
                 )

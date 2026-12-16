@@ -187,6 +187,11 @@ fun MuseRow(
             )
             Spacer(Modifier.width(16.dp))
         }
+        // nanoMuse: align to the row's leading edge in either direction, so an
+        // English label in an Arabic UI still hugs the right like its Arabic
+        // neighbours instead of drifting to the left.
+        val rtl = androidx.compose.ui.platform.LocalLayoutDirection.current ==
+            androidx.compose.ui.unit.LayoutDirection.Rtl
         Text(
             text = title,
             // The face follows the string: Arabic in IBM Plex Sans Arabic,
@@ -195,6 +200,8 @@ fun MuseRow(
             fontSize = 17.sp,
             lineHeight = 22.sp,
             color = titleColor,
+            textAlign = if (rtl) androidx.compose.ui.text.style.TextAlign.Right
+            else androidx.compose.ui.text.style.TextAlign.Left,
             maxLines = 1,
             overflow = TextOverflow.Ellipsis,
             modifier = Modifier.weight(1f),

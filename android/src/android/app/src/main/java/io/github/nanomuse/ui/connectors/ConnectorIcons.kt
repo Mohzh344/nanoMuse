@@ -11,7 +11,10 @@ import com.openminis.app.R
  * launcher-style tiles in his Muse reference read. Marks come from Simple Icons
  * (CC0 1.0) and, where Simple Icons no longer ships a logo, from
  * gilbarbara/logos; both are recorded in THIRD_PARTY_NOTICES.md. A connector
- * with no mark in either set falls back to the letter tile.
+ * with no mark in either set falls back to the letter tile. Three marks are
+ * deliberately left out: Slack's and monday's multi-path logos collapse into a
+ * blank silhouette when flattened to one colour, and HubSpot's Simple Icons path
+ * is too fine to read at 20dp, so all three keep the letter.
  */
 object ConnectorIcons {
     private val marks: Map<String, Int> = mapOf(
@@ -19,15 +22,12 @@ object ConnectorIcons {
         "linear" to R.drawable.nm_brand_linear,
         "atlassian" to R.drawable.nm_brand_atlassian,
         "asana" to R.drawable.nm_brand_asana,
-        "monday" to R.drawable.nm_brand_monday,
         "clickup" to R.drawable.nm_brand_clickup,
         "todoist" to R.drawable.nm_brand_todoist,
         "airtable" to R.drawable.nm_brand_airtable,
-        "hubspot" to R.drawable.nm_brand_hubspot,
         "close" to R.drawable.nm_brand_close,
         "intercom" to R.drawable.nm_brand_intercom,
         "calcom" to R.drawable.nm_brand_calcom,
-        "slack" to R.drawable.nm_brand_slack,
         "discord" to R.drawable.nm_brand_discord,
         "github" to R.drawable.nm_brand_github,
         "gitlab" to R.drawable.nm_brand_gitlab,

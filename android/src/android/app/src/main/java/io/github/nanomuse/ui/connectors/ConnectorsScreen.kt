@@ -19,6 +19,7 @@ import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -288,12 +289,41 @@ internal fun ConnectorRow(connector: Connector, state: Connectors.State, onClick
     ) {
         LetterMark(connector, 34.dp)
         Spacer(Modifier.width(14.dp))
+        // nanoMuse: name over description in one column that stops short of the
+        // action; the action gets its own reserved slot so the description can
+        // never run under it. Alignment is the row's leading edge in either
+        // direction, not the paragraph's own (an English description in an
+        // Arabic UI still hugs the right).
+        val rtl = androidx.compose.ui.platform.LocalLayoutDirection.current ==
+            androidx.compose.ui.unit.LayoutDirection.Rtl
+        val labelAlign = if (rtl) androidx.compose.ui.text.style.TextAlign.Right
+        else androidx.compose.ui.text.style.TextAlign.Left
         Column(Modifier.weight(1f)) {
-            Text(connector.name, fontSize = 16.sp, lineHeight = 21.sp, color = MaterialTheme.colorScheme.onSurface, maxLines = 1, overflow = TextOverflow.Ellipsis)
-            Text(connector.about(), fontSize = 12.5.sp, lineHeight = 17.sp, color = MaterialTheme.colorScheme.onSurfaceVariant, maxLines = 1, overflow = TextOverflow.Ellipsis)
+            Text(
+                connector.name,
+                fontSize = 16.sp,
+                lineHeight = 21.sp,
+                color = MaterialTheme.colorScheme.onSurface,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
+                textAlign = labelAlign,
+                modifier = Modifier.fillMaxWidth(),
+            )
+            Text(
+                connector.about(),
+                fontSize = 12.5.sp,
+                lineHeight = 17.sp,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
+                textAlign = labelAlign,
+                modifier = Modifier.fillMaxWidth(),
+            )
         }
-        // nanoMuse: Muse puts a plain word at the end of the row, not a chevron.
+        // nanoMuse: Muse puts a plain word at the end of the row, not a chevron,
+        // in a fixed slot so every row's action lines up.
         Spacer(Modifier.width(12.dp))
+        Box(Modifier.widthIn(min = 64.dp), contentAlignment = Alignment.CenterEnd) {
         Text(
             text = when (state) {
                 Connectors.State.Connected -> stringResource(R.string.nm_connectors_action_view)
@@ -305,7 +335,10 @@ internal fun ConnectorRow(connector: Connector, state: Connectors.State, onClick
             fontWeight = if (state == Connectors.State.Connected) FontWeight.Medium else FontWeight.Normal,
             color = if (state == Connectors.State.Connected) MuseTones.action
             else MaterialTheme.colorScheme.onSurfaceVariant,
+            textAlign = androidx.compose.ui.text.style.TextAlign.End,
+            modifier = Modifier.fillMaxWidth(),
         )
+        }
     }
 }
 
