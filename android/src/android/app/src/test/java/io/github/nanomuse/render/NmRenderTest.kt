@@ -24,6 +24,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
@@ -154,27 +155,36 @@ class NmRenderTest {
 
     @Composable
     private fun ChatBubbles() {
+        // Mirrors how ChatScreen lays a turn out: the assistant's bubble on the
+        // conversation's start side, the person's bubble on its end side. That
+        // side follows the UI direction (End flips with the layout), never the
+        // direction of the message text — an Arabic message in an English UI is
+        // still the person's own message and stays on the right.
         Column(
             Modifier.fillMaxWidth().padding(16.dp),
             verticalArrangement = Arrangement.spacedBy(10.dp),
         ) {
-            Box(
-                Modifier
-                    .fillMaxWidth(0.86f)
-                    .background(ChatColors.assistantBubble, androidx.compose.foundation.shape.RoundedCornerShape(22.dp))
-                    .padding(horizontal = 16.dp, vertical = 12.dp),
-            ) { MarkdownText(mixed, color = ChatColors.primaryText) }
-            Box(
-                Modifier
-                    .fillMaxWidth(0.6f)
-                    .background(ChatColors.userBubble, androidx.compose.foundation.shape.RoundedCornerShape(22.dp))
-                    .padding(horizontal = 16.dp, vertical = 11.dp),
-            ) {
-                Text(
-                    text = "هل وش كتقدر تهدر بالعربية؟ Hello, 2026",
-                    style = MaterialTheme.typography.bodyMedium,
-                    color = ChatColors.onUserBubble,
-                )
+            Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.TopStart) {
+                Box(
+                    Modifier
+                        .fillMaxWidth(0.86f)
+                        .background(ChatColors.assistantBubble, androidx.compose.foundation.shape.RoundedCornerShape(22.dp))
+                        .padding(horizontal = 16.dp, vertical = 12.dp),
+                ) { MarkdownText(mixed, color = ChatColors.primaryText) }
+            }
+            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.End) {
+                Box(
+                    Modifier
+                        .fillMaxWidth(0.72f)
+                        .background(ChatColors.userBubble, androidx.compose.foundation.shape.RoundedCornerShape(22.dp))
+                        .padding(horizontal = 16.dp, vertical = 11.dp),
+                ) {
+                    Text(
+                        text = "هل وش كتقدر تهدر بالعربية؟ Hello, 2026 عام",
+                        style = MaterialTheme.typography.bodyMedium,
+                        color = ChatColors.onUserBubble,
+                    )
+                }
             }
         }
     }
