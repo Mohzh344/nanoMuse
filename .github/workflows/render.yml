@@ -50,6 +50,9 @@ jobs:
           set -euo pipefail
           export GOROOT="$(go env GOROOT)" GOPATH="$(go env GOPATH)"
           export PATH="$GOPATH/bin:$PATH"
+          command -v gomobile >/dev/null || go install golang.org/x/mobile/cmd/gomobile@latest
+          command -v gobind >/dev/null || go install golang.org/x/mobile/cmd/gobind@latest
+          gomobile init
           mkdir -p android/src/android/app/libs
           if [ -f android/src/android/app/libs/rclone.aar ]; then
             echo "rclone.aar already present"
