@@ -32,6 +32,13 @@ def open_settings(title, lang):
     for _ in range(12):
         xml = hierarchy()
         nodes = list(ET.fromstring(xml).iter("node"))
+        if any(n.get("package") == "android" and n.get("text", "").startswith("Pixel Launcher") for n in nodes):
+            close = next((n for n in nodes if n.get("resource-id") == "android:id/aerr_close"), None)
+            if close is not None:
+                x, y = center_of(close)
+                adb("shell", "input", "tap", str(x), str(y))
+                time.sleep(1)
+                continue
         for node in nodes:
             if node.get("content-desc") == title and node.get("package") == PKG:
                 x, y = center_of(node)
