@@ -35,7 +35,10 @@ import io.github.nanomuse.ui.home.MuseTones
 @Composable
 fun NmReactionBadge(messageId: String, refresh: Int = 0) {
     val context = LocalContext.current
-    val emoji = remember(messageId, refresh) { NmReactions.of(context, messageId) } ?: return
+    // Reading the store's counter subscribes this badge, so choosing an emoji in
+    // the menu draws the capsule at once instead of on the next rebind.
+    val stamp = NmReactions.version.intValue + refresh
+    val emoji = remember(messageId, stamp) { NmReactions.of(context, messageId) } ?: return
     // nanoMuse: Muse's reaction chip — a small capsule that sits on the bubble's
     // bottom edge rather than under it, on the card tone so it reads as a badge
     // and not as a glyph floating on the page.

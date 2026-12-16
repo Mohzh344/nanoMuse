@@ -163,27 +163,24 @@ fun MuseTopAppBar(
  */
 @Composable
 fun MuseDisc(modifier: Modifier = Modifier, content: @Composable () -> Unit) {
-    Box(
-        modifier = modifier
-            // 44dp: Muse's floating back control is a touch larger than a
-            // Material icon button, and 44dp is also the platform's minimum
-            // comfortable target.
-            .size(44.dp)
-            // nanoMuse: a genuinely floating control — a real cast shadow under the
-            // disc, not a flat circle printed on the bar.
-            .shadow(
-                elevation = 8.dp,
-                shape = CircleShape,
-                clip = false,
-                ambientColor = Color.Black.copy(alpha = 0.45f),
-                spotColor = Color.Black.copy(alpha = 0.55f),
-            )
-            .clip(CircleShape)
-            .background(MuseTones.surface),
-        contentAlignment = Alignment.Center,
+    // nanoMuse: the floating control, done the Material 3 way — a small Surface
+    // with tonal elevation and a real cast shadow, lifted off the bar, with a
+    // hairline edge and a slightly translucent face so the content beneath reads
+    // through it. 44dp: Muse's control is a touch larger than a Material icon
+    // button, and 44dp is also the platform's comfortable target.
+    androidx.compose.material3.Surface(
+        modifier = modifier.size(44.dp),
+        shape = CircleShape,
+        color = MuseTones.surface.copy(alpha = 0.94f),
+        contentColor = MaterialTheme.colorScheme.onSurface,
+        tonalElevation = 6.dp,
+        shadowElevation = 12.dp,
+        border = androidx.compose.foundation.BorderStroke(0.75.dp, MuseTones.hairline),
     ) {
-        CompositionLocalProvider(LocalContentColor provides MaterialTheme.colorScheme.onSurface) {
-            content()
+        Box(contentAlignment = Alignment.Center) {
+            CompositionLocalProvider(LocalContentColor provides MaterialTheme.colorScheme.onSurface) {
+                content()
+            }
         }
     }
 }

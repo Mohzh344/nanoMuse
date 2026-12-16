@@ -1298,7 +1298,7 @@
     <string name="nm_chat_background_title">خلفية الدردشة</string>
     <string name="nm_chat_background_footer">لكل الدردشات على هذا الجهاز. تتطابق الألوان مع الوضع الفاتح أو الداكن. اختر الافتراضي لإعادة التعيين.</string>
     <string name="nm_chat_background_default">الافتراضي</string>
-    <string name="nm_chat_background_warm">داافئ</string>
+    <string name="nm_chat_background_warm">دافئ</string>
     <string name="nm_chat_background_blue">أزرق</string>
     <string name="nm_chat_background_green">أخضر</string>
     <string name="nm_chat_background_purple">بنفسجي</string>

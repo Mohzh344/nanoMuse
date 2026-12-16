@@ -4348,7 +4348,8 @@ fun ChatScreen(
                                     )
                                 }
                             } } // nanoMuse: bubble
-                            is FlatChatItem.AssistantMarkdownBlock -> BoundsTrackedBlock(
+                            is FlatChatItem.AssistantMarkdownBlock -> androidx.compose.foundation.layout.Column {
+                              BoundsTrackedBlock(
                                 messageId = item.messageId,
                                 slotKey = "mdblock:${item.parentBlockId}:${item.blockIndex}",
                                 markdown = item.messageMarkdown,
@@ -4371,6 +4372,17 @@ fun ChatScreen(
                                     )
                                 }
                             } } // nanoMuse: bubble
+                              // nanoMuse: the reaction on this reply, as a capsule on the
+                              // bubble's bottom edge, on the message's own side.
+                              if (item.isLastBlockOfMessage) {
+                                  androidx.compose.foundation.layout.Row(
+                                      modifier = androidx.compose.ui.Modifier.fillMaxWidth(),
+                                      horizontalArrangement = androidx.compose.foundation.layout.Arrangement.Start,
+                                  ) {
+                                      io.github.nanomuse.ui.chat.NmReactionBadge(item.messageId)
+                                  }
+                              }
+                            }
                             is FlatChatItem.AssistantThinking -> {
                                 // T300: hide Deep Thinking block when the user
                                 // currently has thinking turned off — even if

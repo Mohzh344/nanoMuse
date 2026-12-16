@@ -301,10 +301,18 @@ object NmReactions {
 
     fun of(context: Context, id: String): String? = read(context)[id]
 
+    /**
+     * nanoMuse: a counter the badges watch. The store is a preference file, not a
+     * flow, so without this a message already on screen would not know that a
+     * reaction was just written and the capsule would only appear on rebind.
+     */
+    val version = androidx.compose.runtime.mutableIntStateOf(0)
+
     fun toggle(context: Context, id: String, emoji: String) {
         val current = read(context).toMutableMap()
         if (current[id] == emoji) current.remove(id) else current[id] = emoji
         val raw = current.entries.joinToString(";") { "${it.key}=${it.value}" }
         com.openminis.app.ui.settings.getAppearancePrefs(context).edit().putString(KEY, raw).apply()
+        version.intValue++
     }
 }
