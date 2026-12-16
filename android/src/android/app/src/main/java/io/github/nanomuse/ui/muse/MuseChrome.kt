@@ -2,9 +2,6 @@ package io.github.nanomuse.ui.muse
 
 import dev.chrisbanes.haze.hazeEffect
 import dev.chrisbanes.haze.HazeStyle
-import dev.chrisbanes.haze.blur.HazeBlurStyle
-import dev.chrisbanes.haze.blur.HazeInput
-import dev.chrisbanes.haze.blur.hazeBlur
 import dev.chrisbanes.haze.HazeState
 import androidx.compose.runtime.getValue
 import androidx.compose.foundation.layout.offset
