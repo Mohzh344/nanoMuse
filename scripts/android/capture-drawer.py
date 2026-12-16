@@ -192,8 +192,15 @@ for lang in ("en", "ar"):
         node_with_text(s["nm_tab_goals"]),
         node_with_text(s["nm_tab_library"]),
     ]
+    # The scrim is the full-height, narrower-than-screen node that carries the "close the
+    # navigation menu" label — in whichever language the app is running.
     scrim = next(
-        (n for n in all_nodes if (n.get("content-desc") or "").startswith("Close navigation")),
+        (
+            n for n in all_nodes
+            if (n.get("content-desc") or "")
+            and (bounds(n)[3] - bounds(n)[1]) >= h - 2
+            and (bounds(n)[2] - bounds(n)[0]) < w
+        ),
         None,
     )
     assert scrim is not None, f"No scrim node to measure the panel against: {lang}"

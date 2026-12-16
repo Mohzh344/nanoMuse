@@ -74,6 +74,8 @@ jobs:
           adb start-server
           python3 scripts/android/capture-drawer.py
       - name: Capture the live tool panel in both languages
+        # Runs even when the drawer capture trips, so both sets of frames arrive together.
+        if: always()
         run: |
           export ANDROID_USER_HOME="$RUNNER_TEMP/settings-android"
           export ANDROID_EMULATOR_HOME="$ANDROID_USER_HOME"
