@@ -1,5 +1,7 @@
 package io.github.nanomuse.ui.avatar
 
+import io.github.nanomuse.ui.icons.NmIcons
+
 import android.graphics.Bitmap
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
@@ -141,7 +143,7 @@ fun AvatarShareSheet(onDismiss: () -> Unit) {
                     colors = ButtonDefaults.buttonColors(containerColor = MuseTones.action, contentColor = Color.White),
                     modifier = Modifier.fillMaxWidth().height(48.dp),
                 ) {
-                    Icon(Icons.Outlined.Share, contentDescription = null, modifier = Modifier.size(18.dp))
+                    Icon(NmIcons.Share, contentDescription = null, modifier = Modifier.size(18.dp))
                     Spacer(Modifier.width(8.dp))
                     Text(stringResource(R.string.nm_avatar_share_system), fontSize = 15.sp, fontWeight = FontWeight.Medium)
                 }

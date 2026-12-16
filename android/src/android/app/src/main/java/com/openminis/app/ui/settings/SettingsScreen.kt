@@ -1,5 +1,7 @@
 package com.openminis.app.ui.settings
 
+import io.github.nanomuse.ui.icons.NmIcons
+
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -151,7 +153,7 @@ fun SettingsScreen(
                 navigationIcon = {
                     IconButton(onClick = onBack) {
                         Icon(
-                            Icons.AutoMirrored.Filled.ArrowBack,
+                            NmIcons.ArrowBack,
                             contentDescription = stringResource(R.string.settings_back),
                         )
                     }
@@ -201,7 +203,7 @@ fun SettingsScreen(
                 val cloudAccount = io.github.nanomuse.cloud.NanoMuseCloud.account(context)
                 io.github.nanomuse.ui.muse.MuseRow(
                     title = stringResource(R.string.nm_cloud_title),
-                    icon = Icons.Outlined.CloudQueue,
+                    icon = NmIcons.CloudQueue,
                     value = when {
                         cloudAccount == null || !io.github.nanomuse.cloud.NanoMuseCloud.isSignedIn(context) -> stringResource(R.string.nm_cloud_row_sign_in)
                         // Money relays: what is left of the pool, the account page's headline figure;
@@ -216,14 +218,14 @@ fun SettingsScreen(
                 io.github.nanomuse.ui.muse.MuseRowDivider()
                 io.github.nanomuse.ui.muse.MuseRow(
                     title = stringResource(R.string.settings_manage_providers),
-                    icon = Icons.Outlined.Lock,
+                    icon = NmIcons.Lock,
                     onClick = onProvidersClick,
                 )
                 io.github.nanomuse.ui.muse.MuseRowDivider()
                 // nanoMuse: the image and video models moved into the Models card above (0.1.41).
                 io.github.nanomuse.ui.muse.MuseRow(
                     title = stringResource(R.string.settings_token_usage),
-                    icon = Icons.Outlined.BarChart,
+                    icon = NmIcons.BarChart,
                     onClick = onUsageClick,
                 )
             }
@@ -231,24 +233,24 @@ fun SettingsScreen(
 
             // -- The agent --
             io.github.nanomuse.ui.muse.MuseCard {
-                io.github.nanomuse.ui.muse.MuseRow(title = stringResource(R.string.settings_soul), icon = Icons.Outlined.AutoAwesome, onClick = onSoulClick)
+                io.github.nanomuse.ui.muse.MuseRow(title = stringResource(R.string.settings_soul), icon = NmIcons.AutoAwesome, onClick = onSoulClick)
                 io.github.nanomuse.ui.muse.MuseRowDivider()
-                io.github.nanomuse.ui.muse.MuseRow(title = stringResource(R.string.nm_avatar_title), icon = Icons.Outlined.Face, onClick = onAvatarClick)
+                io.github.nanomuse.ui.muse.MuseRow(title = stringResource(R.string.nm_avatar_title), icon = NmIcons.Face, onClick = onAvatarClick)
                 io.github.nanomuse.ui.muse.MuseRowDivider()
-                io.github.nanomuse.ui.muse.MuseRow(title = stringResource(R.string.settings_memory), icon = Icons.Outlined.Psychology, onClick = onMemoryClick)
+                io.github.nanomuse.ui.muse.MuseRow(title = stringResource(R.string.settings_memory), icon = NmIcons.Psychology, onClick = onMemoryClick)
                 io.github.nanomuse.ui.muse.MuseRowDivider()
-                io.github.nanomuse.ui.muse.MuseRow(title = stringResource(R.string.nm_sysfiles_title), icon = Icons.Outlined.Description, onClick = onSystemFilesClick)
+                io.github.nanomuse.ui.muse.MuseRow(title = stringResource(R.string.nm_sysfiles_title), icon = NmIcons.Description, onClick = onSystemFilesClick)
                 io.github.nanomuse.ui.muse.MuseRowDivider()
-                io.github.nanomuse.ui.muse.MuseRow(title = stringResource(R.string.settings_skills), icon = Icons.Outlined.Extension, onClick = onSkillsClick)
+                io.github.nanomuse.ui.muse.MuseRow(title = stringResource(R.string.settings_skills), icon = NmIcons.Extension, onClick = onSkillsClick)
                 io.github.nanomuse.ui.muse.MuseRowDivider()
                 // nanoMuse: one entry for every service the agent can be let into — the connectors
                 // catalogue, with the person's own MCP servers behind it (the MCP page is reached from there).
-                io.github.nanomuse.ui.muse.MuseRow(title = stringResource(R.string.nm_connectors_title), icon = Icons.Outlined.Link, onClick = onConnectorsClick)
+                io.github.nanomuse.ui.muse.MuseRow(title = stringResource(R.string.nm_connectors_title), icon = NmIcons.Link, onClick = onConnectorsClick)
                 io.github.nanomuse.ui.muse.MuseRowDivider()
                 // nanoMuse: the phone's screen as a hand — off by default.
                 io.github.nanomuse.ui.muse.MuseRow(
                     title = stringResource(R.string.nm_hands_title),
-                    icon = Icons.Outlined.TouchApp,
+                    icon = NmIcons.TouchApp,
                     value = stringResource(if (io.github.nanomuse.hands.Hands.enabled(context)) R.string.nm_hands_on else R.string.nm_hands_off),
                     onClick = onHandsClick,
                 )
@@ -260,7 +262,7 @@ fun SettingsScreen(
                     val computers = hubDevices.count { it.id != me && it.isComputer }
                     io.github.nanomuse.ui.muse.MuseRow(
                         title = stringResource(R.string.nm_pc_title),
-                        icon = Icons.Outlined.Computer,
+                        icon = NmIcons.Computer,
                         value = if (computers == 0) stringResource(R.string.nm_pc_none_short) else computers.toString(),
                         onClick = onComputersClick,
                     )
@@ -273,66 +275,66 @@ fun SettingsScreen(
                     val withCoding = hubDevices.count { it.id != me && it.online && it.actions.contains("coding.sessions") }
                     io.github.nanomuse.ui.muse.MuseRow(
                         title = stringResource(R.string.nm_coding_title),
-                        icon = Icons.Outlined.Terminal,
+                        icon = NmIcons.Terminal,
                         value = if (withCoding == 0) stringResource(R.string.nm_pc_none_short) else withCoding.toString(),
                         onClick = onCodingClick,
                     )
                 }
                 io.github.nanomuse.ui.muse.MuseRowDivider()
-                io.github.nanomuse.ui.muse.MuseRow(title = stringResource(R.string.settings_env_vars), icon = Icons.Outlined.Terminal, onClick = onEnvVarsClick)
+                io.github.nanomuse.ui.muse.MuseRow(title = stringResource(R.string.settings_env_vars), icon = NmIcons.Terminal, onClick = onEnvVarsClick)
             }
             io.github.nanomuse.ui.muse.MuseGap()
 
             // -- The phone: what the agent may touch, where its files live --
             io.github.nanomuse.ui.muse.MuseCard {
-                io.github.nanomuse.ui.muse.MuseRow(title = stringResource(R.string.settings_section_permissions), icon = Icons.Outlined.Shield, onClick = onPermissionsClick)
+                io.github.nanomuse.ui.muse.MuseRow(title = stringResource(R.string.settings_section_permissions), icon = NmIcons.Shield, onClick = onPermissionsClick)
                 io.github.nanomuse.ui.muse.MuseRowDivider()
-                io.github.nanomuse.ui.muse.MuseRow(title = stringResource(R.string.bg_section_header), icon = Icons.Outlined.BatteryFull, onClick = onBackgroundClick)
+                io.github.nanomuse.ui.muse.MuseRow(title = stringResource(R.string.bg_section_header), icon = NmIcons.BatteryFull, onClick = onBackgroundClick)
                 io.github.nanomuse.ui.muse.MuseRowDivider()
-                io.github.nanomuse.ui.muse.MuseRow(title = stringResource(R.string.settings_section_storage), icon = Icons.Outlined.Inventory2, onClick = onRootfsClick)
+                io.github.nanomuse.ui.muse.MuseRow(title = stringResource(R.string.settings_section_storage), icon = NmIcons.Inventory2, onClick = onRootfsClick)
                 io.github.nanomuse.ui.muse.MuseRowDivider()
-                io.github.nanomuse.ui.muse.MuseRow(title = stringResource(R.string.settings_shared_folders), icon = Icons.Outlined.Folder, onClick = onSharedFoldersClick)
+                io.github.nanomuse.ui.muse.MuseRow(title = stringResource(R.string.settings_shared_folders), icon = NmIcons.Folder, onClick = onSharedFoldersClick)
                 io.github.nanomuse.ui.muse.MuseRowDivider()
-                io.github.nanomuse.ui.muse.MuseRow(title = stringResource(R.string.settings_mount_external_folders), icon = Icons.Outlined.FolderShared, onClick = onMountedFoldersClick)
+                io.github.nanomuse.ui.muse.MuseRow(title = stringResource(R.string.settings_mount_external_folders), icon = NmIcons.FolderShared, onClick = onMountedFoldersClick)
                 io.github.nanomuse.ui.muse.MuseRowDivider()
-                io.github.nanomuse.ui.muse.MuseRow(title = stringResource(R.string.settings_backup_restore), icon = Icons.Outlined.Backup, onClick = onBackupClick)
+                io.github.nanomuse.ui.muse.MuseRow(title = stringResource(R.string.settings_backup_restore), icon = NmIcons.Backup, onClick = onBackupClick)
             }
             io.github.nanomuse.ui.muse.MuseGap()
 
             // -- The app --
             io.github.nanomuse.ui.muse.MuseCard {
-                io.github.nanomuse.ui.muse.MuseRow(title = stringResource(R.string.settings_section_appearance), icon = Icons.Outlined.Palette, onClick = onAppearanceClick)
+                io.github.nanomuse.ui.muse.MuseRow(title = stringResource(R.string.settings_section_appearance), icon = NmIcons.Palette, onClick = onAppearanceClick)
                 io.github.nanomuse.ui.muse.MuseRowDivider()
                 // nanoMuse: data controls — the one switch over what nanoMuse Cloud keeps of the chats.
-                io.github.nanomuse.ui.muse.MuseRow(title = stringResource(R.string.nm_data_title), icon = Icons.Outlined.Storage, onClick = onDataControlsClick)
+                io.github.nanomuse.ui.muse.MuseRow(title = stringResource(R.string.nm_data_title), icon = NmIcons.Storage, onClick = onDataControlsClick)
                 io.github.nanomuse.ui.muse.MuseRowDivider()
                 // nanoMuse: the app lock and per-chat protection share one settings page.
-                io.github.nanomuse.ui.muse.MuseRow(title = stringResource(R.string.nm_access_settings_title), icon = Icons.Outlined.Shield, onClick = onLockSettingsClick)
+                io.github.nanomuse.ui.muse.MuseRow(title = stringResource(R.string.nm_access_settings_title), icon = NmIcons.Shield, onClick = onLockSettingsClick)
                 io.github.nanomuse.ui.muse.MuseRowDivider()
                 // nanoMuse: network — the HTTP proxy for own providers and the ChatGPT plan.
-                io.github.nanomuse.ui.muse.MuseRow(title = stringResource(R.string.nm_network_title), icon = Icons.Outlined.Language, onClick = onNetworkClick)
+                io.github.nanomuse.ui.muse.MuseRow(title = stringResource(R.string.nm_network_title), icon = NmIcons.Language, onClick = onNetworkClick)
                 io.github.nanomuse.ui.muse.MuseRowDivider()
-                io.github.nanomuse.ui.muse.MuseRow(title = stringResource(R.string.settings_section_logs), icon = Icons.Outlined.Description, onClick = onLogsClick)
+                io.github.nanomuse.ui.muse.MuseRow(title = stringResource(R.string.settings_section_logs), icon = NmIcons.Description, onClick = onLogsClick)
             }
             io.github.nanomuse.ui.muse.MuseGap()
 
             // -- About --
             io.github.nanomuse.ui.muse.MuseCard {
                 // nanoMuse: dismissed notices remain available in Settings.
-                io.github.nanomuse.ui.muse.MuseRow(title = stringResource(R.string.nm_announcements_title), icon = Icons.Outlined.Info, onClick = onAnnouncementsClick)
+                io.github.nanomuse.ui.muse.MuseRow(title = stringResource(R.string.nm_announcements_title), icon = NmIcons.Info, onClick = onAnnouncementsClick)
                 io.github.nanomuse.ui.muse.MuseRowDivider()
-                io.github.nanomuse.ui.muse.MuseRow(title = stringResource(R.string.settings_about_minis), icon = Icons.Outlined.Info, onClick = onAboutClick)
+                io.github.nanomuse.ui.muse.MuseRow(title = stringResource(R.string.settings_about_minis), icon = NmIcons.Info, onClick = onAboutClick)
                 io.github.nanomuse.ui.muse.MuseRowDivider()
                 io.github.nanomuse.ui.muse.MuseRow(
                     title = stringResource(R.string.settings_privacy_policy),
-                    icon = Icons.Outlined.FrontHand,
+                    icon = NmIcons.FrontHand,
                     // nanoMuse: the policy on the site (docs/privacy.md is its source)
                     onClick = { openExternalUrl(context, io.github.nanomuse.cloud.NanoMuseCloud.PRIVACY_URL) },
                 )
                 io.github.nanomuse.ui.muse.MuseRowDivider()
                 io.github.nanomuse.ui.muse.MuseRow(
                     title = stringResource(R.string.settings_feedback),
-                    icon = Icons.Outlined.Feedback,
+                    icon = NmIcons.Feedback,
                     // nanoMuse: GitHub Issues is the one feedback channel (no
                     // Telegram group, no mailbox), so skip the chooser sheet.
                     onClick = { openExternalUrl(context, buildBugReportUrl()) },
@@ -350,7 +352,7 @@ fun SettingsScreen(
         ModalBottomSheet(onDismissRequest = { showFeedbackSheet = false }) {
             Column(modifier = Modifier.padding(bottom = 24.dp)) {
                 FeedbackSheetItem(
-                    icon = Icons.Outlined.BugReport,
+                    icon = NmIcons.BugReport,
                     title = stringResource(R.string.settings_submit_github_issues),
                     onClick = {
                         showFeedbackSheet = false
@@ -358,7 +360,7 @@ fun SettingsScreen(
                     },
                 )
                 FeedbackSheetItem(
-                    icon = Icons.AutoMirrored.Outlined.Send,
+                    icon = NmIcons.Send,
                     title = stringResource(R.string.settings_feedback_telegram),
                     onClick = {
                         showFeedbackSheet = false
@@ -366,7 +368,7 @@ fun SettingsScreen(
                     },
                 )
                 FeedbackSheetItem(
-                    icon = Icons.Outlined.Email,
+                    icon = NmIcons.Email,
                     title = stringResource(R.string.settings_feedback_email),
                     onClick = {
                         showFeedbackSheet = false
@@ -620,7 +622,7 @@ private fun SettingsItem(
 
             // Chevron
             Icon(
-                imageVector = Icons.AutoMirrored.Filled.KeyboardArrowRight,
+                imageVector = NmIcons.KeyboardArrowRight,
                 contentDescription = null,
                 tint = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.5f),
                 modifier = Modifier.size(20.dp),

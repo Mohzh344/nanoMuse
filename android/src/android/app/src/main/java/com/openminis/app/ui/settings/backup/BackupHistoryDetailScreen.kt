@@ -1,5 +1,7 @@
 package com.openminis.app.ui.settings.backup
 
+import io.github.nanomuse.ui.icons.NmIcons
+
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -82,7 +84,7 @@ fun BackupHistoryDetailScreen(
         actions = {
             IconButton(onClick = { confirmRemove = true }) {
                 Icon(
-                    Icons.Outlined.Delete,
+                    NmIcons.Delete,
                     contentDescription = stringResource(R.string.backup_history_remove),
                     tint = MaterialTheme.colorScheme.error,
                 )
@@ -280,7 +282,7 @@ private fun DetailRow(
             if (onClick != null) {
                 Spacer(Modifier.width(4.dp))
                 Icon(
-                    Icons.AutoMirrored.Filled.KeyboardArrowRight,
+                    NmIcons.KeyboardArrowRight,
                     contentDescription = null,
                     tint = MaterialTheme.colorScheme.onSurfaceVariant,
                     modifier = Modifier.size(20.dp),
@@ -298,11 +300,11 @@ private fun StatusValue(status: BackupHistory.Status) {
         BackupHistory.Status.RUNNING ->
             Triple(null, MaterialTheme.colorScheme.onSurfaceVariant, R.string.backup_history_running)
         BackupHistory.Status.SUCCEEDED ->
-            Triple(Icons.Outlined.CheckCircle, Color(0xFF34C759), R.string.backup_status_succeeded)
+            Triple(NmIcons.CheckCircle, Color(0xFF34C759), R.string.backup_status_succeeded)
         BackupHistory.Status.COMPLETED_WITH_ISSUES ->
-            Triple(Icons.Outlined.Warning, Color(0xFFFF9500), R.string.backup_status_issues)
+            Triple(NmIcons.Warning, Color(0xFFFF9500), R.string.backup_status_issues)
         BackupHistory.Status.FAILED ->
-            Triple(Icons.Outlined.ErrorOutline, Color(0xFFFF3B30), R.string.backup_status_failed)
+            Triple(NmIcons.ErrorOutline, Color(0xFFFF3B30), R.string.backup_status_failed)
     }
     Row(verticalAlignment = Alignment.CenterVertically) {
         if (icon != null) {
@@ -332,7 +334,7 @@ private fun DestinationOutcomeRow(
             verticalAlignment = Alignment.CenterVertically,
         ) {
             Icon(
-                if (outcome.succeeded) Icons.Outlined.CheckCircle else Icons.Outlined.ErrorOutline,
+                if (outcome.succeeded) NmIcons.CheckCircle else NmIcons.ErrorOutline,
                 contentDescription = null,
                 tint = if (outcome.succeeded) Color(0xFF34C759) else Color(0xFFFF3B30),
                 modifier = Modifier.size(22.dp),
@@ -363,7 +365,7 @@ private fun DestinationOutcomeRow(
             }
             if (onClick != null) {
                 Icon(
-                    Icons.AutoMirrored.Filled.KeyboardArrowRight,
+                    NmIcons.KeyboardArrowRight,
                     contentDescription = null,
                     tint = MaterialTheme.colorScheme.onSurfaceVariant,
                     modifier = Modifier.size(20.dp),

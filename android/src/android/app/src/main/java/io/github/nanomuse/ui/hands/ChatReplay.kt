@@ -1,5 +1,7 @@
 package io.github.nanomuse.ui.hands
 
+import io.github.nanomuse.ui.icons.NmIcons
+
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
@@ -60,7 +62,7 @@ internal fun ChatReplayButton(session: String, runId: String, onOpen: (ChatRepla
             },
             modifier = Modifier.padding(horizontal = 12.dp),
         ) {
-            Icon(Icons.Outlined.History, contentDescription = null, modifier = Modifier.size(18.dp))
+            Icon(NmIcons.History, contentDescription = null, modifier = Modifier.size(18.dp))
             Spacer(Modifier.width(6.dp))
             Text(stringResource(R.string.nm_hands_replay_open))
         }

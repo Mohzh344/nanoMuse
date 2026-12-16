@@ -1,5 +1,7 @@
 package io.github.nanomuse.ui.onboarding
 
+import io.github.nanomuse.ui.icons.NmIcons
+
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -101,7 +103,7 @@ private fun NameRow(label: String, selected: Boolean, dimmed: Boolean, enabled: 
         )
         if (selected) {
             Icon(
-                imageVector = Icons.Filled.CheckCircle,
+                imageVector = NmIcons.CheckCircle,
                 contentDescription = null,
                 tint = ChatColors.sendButton,
                 modifier = Modifier.size(20.dp),

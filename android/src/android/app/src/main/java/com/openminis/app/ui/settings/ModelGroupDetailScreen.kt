@@ -1,5 +1,7 @@
 package com.openminis.app.ui.settings
 
+import io.github.nanomuse.ui.icons.NmIcons
+
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -144,7 +146,7 @@ fun ModelGroupDetailScreen(
                 title = { Text(group.name, fontWeight = FontWeight.SemiBold) },
                 navigationIcon = {
                     IconButton(onClick = onBack) {
-                        Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = stringResource(R.string.model_group_detail_back))
+                        Icon(NmIcons.ArrowBack, contentDescription = stringResource(R.string.model_group_detail_back))
                     }
                 },
                 colors = TopAppBarDefaults.topAppBarColors(
@@ -303,7 +305,7 @@ fun ModelGroupDetailScreen(
                                 },
                                 leadingContent = {
                                     Icon(
-                                        imageVector = Icons.Default.Warning,
+                                        imageVector = NmIcons.Warning,
                                         contentDescription = stringResource(R.string.model_group_detail_unavailable),
                                         tint = MaterialTheme.colorScheme.error,
                                     )
@@ -315,7 +317,7 @@ fun ModelGroupDetailScreen(
                                         providerRepository.updateGroup(group.copy(memberEntryIds = newIds.toMutableList()))
                                     }) {
                                         Icon(
-                                            imageVector = Icons.Default.Delete,
+                                            imageVector = NmIcons.Delete,
                                             contentDescription = stringResource(R.string.common_remove),
                                             tint = MaterialTheme.colorScheme.error,
                                         )
@@ -353,13 +355,13 @@ fun ModelGroupDetailScreen(
                                         modifier = Modifier.draggableHandle(),
                                         onClick = {},
                                     ) {
-                                        Icon(Icons.Default.DragHandle, contentDescription = stringResource(R.string.model_group_detail_drag_to_reorder))
+                                        Icon(NmIcons.DragHandle, contentDescription = stringResource(R.string.model_group_detail_drag_to_reorder))
                                     }
                                 },
                                 trailingContent = {
                                     Box {
                                         IconButton(onClick = { showMenu = true }) {
-                                            Icon(Icons.Default.MoreVert, contentDescription = stringResource(R.string.model_group_detail_more_options))
+                                            Icon(NmIcons.MoreVert, contentDescription = stringResource(R.string.model_group_detail_more_options))
                                         }
                                         com.openminis.app.ui.components.MinisMenu(
                                             expanded = showMenu,
@@ -418,7 +420,7 @@ fun ModelGroupDetailScreen(
                                 group.copy(defaultThinkingLevel = newLevel)
                             )
                         },
-                        icon = Icons.Default.Psychology,
+                        icon = NmIcons.Psychology,
                         iconColor = Color(0xFFAF52DE),
                         showDivider = reasoningEnabled,
                     )
@@ -533,7 +535,7 @@ fun ModelGroupDetailScreen(
                                 )
                             }
                         },
-                        icon = Icons.Default.Memory,
+                        icon = NmIcons.Memory,
                         iconColor = Color(0xFF5856D6),
                         showDivider = contextEnabled,
                     )

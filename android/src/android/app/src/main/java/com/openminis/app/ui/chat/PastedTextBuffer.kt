@@ -1,5 +1,7 @@
 package com.openminis.app.ui.chat
 
+import io.github.nanomuse.ui.icons.NmIcons
+
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -399,7 +401,7 @@ fun PastedTextChip(
                 // Text-file glyph: this IS a block of text, and on send it
                 // becomes a text/plain mediaRef — the same icon the message
                 // bubble will show for it afterwards.
-                Icons.AutoMirrored.Filled.TextSnippet,
+                NmIcons.TextSnippet,
                 contentDescription = null,
                 tint = MaterialTheme.colorScheme.onSurfaceVariant,
                 modifier = Modifier.size(20.dp),
@@ -431,7 +433,7 @@ fun PastedTextChip(
             contentAlignment = Alignment.Center,
         ) {
             Icon(
-                Icons.Default.Close,
+                NmIcons.Close,
                 contentDescription = null,
                 tint = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.7f),
                 modifier = Modifier.size(13.dp),

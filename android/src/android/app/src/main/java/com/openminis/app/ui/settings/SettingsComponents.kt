@@ -1,5 +1,7 @@
 package com.openminis.app.ui.settings
 
+import io.github.nanomuse.ui.icons.NmIcons
+
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -101,7 +103,7 @@ fun SettingsScaffold(
                 when {
                     navigation != null -> navigation()
                     onBack != null -> IconButton(onClick = onBack) {
-                        Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "Back")
+                        Icon(NmIcons.ArrowBack, contentDescription = "Back")
                     }
                 }
             }
@@ -357,7 +359,7 @@ fun SettingsRow(
             if (showChevron) {
                 Spacer(Modifier.width(4.dp))
                 Icon(
-                    imageVector = Icons.AutoMirrored.Filled.KeyboardArrowRight,
+                    imageVector = NmIcons.KeyboardArrowRight,
                     contentDescription = null,
                     tint = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.5f),
                     modifier = Modifier.size(20.dp),
@@ -485,7 +487,7 @@ fun SettingsChoiceRow(
             ) {
                 if (selected) {
                     Icon(
-                        Icons.Default.Check,
+                        NmIcons.Check,
                         contentDescription = "Selected",
                         tint = MaterialTheme.colorScheme.surface,
                         modifier = Modifier.size(14.dp),

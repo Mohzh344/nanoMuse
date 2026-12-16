@@ -1,5 +1,7 @@
 package io.github.nanomuse.ui.chat
 
+import io.github.nanomuse.ui.icons.NmIcons
+
 import android.content.ClipData
 import android.content.ClipboardManager
 import android.content.Context
@@ -246,12 +248,12 @@ fun NmMessageActionsCard(
                     .border(0.75.dp, MuseTones.hairline, RoundedCornerShape(24.dp))
                     .padding(vertical = 6.dp),
             ) {
-                NmAction(Icons.AutoMirrored.Outlined.Reply, stringResource(R.string.nm_msg_reply)) { onReply() }
-                NmAction(Icons.Outlined.ContentCopy, stringResource(R.string.nm_msg_copy)) { onCopy() }
+                NmAction(NmIcons.Reply, stringResource(R.string.nm_msg_reply)) { onReply() }
+                NmAction(NmIcons.ContentCopy, stringResource(R.string.nm_msg_copy)) { onCopy() }
                 if (onSelect != null) {
-                    NmAction(Icons.Outlined.SelectAll, stringResource(R.string.nm_msg_select)) { onSelect() }
+                    NmAction(NmIcons.SelectAll, stringResource(R.string.nm_msg_select)) { onSelect() }
                 }
-                NmAction(Icons.Outlined.Share, stringResource(R.string.nm_msg_share)) { onShare() }
+                NmAction(NmIcons.Share, stringResource(R.string.nm_msg_share)) { onShare() }
             }
         }
     }

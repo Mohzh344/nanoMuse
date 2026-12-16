@@ -1,5 +1,7 @@
 package io.github.nanomuse.ui.guard
 
+import io.github.nanomuse.ui.icons.NmIcons
+
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.outlined.Send
 import androidx.compose.material.icons.outlined.DeleteOutline
@@ -65,11 +67,11 @@ fun GrantsSection() {
                     title = RiskText.classLabel(context, g.riskClass) + " · " + (RiskText.targetLabel(context, g.target) ?: g.target ?: ""),
                     subtitle = DateFormat.getDateTimeInstance(DateFormat.MEDIUM, DateFormat.SHORT).format(Date(g.grantedAt)),
                     icon = when (g.riskClass) {
-                        RiskClass.DESTRUCTIVE -> Icons.Outlined.DeleteOutline
-                        RiskClass.MONEY -> Icons.Outlined.Payments
-                        RiskClass.INSTALL -> Icons.Outlined.Download
-                        RiskClass.REMOTE -> Icons.Outlined.Devices
-                        else -> Icons.AutoMirrored.Outlined.Send
+                        RiskClass.DESTRUCTIVE -> NmIcons.DeleteOutline
+                        RiskClass.MONEY -> NmIcons.Payments
+                        RiskClass.INSTALL -> NmIcons.Download
+                        RiskClass.REMOTE -> NmIcons.Devices
+                        else -> NmIcons.Send
                     },
                     onClick = { revoking = g },
                     showChevron = false,

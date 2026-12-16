@@ -1,5 +1,7 @@
 package io.github.nanomuse.ui.models
 
+import io.github.nanomuse.ui.icons.NmIcons
+
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
@@ -62,10 +64,10 @@ fun slotSubtitle(slot: Slot): Int = when (slot) {
 }
 
 private fun slotIcon(slot: Slot): ImageVector = when (slot) {
-    Slot.CHAT -> Icons.Outlined.ChatBubbleOutline
-    Slot.HANDS -> Icons.Outlined.TouchApp
-    Slot.IMAGE -> Icons.Outlined.Image
-    Slot.VIDEO -> Icons.Outlined.Movie
+    Slot.CHAT -> NmIcons.ChatBubbleOutline
+    Slot.HANDS -> NmIcons.TouchApp
+    Slot.IMAGE -> NmIcons.Image
+    Slot.VIDEO -> NmIcons.Movie
 }
 
 /**
@@ -113,7 +115,7 @@ fun ModelsScreen(
                     title = stringResource(R.string.nm_models_cloud_switch),
                     checked = cloudOn,
                     onCheckedChange = { refused = !NanoMuseCloud.setModelsOn(context, it) },
-                    icon = Icons.Outlined.CloudQueue,
+                    icon = NmIcons.CloudQueue,
                     iconColor = if (cloudOn) MuseTones.action else MaterialTheme.colorScheme.onSurfaceVariant,
                     showDivider = false,
                 )

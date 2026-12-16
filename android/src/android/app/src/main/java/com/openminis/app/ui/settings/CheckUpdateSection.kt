@@ -1,5 +1,7 @@
 package com.openminis.app.ui.settings
 
+import io.github.nanomuse.ui.icons.NmIcons
+
 import android.content.Intent
 import android.net.Uri
 import androidx.compose.foundation.layout.Arrangement
@@ -114,7 +116,7 @@ fun CheckUpdateSection() {
         footer = stringResource(R.string.check_update_current_version, BuildConfig.VERSION_NAME),
     ) {
         SettingsRow(
-            icon = Icons.Outlined.SystemUpdate,
+            icon = NmIcons.SystemUpdate,
             iconColor = Color(0xFF015CFB),
             title = stringResource(
                 if (checking) R.string.check_update_checking

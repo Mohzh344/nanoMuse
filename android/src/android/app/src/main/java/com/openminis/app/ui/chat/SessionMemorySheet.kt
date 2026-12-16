@@ -1,5 +1,7 @@
 package com.openminis.app.ui.chat
 
+import io.github.nanomuse.ui.icons.NmIcons
+
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -125,7 +127,7 @@ fun SessionMemorySheet(
                     }
                 }) {
                     Icon(
-                        imageVector = Icons.AutoMirrored.Filled.ArrowBack,
+                        imageVector = NmIcons.ArrowBack,
                         contentDescription = stringResource(R.string.memory_action_back),
                     )
                 }
@@ -273,7 +275,7 @@ private fun DetailToolbar(
         if (showEdit) {
             IconButton(onClick = onEdit) {
                 Icon(
-                    Icons.Default.Edit,
+                    NmIcons.Edit,
                     contentDescription = stringResource(R.string.memory_action_edit),
                 )
             }
@@ -286,7 +288,7 @@ private fun DetailToolbar(
         if (showRevoke) {
             IconButton(onClick = onRevoke) {
                 Icon(
-                    Icons.AutoMirrored.Filled.Undo,
+                    NmIcons.Undo,
                     contentDescription = stringResource(R.string.memory_action_revoke),
                     tint = MaterialTheme.colorScheme.error,
                 )

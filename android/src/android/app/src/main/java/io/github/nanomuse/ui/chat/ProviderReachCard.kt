@@ -1,5 +1,7 @@
 package io.github.nanomuse.ui.chat
 
+import io.github.nanomuse.ui.icons.NmIcons
+
 import android.content.Context
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.ExperimentalFoundationApi
@@ -92,7 +94,7 @@ fun NmProviderErrorOrBanner(error: String, onRetry: () -> Unit, onRetryOnCloud: 
 @Composable
 fun CloudThisTimeButton(onClick: () -> Unit, modifier: Modifier = Modifier) {
     TextButton(onClick = onClick, modifier = modifier) {
-        Icon(Icons.Outlined.CloudQueue, contentDescription = null, modifier = Modifier.size(15.dp), tint = MuseTones.action)
+        Icon(NmIcons.CloudQueue, contentDescription = null, modifier = Modifier.size(15.dp), tint = MuseTones.action)
         Spacer(Modifier.width(5.dp))
         Text(stringResource(R.string.nm_retry_on_cloud), fontSize = 13.sp, color = MuseTones.action)
     }
@@ -114,27 +116,27 @@ fun ProviderReachCard(reach: ProviderReach.Reach, onRetry: () -> Unit, modifier:
 
     val (icon, tint, title, body) = when (reach.kind) {
         ProviderReach.Kind.UNREACHABLE -> Head(
-            Icons.Outlined.CloudOff, Color(0xFFE0772C),
+            NmIcons.CloudOff, Color(0xFFE0772C),
             stringResource(R.string.nm_reach_unreachable_title, host),
             stringResource(R.string.nm_reach_unreachable_body, host),
         )
         ProviderReach.Kind.REGION_BLOCKED -> Head(
-            Icons.Outlined.Public, Color(0xFFE0772C),
+            NmIcons.Public, Color(0xFFE0772C),
             stringResource(R.string.nm_reach_region_title),
             stringResource(R.string.nm_reach_region_body),
         )
         ProviderReach.Kind.SIGNED_OUT -> Head(
-            Icons.Outlined.VpnKey, MuseTones.action,
+            NmIcons.VpnKey, MuseTones.action,
             stringResource(if (plan) R.string.nm_reach_signed_out_title else R.string.nm_reach_key_refused_title, host),
             stringResource(if (plan) R.string.nm_reach_signed_out_body else R.string.nm_reach_key_refused_body),
         )
         ProviderReach.Kind.QUOTA -> Head(
-            Icons.Outlined.HourglassEmpty, Color(0xFF7C5CFF),
+            NmIcons.HourglassEmpty, Color(0xFF7C5CFF),
             stringResource(if (plan) R.string.nm_reach_quota_title else R.string.nm_reach_quota_key_title, host),
             stringResource(if (plan) R.string.nm_reach_quota_body else R.string.nm_reach_quota_key_body),
         )
         ProviderReach.Kind.RATE_LIMITED -> Head(
-            Icons.Outlined.HourglassEmpty, Color(0xFF7C5CFF),
+            NmIcons.HourglassEmpty, Color(0xFF7C5CFF),
             stringResource(R.string.nm_reach_rate_title),
             stringResource(R.string.nm_reach_rate_body),
         )
@@ -224,14 +226,14 @@ fun ProviderReachCard(reach: ProviderReach.Reach, onRetry: () -> Unit, modifier:
                         Spacer(Modifier.width(6.dp))
                         if (reach.kind == ProviderReach.Kind.UNREACHABLE || reach.kind == ProviderReach.Kind.REGION_BLOCKED) {
                             TextButton(onClick = { ChatLinkResolver.dispatchDeepLink(context, NETWORK_DEEP_LINK) }) {
-                                Icon(Icons.Outlined.Settings, contentDescription = null, modifier = Modifier.size(15.dp), tint = MuseTones.action)
+                                Icon(NmIcons.Settings, contentDescription = null, modifier = Modifier.size(15.dp), tint = MuseTones.action)
                                 Spacer(Modifier.width(5.dp))
                                 Text(stringResource(R.string.nm_reach_network), fontSize = 13.sp, color = MuseTones.action)
                             }
                         }
                         if (reach.kind != ProviderReach.Kind.RATE_LIMITED) {
                             TextButton(onClick = { ChatLinkResolver.dispatchDeepLink(context, OwnKeyPresets.deepLink(firstKeyVendor(context))) }) {
-                                Icon(Icons.Outlined.Key, contentDescription = null, modifier = Modifier.size(15.dp), tint = MuseTones.action)
+                                Icon(NmIcons.Key, contentDescription = null, modifier = Modifier.size(15.dp), tint = MuseTones.action)
                                 Spacer(Modifier.width(5.dp))
                                 Text(stringResource(R.string.nm_reach_own_key), fontSize = 13.sp, color = MuseTones.action)
                             }

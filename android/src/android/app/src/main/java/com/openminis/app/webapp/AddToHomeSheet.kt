@@ -1,5 +1,7 @@
 package com.openminis.app.webapp
 
+import io.github.nanomuse.ui.icons.NmIcons
+
 import android.content.Context
 import android.graphics.Bitmap
 import android.graphics.BitmapFactory
@@ -278,7 +280,7 @@ fun AddToHomeSheet(
                                         modifier = Modifier.size(36.dp),
                                     )
                                 } else {
-                                    Icon(Icons.Default.Web, contentDescription = null)
+                                    Icon(NmIcons.Web, contentDescription = null)
                                 }
                             }
                         }
@@ -320,10 +322,10 @@ fun AddToHomeSheet(
                                     modifier = Modifier.size(36.dp),
                                 )
                             } else {
-                                Icon(Icons.Default.PhotoLibrary, contentDescription = null)
+                                Icon(NmIcons.PhotoLibrary, contentDescription = null)
                             }
                         } else {
-                            Icon(Icons.Default.PhotoLibrary, contentDescription = null)
+                            Icon(NmIcons.PhotoLibrary, contentDescription = null)
                         }
                     }
                     Text(
@@ -449,14 +451,14 @@ private fun IconOption(
 }
 
 private enum class IconPreset(val imageVector: ImageVector) {
-    Globe(Icons.Default.Public),
-    Chart(Icons.Default.Insights),
-    Book(Icons.Default.Book),
-    App(Icons.Default.Apps),
-    Video(Icons.Default.VideoLibrary),
-    Game(Icons.Default.SportsEsports),
-    Music(Icons.Default.MusicNote),
-    Generic(Icons.Default.AppShortcut),
+    Globe(NmIcons.Public),
+    Chart(NmIcons.Insights),
+    Book(NmIcons.Book),
+    App(NmIcons.Apps),
+    Video(NmIcons.VideoLibrary),
+    Game(NmIcons.SportsEsports),
+    Music(NmIcons.MusicNote),
+    Generic(NmIcons.AppShortcut),
 }
 
 private sealed class IconChoice {

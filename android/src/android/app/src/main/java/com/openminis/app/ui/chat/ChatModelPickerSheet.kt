@@ -1,5 +1,7 @@
 package com.openminis.app.ui.chat
 
+import io.github.nanomuse.ui.icons.NmIcons
+
 // [T-android-split-chat] ModelPickerSheet (+ its private helpers fuzzyMatch /
 // providerDotColor) extracted verbatim from ChatScreen.kt. Full import block
 // copied from ChatScreen.kt (unused imports are warnings, not errors);
@@ -492,7 +494,7 @@ internal fun ModelPickerSheet(
                         label = null,
                         leadingIcon = {
                             Icon(
-                                Icons.Default.Search,
+                                NmIcons.Search,
                                 contentDescription = null,
                                 modifier = Modifier.size(18.dp),
                                 tint = MaterialTheme.colorScheme.onSurfaceVariant,
@@ -502,7 +504,7 @@ internal fun ModelPickerSheet(
                             if (searchText.isNotEmpty()) {
                                 IconButton(onClick = { searchText = "" }) {
                                     Icon(
-                                        Icons.Default.Close,
+                                        NmIcons.Close,
                                         contentDescription = stringResource(R.string.model_picker_search_clear),
                                         modifier = Modifier.size(18.dp),
                                     )
@@ -628,7 +630,7 @@ internal fun ModelPickerSheet(
                                     verticalAlignment = Alignment.CenterVertically,
                                 ) {
                                     Icon(
-                                        if (isSelected) Icons.Default.CheckCircle else Icons.Default.RadioButtonUnchecked,
+                                        if (isSelected) NmIcons.CheckCircle else NmIcons.RadioButtonUnchecked,
                                         contentDescription = null,
                                         tint = if (isSelected) Color(0xFF34C759)
                                         else MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.3f),
@@ -644,7 +646,7 @@ internal fun ModelPickerSheet(
                                     // different things (a group can fail over
                                     // or load-balance; a model cannot).
                                     Icon(
-                                        Icons.Default.Layers,
+                                        NmIcons.Layers,
                                         contentDescription = null,
                                         tint = Color(0xFF015CFB),
                                         modifier = Modifier.size(18.dp),
@@ -670,8 +672,8 @@ internal fun ModelPickerSheet(
                                             ) {
                                                 Icon(
                                                     if (group.strategy == RoutingStrategy.fallback)
-                                                        Icons.Default.ArrowCircleDown
-                                                    else Icons.Default.AccountTree,
+                                                        NmIcons.ArrowCircleDown
+                                                    else NmIcons.AccountTree,
                                                     contentDescription = null,
                                                     modifier = Modifier.size(9.dp),
                                                     tint = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.7f),
@@ -775,7 +777,7 @@ internal fun ModelPickerSheet(
                                         contentAlignment = Alignment.Center,
                                     ) {
                                         Icon(
-                                            if (isExpanded) Icons.Default.KeyboardArrowUp else Icons.Default.KeyboardArrowDown,
+                                            if (isExpanded) NmIcons.KeyboardArrowUp else NmIcons.KeyboardArrowDown,
                                             contentDescription = null,
                                             modifier = Modifier.size(16.dp),
                                             tint = MaterialTheme.colorScheme.onSurfaceVariant,
@@ -835,7 +837,7 @@ internal fun ModelPickerSheet(
                                                 verticalAlignment = Alignment.CenterVertically,
                                             ) {
                                                 Icon(
-                                                    if (isActive) Icons.Default.CheckCircle else Icons.Default.RadioButtonUnchecked,
+                                                    if (isActive) NmIcons.CheckCircle else NmIcons.RadioButtonUnchecked,
                                                     contentDescription = null,
                                                     tint = if (isActive) Color(0xFF015CFB)
                                                     else MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.2f),
@@ -979,7 +981,7 @@ internal fun ModelPickerSheet(
                                         contentAlignment = Alignment.Center,
                                     ) {
                                         Icon(
-                                            if (isCollapsed) Icons.Default.KeyboardArrowDown else Icons.Default.KeyboardArrowUp,
+                                            if (isCollapsed) NmIcons.KeyboardArrowDown else NmIcons.KeyboardArrowUp,
                                             contentDescription = null,
                                             modifier = Modifier.size(16.dp),
                                             tint = MaterialTheme.colorScheme.onSurfaceVariant,
@@ -1018,7 +1020,7 @@ internal fun ModelPickerSheet(
                                             verticalAlignment = Alignment.CenterVertically,
                                         ) {
                                             Icon(
-                                                if (selectedEntry != null) Icons.Default.CheckCircle else Icons.Default.RadioButtonUnchecked,
+                                                if (selectedEntry != null) NmIcons.CheckCircle else NmIcons.RadioButtonUnchecked,
                                                 contentDescription = null,
                                                 tint = if (selectedEntry != null) Color(0xFF015CFB)
                                                 else MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.3f),
@@ -1103,7 +1105,7 @@ internal fun ModelPickerSheet(
                                             // floating under the model names above
                                             // rather than aligned with the card.
                                             Icon(
-                                                Icons.Default.KeyboardArrowDown,
+                                                NmIcons.KeyboardArrowDown,
                                                 contentDescription = null,
                                                 modifier = Modifier.size(16.dp),
                                                 tint = Color(0xFF015CFB),
@@ -1171,7 +1173,7 @@ internal fun ModelPickerSheet(
                                             verticalAlignment = Alignment.CenterVertically,
                                         ) {
                                             Icon(
-                                                if (isSelected) Icons.Default.CheckCircle else Icons.Default.RadioButtonUnchecked,
+                                                if (isSelected) NmIcons.CheckCircle else NmIcons.RadioButtonUnchecked,
                                                 contentDescription = null,
                                                 tint = if (isSelected) Color(0xFF015CFB)
                                                 else MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.3f),
@@ -1250,7 +1252,7 @@ internal fun ModelPickerSheet(
                             horizontalAlignment = Alignment.CenterHorizontally,
                         ) {
                             Icon(
-                                if (searchText.isNotEmpty()) Icons.Default.Search else Icons.Default.Memory,
+                                if (searchText.isNotEmpty()) NmIcons.Search else NmIcons.Memory,
                                 contentDescription = null,
                                 modifier = Modifier.size(28.dp),
                                 tint = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.3f),
@@ -1317,7 +1319,7 @@ private fun QuickTestButton(onClick: () -> Unit) {
         contentAlignment = Alignment.Center,
     ) {
         Icon(
-            Icons.Default.Bolt,
+            NmIcons.Bolt,
             contentDescription = stringResource(R.string.model_picker_quick_test),
             tint = Color(0xFF015CFB),
             modifier = Modifier.size(17.dp),

@@ -1,5 +1,7 @@
 package io.github.nanomuse.ui.media
 
+import io.github.nanomuse.ui.icons.NmIcons
+
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -127,7 +129,7 @@ fun MediaModelsScreen(
             SettingsRow(
                 title = defaultGroup?.name ?: stringResource(R.string.nm_settings_no_model),
                 subtitle = listOfNotNull(chatInstance?.label, chatEntry?.model?.displayName).joinToString(" · ").ifEmpty { stringResource(R.string.nm_settings_no_model_sub) },
-                icon = Icons.Outlined.ChatBubbleOutline,
+                icon = NmIcons.ChatBubbleOutline,
                 iconColor = MaterialTheme.colorScheme.onSurface,
                 onClick = onOpenModelGroups,
                 showDivider = false,
@@ -142,7 +144,7 @@ fun MediaModelsScreen(
             footer = if (imageInstances.isEmpty()) stringResource(R.string.nm_cap_pictures_unavailable) else stringResource(R.string.nm_media_image_footer),
         ) {
             StatusRow(
-                icon = Icons.Outlined.Image,
+                icon = NmIcons.Image,
                 ready = imageInstance != null && imageModel.isNotBlank(),
                 line = when {
                     imageInstance != null && imageModel.isNotBlank() -> "$imageModel · ${imageInstances.firstOrNull { it.id == imageInstance }?.label.orEmpty()}"
@@ -190,7 +192,7 @@ fun MediaModelsScreen(
             footer = if (videoInstances.isEmpty()) stringResource(R.string.nm_cap_clips_unavailable) else stringResource(R.string.nm_media_video_footer),
         ) {
             StatusRow(
-                icon = Icons.Outlined.Movie,
+                icon = NmIcons.Movie,
                 ready = videoInstance != null && videoModel.isNotBlank(),
                 line = when {
                     videoInstance != null && videoModel.isNotBlank() -> "$videoModel · ${videoInstances.firstOrNull { it.id == videoInstance }?.label.orEmpty()}"
@@ -252,7 +254,7 @@ fun MediaModelsScreen(
                             motion?.error != null -> motion?.error
                             else -> stringResource(R.string.nm_media_clips_sub)
                         },
-                        icon = Icons.Outlined.PlayCircleOutline,
+                        icon = NmIcons.PlayCircleOutline,
                         iconColor = MaterialTheme.colorScheme.onSurface,
                         onClick = if (running) null else ({ AvatarMotion.animateAll(context, force = clips.size >= AvatarMotion.animated.size) }),
                         showChevron = false,

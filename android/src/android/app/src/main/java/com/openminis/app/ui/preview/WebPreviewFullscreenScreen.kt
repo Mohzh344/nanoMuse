@@ -1,5 +1,7 @@
 package com.openminis.app.ui.preview
 
+import io.github.nanomuse.ui.icons.NmIcons
+
 import android.app.Activity
 import android.content.Intent
 import android.net.Uri
@@ -277,7 +279,7 @@ private fun FloatingMenuButton(
             contentAlignment = Alignment.Center,
         ) {
             Icon(
-                imageVector = androidx.compose.material.icons.Icons.Outlined.MoreHoriz,
+                imageVector = androidx.compose.material.icons.NmIcons.MoreHoriz,
                 contentDescription = stringResource(R.string.webpreview_more),
                 tint = Color.White,
                 modifier = Modifier.size(24.dp),
@@ -292,7 +294,7 @@ private fun FloatingMenuButton(
                 androidx.compose.material3.DropdownMenuItem(
                     text = { androidx.compose.material3.Text(stringResource(R.string.webapp_action_exit_fullscreen)) },
                     leadingIcon = {
-                        Icon(Icons.Outlined.FullscreenExit, contentDescription = null)
+                        Icon(NmIcons.FullscreenExit, contentDescription = null)
                     },
                     onClick = {
                         menuOpen = false
@@ -304,7 +306,7 @@ private fun FloatingMenuButton(
                 androidx.compose.material3.DropdownMenuItem(
                     text = { androidx.compose.material3.Text(stringResource(R.string.webpreview_stop)) },
                     leadingIcon = {
-                        Icon(Icons.Outlined.Stop, contentDescription = null)
+                        Icon(NmIcons.Stop, contentDescription = null)
                     },
                     onClick = {
                         menuOpen = false
@@ -315,7 +317,7 @@ private fun FloatingMenuButton(
                 androidx.compose.material3.DropdownMenuItem(
                     text = { androidx.compose.material3.Text(stringResource(R.string.webpreview_reload)) },
                     leadingIcon = {
-                        Icon(Icons.Outlined.Refresh, contentDescription = null)
+                        Icon(NmIcons.Refresh, contentDescription = null)
                     },
                     onClick = {
                         menuOpen = false
@@ -326,7 +328,7 @@ private fun FloatingMenuButton(
             androidx.compose.material3.DropdownMenuItem(
                 text = { androidx.compose.material3.Text(stringResource(R.string.webpreview_open_external)) },
                 leadingIcon = {
-                    Icon(Icons.Outlined.OpenInBrowser, contentDescription = null)
+                    Icon(NmIcons.OpenInBrowser, contentDescription = null)
                 },
                 onClick = {
                     menuOpen = false
@@ -343,7 +345,7 @@ private fun FloatingMenuButton(
                 },
                 leadingIcon = {
                     Icon(
-                        Icons.Outlined.Close,
+                        NmIcons.Close,
                         contentDescription = null,
                         tint = androidx.compose.material3.MaterialTheme.colorScheme.error,
                     )

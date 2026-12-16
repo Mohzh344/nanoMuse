@@ -1,5 +1,7 @@
 package com.openminis.app.webapp
 
+import io.github.nanomuse.ui.icons.NmIcons
+
 import android.annotation.SuppressLint
 import android.content.ActivityNotFoundException
 import android.content.Intent
@@ -374,22 +376,22 @@ class WebAppActivity : ComponentActivity() {
         ) {
             IconButton(onClick = onClose) {
                 Icon(
-                    imageVector = Icons.Outlined.Close,
+                    imageVector = NmIcons.Close,
                     contentDescription = stringResource(R.string.webapp_action_close),
                     tint = Color.White,
                 )
             }
             IconButton(onClick = onReload) {
                 Icon(
-                    imageVector = Icons.Outlined.Refresh,
+                    imageVector = NmIcons.Refresh,
                     contentDescription = stringResource(R.string.webapp_action_reload),
                     tint = Color.White,
                 )
             }
             IconButton(onClick = onToggleFullscreen) {
                 Icon(
-                    imageVector = if (fullscreen) Icons.Outlined.FullscreenExit
-                    else Icons.Outlined.Fullscreen,
+                    imageVector = if (fullscreen) NmIcons.FullscreenExit
+                    else NmIcons.Fullscreen,
                     contentDescription = stringResource(
                         if (fullscreen) R.string.webapp_action_exit_fullscreen
                         else R.string.webapp_action_fullscreen
@@ -399,14 +401,14 @@ class WebAppActivity : ComponentActivity() {
             }
             IconButton(onClick = onShare) {
                 Icon(
-                    imageVector = Icons.Outlined.Share,
+                    imageVector = NmIcons.Share,
                     contentDescription = stringResource(R.string.webapp_action_share),
                     tint = Color.White,
                 )
             }
             IconButton(onClick = onOpenInBrowser) {
                 Icon(
-                    imageVector = Icons.Outlined.OpenInBrowser,
+                    imageVector = NmIcons.OpenInBrowser,
                     contentDescription = stringResource(R.string.webapp_action_open_browser),
                     tint = Color.White,
                 )

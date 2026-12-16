@@ -1,5 +1,7 @@
 package io.github.nanomuse.ui.reach
 
+import io.github.nanomuse.ui.icons.NmIcons
+
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -80,7 +82,7 @@ fun ComputersScreen(onBack: () -> Unit, onOpenAccount: () -> Unit = {}) {
                 )
                 SettingsRow(
                     title = stringResource(R.string.nm_pc_hub_download),
-                    icon = Icons.Outlined.Download,
+                    icon = NmIcons.Download,
                     showDivider = false,
                     onClick = { openExternalUrl(context, DESKTOP_DOWNLOAD_URL) },
                 )
@@ -91,7 +93,7 @@ fun ComputersScreen(onBack: () -> Unit, onOpenAccount: () -> Unit = {}) {
                 SettingsRow(
                     title = d.name,
                     subtitle = checks[d.id] ?: listOf(d.os.ifBlank { "?" }, state, stringResource(R.string.nm_pc_last_seen, seen)).joinToString(" · "),
-                    icon = Icons.Outlined.Computer,
+                    icon = NmIcons.Computer,
                     iconColor = if (d.online) MuseTones.action else MaterialTheme.colorScheme.onSurfaceVariant,
                     onClick = {
                         checks[d.id] = context.getString(R.string.nm_pc_checking)

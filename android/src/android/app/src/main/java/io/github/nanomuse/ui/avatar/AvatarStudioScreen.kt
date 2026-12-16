@@ -1,5 +1,7 @@
 package io.github.nanomuse.ui.avatar
 
+import io.github.nanomuse.ui.icons.NmIcons
+
 import androidx.annotation.DrawableRes
 import androidx.annotation.StringRes
 import androidx.compose.animation.AnimatedVisibility
@@ -185,7 +187,7 @@ fun AvatarStudioScreen(onBack: () -> Unit, onOpenSoul: () -> Unit, onOpenMediaMo
                 Box {
                     Surface(onClick = { menu = true }, shape = CircleShape, color = MuseTones.surface, border = BorderStroke(1.dp, MuseTones.hairline)) {
                         Box(Modifier.size(44.dp), contentAlignment = Alignment.Center) {
-                            Icon(Icons.Filled.MoreHoriz, contentDescription = stringResource(R.string.nm_more), tint = MaterialTheme.colorScheme.onSurface)
+                            Icon(NmIcons.MoreHoriz, contentDescription = stringResource(R.string.nm_more), tint = MaterialTheme.colorScheme.onSurface)
                         }
                     }
                     DropdownMenu(expanded = menu, onDismissRequest = { menu = false }) {
@@ -366,7 +368,7 @@ fun AvatarStudioScreen(onBack: () -> Unit, onOpenSoul: () -> Unit, onOpenMediaMo
                             Spacer(Modifier.width(10.dp))
                             Text(stringResource(R.string.nm_avatar_generating), fontSize = 15.sp, fontWeight = FontWeight.SemiBold)
                         } else {
-                            Icon(Icons.Outlined.AutoAwesome, contentDescription = null, modifier = Modifier.size(18.dp))
+                            Icon(NmIcons.AutoAwesome, contentDescription = null, modifier = Modifier.size(18.dp))
                             Spacer(Modifier.width(8.dp))
                             Text(
                                 stringResource(if (slots.any { it is AvatarStudio.Slot.Ready }) R.string.nm_avatar_generate_again else R.string.nm_avatar_generate),
@@ -432,7 +434,7 @@ fun AvatarStudioScreen(onBack: () -> Unit, onOpenSoul: () -> Unit, onOpenMediaMo
                                     shape = CircleShape,
                                     colors = ButtonDefaults.buttonColors(containerColor = MuseTones.action, contentColor = Color.White),
                                 ) {
-                                    Icon(Icons.Filled.Check, contentDescription = null, modifier = Modifier.size(18.dp))
+                                    Icon(NmIcons.Check, contentDescription = null, modifier = Modifier.size(18.dp))
                                     Spacer(Modifier.width(8.dp))
                                     Text(stringResource(R.string.nm_avatar_use_this), fontSize = 15.sp, fontWeight = FontWeight.SemiBold)
                                 }
@@ -557,7 +559,7 @@ private fun CandidateTile(slot: AvatarStudio.Slot, index: Int, selected: Boolean
                 )
                 if (selected) {
                     Box(Modifier.align(Alignment.TopEnd).padding(10.dp).size(28.dp).background(MuseTones.action, CircleShape), contentAlignment = Alignment.Center) {
-                        Icon(Icons.Filled.Check, contentDescription = null, tint = Color.White, modifier = Modifier.size(18.dp))
+                        Icon(NmIcons.Check, contentDescription = null, tint = Color.White, modifier = Modifier.size(18.dp))
                     }
                 }
             }
@@ -565,7 +567,7 @@ private fun CandidateTile(slot: AvatarStudio.Slot, index: Int, selected: Boolean
                 CircularProgressIndicator(Modifier.size(22.dp), strokeWidth = 2.dp, color = MaterialTheme.colorScheme.onSurfaceVariant)
             }
             is AvatarStudio.Slot.Failed -> Column(Modifier.padding(12.dp), horizontalAlignment = Alignment.CenterHorizontally) {
-                Icon(Icons.Outlined.Refresh, contentDescription = null, tint = MaterialTheme.colorScheme.onSurfaceVariant)
+                Icon(NmIcons.Refresh, contentDescription = null, tint = MaterialTheme.colorScheme.onSurfaceVariant)
                 Spacer(Modifier.height(6.dp))
                 Text(slot.message, fontSize = 11.sp, lineHeight = 14.sp, color = MaterialTheme.colorScheme.onSurfaceVariant, textAlign = TextAlign.Center, maxLines = 3)
                 Spacer(Modifier.height(4.dp))

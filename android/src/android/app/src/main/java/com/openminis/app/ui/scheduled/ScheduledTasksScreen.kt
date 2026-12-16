@@ -1,5 +1,7 @@
 package com.openminis.app.ui.scheduled
 
+import io.github.nanomuse.ui.icons.NmIcons
+
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -96,7 +98,7 @@ fun ScheduledTasksScreen(
                 navigationIcon = {
                     IconButton(onClick = onBack) {
                         Icon(
-                            Icons.AutoMirrored.Filled.ArrowBack,
+                            NmIcons.ArrowBack,
                             contentDescription = stringResource(R.string.back),
                         )
                     }
@@ -105,7 +107,7 @@ fun ScheduledTasksScreen(
         },
         floatingActionButton = {
             FloatingActionButton(onClick = { onEditTask(null) }, shape = CircleShape) {
-                Icon(Icons.Filled.Add, contentDescription = stringResource(R.string.scheduled_task_new))
+                Icon(NmIcons.Add, contentDescription = stringResource(R.string.scheduled_task_new))
             }
         },
     ) { padding ->
@@ -166,7 +168,7 @@ private fun EmptyState(padding: PaddingValues) {
     ) {
         Column(horizontalAlignment = Alignment.CenterHorizontally) {
             Icon(
-                Icons.Outlined.Schedule,
+                NmIcons.Schedule,
                 contentDescription = null,
                 modifier = Modifier.size(64.dp),
                 tint = MaterialTheme.colorScheme.onSurfaceVariant,
@@ -214,7 +216,7 @@ private fun ScheduledTaskRow(
                 contentAlignment = Alignment.Center,
             ) {
                 Icon(
-                    Icons.Outlined.Schedule,
+                    NmIcons.Schedule,
                     contentDescription = null,
                     tint = if (task.enabled)
                         MaterialTheme.colorScheme.primary
@@ -253,12 +255,12 @@ private fun ScheduledTaskRow(
         ) {
             androidx.compose.material3.DropdownMenuItem(
                 text = { Text(stringResource(R.string.scheduled_task_menu_edit)) },
-                leadingIcon = { Icon(Icons.Filled.Edit, contentDescription = null) },
+                leadingIcon = { Icon(NmIcons.Edit, contentDescription = null) },
                 onClick = { menuExpanded = false; onEdit() },
             )
             androidx.compose.material3.DropdownMenuItem(
                 text = { Text(stringResource(R.string.scheduled_task_menu_runs)) },
-                leadingIcon = { Icon(Icons.Outlined.History, contentDescription = null) },
+                leadingIcon = { Icon(NmIcons.History, contentDescription = null) },
                 onClick = { menuExpanded = false; onViewRuns() },
             )
             androidx.compose.material3.DropdownMenuItem(
@@ -269,7 +271,7 @@ private fun ScheduledTaskRow(
                     )
                 },
                 leadingIcon = {
-                    Icon(Icons.Filled.Delete, contentDescription = null, tint = MaterialTheme.colorScheme.error)
+                    Icon(NmIcons.Delete, contentDescription = null, tint = MaterialTheme.colorScheme.error)
                 },
                 onClick = { menuExpanded = false; onDelete() },
             )

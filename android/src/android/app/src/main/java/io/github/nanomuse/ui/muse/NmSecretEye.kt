@@ -1,5 +1,7 @@
 package io.github.nanomuse.ui.muse
 
+import io.github.nanomuse.ui.icons.NmIcons
+
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.Visibility
 import androidx.compose.material.icons.outlined.VisibilityOff
@@ -20,7 +22,7 @@ import com.openminis.app.R
 fun SecretEye(shown: Boolean, onToggle: () -> Unit) {
     IconButton(onClick = onToggle) {
         Icon(
-            if (shown) Icons.Outlined.VisibilityOff else Icons.Outlined.Visibility,
+            if (shown) NmIcons.VisibilityOff else NmIcons.Visibility,
             contentDescription = stringResource(if (shown) R.string.nm_secret_hide else R.string.nm_secret_show),
             tint = MaterialTheme.colorScheme.onSurfaceVariant,
         )

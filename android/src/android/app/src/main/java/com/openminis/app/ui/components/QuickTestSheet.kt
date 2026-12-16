@@ -1,5 +1,7 @@
 package com.openminis.app.ui.components
 
+import io.github.nanomuse.ui.icons.NmIcons
+
 import android.graphics.BitmapFactory
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
@@ -97,10 +99,10 @@ enum class QuickTestKind {
 
     val icon: ImageVector
         get() = when (this) {
-            TEXT -> Icons.Outlined.TextFields
-            IMAGE_GEN -> Icons.Outlined.Image
-            SPEECH_OUT -> Icons.Outlined.GraphicEq
-            TRANSCRIPTION -> Icons.Outlined.Mic
+            TEXT -> NmIcons.TextFields
+            IMAGE_GEN -> NmIcons.Image
+            SPEECH_OUT -> NmIcons.GraphicEq
+            TRANSCRIPTION -> NmIcons.Mic
         }
 }
 
@@ -189,7 +191,7 @@ fun QuickTestSheet(
                     enabled = !isRunning,
                 ) {
                     Icon(
-                        Icons.Filled.Refresh,
+                        NmIcons.Refresh,
                         contentDescription = stringResource(R.string.quicktest_run_again),
                     )
                 }
@@ -212,7 +214,7 @@ fun QuickTestSheet(
                     contentAlignment = Alignment.Center,
                 ) {
                     Icon(
-                        Icons.Outlined.Bolt,
+                        NmIcons.Bolt,
                         contentDescription = null,
                         tint = MaterialTheme.colorScheme.primary,
                         modifier = Modifier.size(20.dp),
@@ -282,14 +284,14 @@ private fun StatusBadge(run: QuickTestRun) {
             strokeWidth = 2.dp,
         )
         is QuickTestState.Failure -> Icon(
-            Icons.Filled.Cancel,
+            NmIcons.Cancel,
             contentDescription = null,
             tint = MaterialTheme.colorScheme.error,
             modifier = Modifier.size(18.dp),
         )
         else -> Row(verticalAlignment = Alignment.CenterVertically) {
             Icon(
-                Icons.Filled.CheckCircle,
+                NmIcons.CheckCircle,
                 contentDescription = null,
                 tint = MaterialTheme.colorScheme.primary,
                 modifier = Modifier.size(18.dp),
@@ -393,7 +395,7 @@ private fun AudioReplyContent(data: ByteArray) {
     Row(verticalAlignment = Alignment.CenterVertically) {
         IconButton(onClick = { if (!isPlaying) play() }) {
             Icon(
-                if (isPlaying) Icons.Outlined.GraphicEq else Icons.Filled.PlayArrow,
+                if (isPlaying) NmIcons.GraphicEq else NmIcons.PlayArrow,
                 contentDescription = stringResource(
                     if (isPlaying) R.string.quicktest_audio_play else R.string.quicktest_audio_replay,
                 ),

@@ -1,5 +1,7 @@
 package com.openminis.app.ui.chat
 
+import io.github.nanomuse.ui.icons.NmIcons
+
 // [T-android-split-chat] Tool-detail sheet + reveal/editor helpers extracted
 // verbatim from ChatScreen.kt: ToolDetailSheet, extractShellCommand,
 // extractPartialJsonString, chunkToolOutput, initialRevealChunks,
@@ -338,7 +340,7 @@ internal fun ToolDetailSheet(
                     contentAlignment = Alignment.Center,
                 ) {
                     Icon(
-                        Icons.Default.Close,
+                        NmIcons.Close,
                         contentDescription = "Close",
                         tint = ChatColors.primaryText,
                         modifier = Modifier.size(16.dp),
@@ -446,10 +448,10 @@ internal fun ToolDetailSheet(
                 ) {
                     Icon(
                         when {
-                            copyDone -> Icons.Default.Check
-                            isShellTool -> Icons.Default.Terminal
-                            isBrowserTool -> Icons.Outlined.Public
-                            else -> Icons.Default.ContentCopy
+                            copyDone -> NmIcons.Check
+                            isShellTool -> NmIcons.Terminal
+                            isBrowserTool -> NmIcons.Public
+                            else -> NmIcons.ContentCopy
                         },
                         contentDescription = when {
                             isShellTool -> "Open in terminal"
@@ -688,7 +690,7 @@ internal fun ToolDetailSheet(
                                     verticalAlignment = Alignment.CenterVertically,
                                 ) {
                                     Icon(
-                                        Icons.Default.EditNote,
+                                        NmIcons.EditNote,
                                         contentDescription = null,
                                         tint = Color(0xFFFF9500),
                                         modifier = Modifier.size(12.dp),
@@ -818,8 +820,8 @@ internal fun ToolDetailSheet(
                         }
                         EditorCard(
                             title = fileName.ifEmpty { "file" },
-                            icon = if (block.toolName == "file_read") Icons.Default.Description
-                                   else Icons.AutoMirrored.Filled.NoteAdd,
+                            icon = if (block.toolName == "file_read") NmIcons.Description
+                                   else NmIcons.NoteAdd,
                             iconTint = ChatColors.secondaryText,
                             titleColor = ChatColors.primaryText,
                             sizeColor = ChatColors.tertiaryText,
@@ -1000,7 +1002,7 @@ internal fun ToolDetailSheet(
                                         verticalAlignment = Alignment.CenterVertically,
                                     ) {
                                         Icon(
-                                            Icons.Default.Language,
+                                            NmIcons.Language,
                                             contentDescription = null,
                                             tint = ChatColors.tertiaryText,
                                             modifier = Modifier.size(12.dp),
@@ -1044,7 +1046,7 @@ internal fun ToolDetailSheet(
                             "Keywords: $keywords\n\n" else ""
                         EditorCard(
                             title = block.toolName,
-                            icon = Icons.Default.Psychology,
+                            icon = NmIcons.Psychology,
                             iconTint = ToolMemoryAccent.copy(alpha = 0.6f),
                             titleColor = ToolMemoryAccent,
                             sizeColor = ToolMemoryAccent.copy(alpha = 0.5f),
@@ -1281,11 +1283,11 @@ internal fun ToolDetailSheet(
                         )
                     } else {
                         val (icon, tint) = when (block.toolStatus) {
-                            ToolBlockStatus.SUCCESS -> Icons.Default.CheckCircle to ToolCheckColor
-                            ToolBlockStatus.FAILED -> Icons.Default.Error to ToolErrorColor
-                            ToolBlockStatus.CANCELLED -> Icons.Default.Cancel to ToolCancelColor
-                            ToolBlockStatus.TIMEOUT -> Icons.Default.Schedule to ToolErrorColor
-                            else -> Icons.Default.CheckCircle to ToolCheckColor
+                            ToolBlockStatus.SUCCESS -> NmIcons.CheckCircle to ToolCheckColor
+                            ToolBlockStatus.FAILED -> NmIcons.Error to ToolErrorColor
+                            ToolBlockStatus.CANCELLED -> NmIcons.Cancel to ToolCancelColor
+                            ToolBlockStatus.TIMEOUT -> NmIcons.Schedule to ToolErrorColor
+                            else -> NmIcons.CheckCircle to ToolCheckColor
                         }
                         Icon(icon, contentDescription = null, tint = tint, modifier = Modifier.size(18.dp))
                     }
@@ -1363,7 +1365,7 @@ internal fun ToolDetailSheet(
                         modifier = Modifier.size(32.dp),
                     ) {
                         Icon(
-                            Icons.Default.SkipPrevious,
+                            NmIcons.SkipPrevious,
                             contentDescription = "Previous",
                             tint = if (currentIdx > 0) ChatColors.primaryText else ChatColors.disabledText,
                             modifier = Modifier.size(22.dp),
@@ -1414,7 +1416,7 @@ internal fun ToolDetailSheet(
                         modifier = Modifier.size(32.dp),
                     ) {
                         Icon(
-                            Icons.Default.SkipNext,
+                            NmIcons.SkipNext,
                             contentDescription = "Next",
                             tint = if (currentIdx < toolBlocks.lastIndex) ChatColors.primaryText else ChatColors.disabledText,
                             modifier = Modifier.size(22.dp),

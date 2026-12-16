@@ -1,5 +1,7 @@
 package com.openminis.app.ui.settings
 
+import io.github.nanomuse.ui.icons.NmIcons
+
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Box
@@ -96,7 +98,7 @@ fun AddAgentLoopModelsScreen(
                 navigationIcon = {
                     IconButton(onClick = onBack) {
                         Icon(
-                            Icons.AutoMirrored.Filled.ArrowBack,
+                            NmIcons.ArrowBack,
                             contentDescription = stringResource(R.string.model_group_detail_back),
                         )
                     }
@@ -185,7 +187,7 @@ fun AddAgentLoopGroupsScreen(
                 navigationIcon = {
                     IconButton(onClick = onBack) {
                         Icon(
-                            Icons.AutoMirrored.Filled.ArrowBack,
+                            NmIcons.ArrowBack,
                             contentDescription = stringResource(R.string.model_group_detail_back),
                         )
                     }
@@ -281,7 +283,7 @@ fun AddAgentLoopGroupsScreen(
                                 verticalAlignment = Alignment.CenterVertically,
                             ) {
                                 Icon(
-                                    if (isSelected) Icons.Default.CheckCircle else Icons.Default.RadioButtonUnchecked,
+                                    if (isSelected) NmIcons.CheckCircle else NmIcons.RadioButtonUnchecked,
                                     contentDescription = null,
                                     tint = if (isSelected) Color(0xFF015CFB)
                                     else MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.3f),

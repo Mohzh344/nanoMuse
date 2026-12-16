@@ -1,5 +1,7 @@
 package io.github.nanomuse.ui.chat
 
+import io.github.nanomuse.ui.icons.NmIcons
+
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
@@ -79,7 +81,7 @@ private fun GoalCreatedCard(o: JSONObject) {
     val checkTime = o.optString("check_time", "")
     CardFrame {
         Row(verticalAlignment = Alignment.CenterVertically) {
-            Icon(Icons.Outlined.Flag, contentDescription = null, tint = MaterialTheme.colorScheme.primary, modifier = Modifier.size(18.dp))
+            Icon(NmIcons.Flag, contentDescription = null, tint = MaterialTheme.colorScheme.primary, modifier = Modifier.size(18.dp))
             Spacer(Modifier.width(8.dp))
             Text(
                 stringResource(R.string.nm_goal_card_created),
@@ -100,7 +102,7 @@ private fun GoalCreatedCard(o: JSONObject) {
                 steps.take(5).forEach { step ->
                     Row(verticalAlignment = Alignment.Top) {
                         Icon(
-                            Icons.Outlined.CheckBoxOutlineBlank,
+                            NmIcons.CheckBoxOutlineBlank,
                             contentDescription = null,
                             tint = MaterialTheme.colorScheme.onSurfaceVariant,
                             modifier = Modifier.padding(top = 2.dp).size(15.dp),
@@ -146,7 +148,7 @@ private fun GoalUpdateCard(o: JSONObject) {
     CardFrame {
         Row(verticalAlignment = Alignment.CenterVertically) {
             Icon(
-                if (done) Icons.Outlined.CheckBox else Icons.AutoMirrored.Outlined.TrendingUp,
+                if (done) NmIcons.CheckBox else NmIcons.TrendingUp,
                 contentDescription = null,
                 tint = tint,
                 modifier = Modifier.size(18.dp),

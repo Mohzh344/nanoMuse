@@ -1,5 +1,7 @@
 package io.github.nanomuse.ui.community
 
+import io.github.nanomuse.ui.icons.NmIcons
+
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -115,7 +117,7 @@ fun AnnouncementBanner(modifier: Modifier = Modifier) {
                     maxLines = 2, overflow = TextOverflow.Ellipsis)
             }
             IconButton(onClick = { state.scope?.let { Announcements.dismiss(context, it, item) } }) {
-                Icon(Icons.Default.Close, stringResource(R.string.nm_announcements_dismiss))
+                Icon(NmIcons.Close, stringResource(R.string.nm_announcements_dismiss))
             }
         }
     }
@@ -135,12 +137,12 @@ fun AnnouncementsScreen(onBack: () -> Unit) {
             title = { Text(stringResource(R.string.nm_announcements_title)) },
             navigationIcon = {
                 IconButton(onClick = onBack) {
-                    Icon(Icons.AutoMirrored.Default.ArrowBack, stringResource(R.string.nm_announcements_back))
+                    Icon(NmIcons.ArrowBack, stringResource(R.string.nm_announcements_back))
                 }
             },
             actions = {
                 IconButton(onClick = { Announcements.refresh(context, force = true) }, enabled = !state.loading) {
-                    Icon(Icons.Default.Refresh, stringResource(R.string.nm_announcements_refresh))
+                    Icon(NmIcons.Refresh, stringResource(R.string.nm_announcements_refresh))
                 }
             },
         )

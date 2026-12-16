@@ -1,5 +1,7 @@
 package com.openminis.app.ui.sandbox
 
+import io.github.nanomuse.ui.icons.NmIcons
+
 import com.openminis.app.ui.settings.SettingsSwitch
 import com.openminis.app.R
 
@@ -90,9 +92,9 @@ enum class MirrorCategory(
 
     val icon: ImageVector
         get() = when (this) {
-            ALPINE -> Icons.Filled.Terrain
-            PIP -> Icons.Filled.Inventory2
-            NPM -> Icons.Outlined.Javascript
+            ALPINE -> NmIcons.Terrain
+            PIP -> NmIcons.Inventory2
+            NPM -> NmIcons.Javascript
         }
 
     val iconColor: Color
@@ -504,7 +506,7 @@ fun MirrorsSectionView(onNavigate: (MirrorCategory) -> Unit) {
     ListItem(
         headlineContent = { Text(if (vm.isTesting) stringResource(R.string.mirror_test_speed_testing) else stringResource(R.string.mirror_detect_fast_label)) },
         leadingContent = {
-            CircleIconBadge(icon = Icons.Filled.Bolt, tint = Color(0xFFFF9500))
+            CircleIconBadge(icon = NmIcons.Bolt, tint = Color(0xFFFF9500))
         },
         modifier = Modifier
             .fillMaxWidth()
@@ -556,7 +558,7 @@ private fun MirrorCategoryRow(category: MirrorCategory, onClick: () -> Unit) {
                     Spacer(Modifier.width(4.dp))
                 }
                 Icon(
-                    Icons.AutoMirrored.Filled.KeyboardArrowRight,
+                    NmIcons.KeyboardArrowRight,
                     contentDescription = null,
                     tint = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.5f),
                 )
@@ -627,7 +629,7 @@ fun MirrorCategoryDetailScreen(
                 title = { Text(category.displayName) },
                 navigationIcon = {
                     IconButton(onClick = onBack) {
-                        Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = stringResource(R.string.mirror_back))
+                        Icon(NmIcons.ArrowBack, contentDescription = stringResource(R.string.mirror_back))
                     }
                 },
             )
@@ -732,7 +734,7 @@ fun MirrorCategoryDetailScreen(
             ListItem(
                 headlineContent = { Text(if (vm.isTesting) stringResource(R.string.mirror_test_speed_testing) else stringResource(R.string.mirror_test_speed_label)) },
                 leadingContent = {
-                    CircleIconBadge(icon = Icons.Filled.Bolt, tint = Color(0xFFFF9500))
+                    CircleIconBadge(icon = NmIcons.Bolt, tint = Color(0xFFFF9500))
                 },
                 modifier = Modifier
                     .fillMaxWidth()
@@ -770,7 +772,7 @@ private fun MirrorRow(
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Icon(
-            if (isSelected) Icons.Filled.CheckCircle else Icons.Filled.RadioButtonUnchecked,
+            if (isSelected) NmIcons.CheckCircle else NmIcons.RadioButtonUnchecked,
             contentDescription = null,
             tint = if (isSelected) MaterialTheme.colorScheme.primary
                    else MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.5f),

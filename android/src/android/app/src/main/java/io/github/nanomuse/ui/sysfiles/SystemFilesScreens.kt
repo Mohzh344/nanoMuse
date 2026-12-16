@@ -1,5 +1,7 @@
 package io.github.nanomuse.ui.sysfiles
 
+import io.github.nanomuse.ui.icons.NmIcons
+
 import android.content.Intent
 import android.widget.Toast
 import androidx.compose.foundation.background
@@ -92,7 +94,7 @@ fun MuseTopBar(title: String, onBack: () -> Unit, trailing: (@Composable () -> U
             .padding(horizontal = 12.dp, vertical = 8.dp),
     ) {
         MuseRoundButton(
-            icon = Icons.AutoMirrored.Filled.ArrowBack,
+            icon = NmIcons.ArrowBack,
             contentDescription = stringResource(R.string.nm_back),
             onClick = onBack,
             modifier = Modifier.align(Alignment.CenterStart),
@@ -128,7 +130,7 @@ fun SystemFilesScreen(onBack: () -> Unit, onOpen: (SystemFiles) -> Unit, onImpor
             onBack = onBack,
             trailing = {
                 Box {
-                    MuseRoundButton(icon = Icons.Filled.MoreHoriz, contentDescription = stringResource(R.string.nm_more), onClick = { menu = true })
+                    MuseRoundButton(icon = NmIcons.MoreHoriz, contentDescription = stringResource(R.string.nm_more), onClick = { menu = true })
                     DropdownMenu(expanded = menu, onDismissRequest = { menu = false }) {
                         DropdownMenuItem(text = { Text(stringResource(R.string.nm_import_title)) }, onClick = { menu = false; onImport() })
                         DropdownMenuItem(text = { Text(stringResource(R.string.nm_sysfiles_open_memory)) }, onClick = { menu = false; onOpenMemory() })
@@ -149,7 +151,7 @@ fun SystemFilesScreen(onBack: () -> Unit, onOpen: (SystemFiles) -> Unit, onImpor
                 )
                 Surface(onClick = { byRecent = !byRecent }, shape = CircleShape, color = MuseTones.fill) {
                     Icon(
-                        Icons.Outlined.SwapVert,
+                        NmIcons.SwapVert,
                         contentDescription = stringResource(R.string.nm_sysfiles_sort_toggle),
                         tint = MaterialTheme.colorScheme.onSurface,
                         modifier = Modifier.padding(8.dp).size(18.dp),
@@ -198,7 +200,7 @@ private fun FileRow(kind: SystemFiles, subtitle: String, onClick: () -> Unit, on
         }
         Box {
             Surface(onClick = { menu = true }, shape = CircleShape, color = Color.Transparent) {
-                Icon(Icons.Filled.MoreVert, contentDescription = stringResource(R.string.nm_more), tint = ChatColors.secondaryText, modifier = Modifier.padding(10.dp).size(20.dp))
+                Icon(NmIcons.MoreVert, contentDescription = stringResource(R.string.nm_more), tint = ChatColors.secondaryText, modifier = Modifier.padding(10.dp).size(20.dp))
             }
             DropdownMenu(expanded = menu, onDismissRequest = { menu = false }) {
                 DropdownMenuItem(
@@ -260,7 +262,7 @@ fun SystemFileScreen(kind: SystemFiles, onBack: () -> Unit, onOpenMemory: () -> 
                     Row(Modifier.height(44.dp).padding(horizontal = 6.dp), verticalAlignment = Alignment.CenterVertically) {
                         if (kind.editable && !editing) {
                             Icon(
-                                Icons.Outlined.Edit,
+                                NmIcons.Edit,
                                 contentDescription = stringResource(R.string.nm_sysfile_edit),
                                 tint = MaterialTheme.colorScheme.onSurface,
                                 modifier = Modifier
@@ -272,7 +274,7 @@ fun SystemFileScreen(kind: SystemFiles, onBack: () -> Unit, onOpenMemory: () -> 
                         }
                         Box {
                             Icon(
-                                Icons.Filled.MoreHoriz,
+                                NmIcons.MoreHoriz,
                                 contentDescription = stringResource(R.string.nm_more),
                                 tint = MaterialTheme.colorScheme.onSurface,
                                 modifier = Modifier.clip(CircleShape).clickable { menu = true }.padding(8.dp).size(20.dp),
@@ -442,7 +444,7 @@ fun MemoryImportScreen(onBack: () -> Unit) {
                             color = MuseTones.surface,
                         ) {
                             Row(Modifier.padding(horizontal = 14.dp, vertical = 8.dp), verticalAlignment = Alignment.CenterVertically) {
-                                Icon(Icons.Outlined.ContentCopy, contentDescription = null, modifier = Modifier.size(16.dp), tint = MaterialTheme.colorScheme.onSurface)
+                                Icon(NmIcons.ContentCopy, contentDescription = null, modifier = Modifier.size(16.dp), tint = MaterialTheme.colorScheme.onSurface)
                                 Spacer(Modifier.width(6.dp))
                                 Text(stringResource(R.string.nm_import_copy_prompt), fontSize = 14.sp, fontWeight = FontWeight.Medium, color = MaterialTheme.colorScheme.onSurface)
                             }

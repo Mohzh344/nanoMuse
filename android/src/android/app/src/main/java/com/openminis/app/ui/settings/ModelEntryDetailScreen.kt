@@ -1,5 +1,7 @@
 package com.openminis.app.ui.settings
 
+import io.github.nanomuse.ui.icons.NmIcons
+
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -290,7 +292,7 @@ fun ModelEntryDetailScreen(
         ) {
             SettingsRow(
                 title = stringResource(R.string.quicktest_button),
-                icon = Icons.Outlined.Bolt,
+                icon = NmIcons.Bolt,
                 showChevron = false,
                 showDivider = false,
                 onClick = { showQuickTest = true },

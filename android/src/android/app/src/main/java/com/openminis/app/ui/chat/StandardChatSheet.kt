@@ -1,5 +1,7 @@
 package com.openminis.app.ui.chat
 
+import io.github.nanomuse.ui.icons.NmIcons
+
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -142,7 +144,7 @@ fun StandardChatSheetHeader(
         Spacer(modifier = Modifier.weight(1f))
         IconButton(onClick = onDismiss) {
             Icon(
-                imageVector = Icons.Default.Close,
+                imageVector = NmIcons.Close,
                 contentDescription = stringResource(R.string.standard_sheet_close),
                 tint = ChatColors.secondaryText,
             )

@@ -1,5 +1,7 @@
 package io.github.nanomuse.ui.cloud
 
+import io.github.nanomuse.ui.icons.NmIcons
+
 import android.Manifest
 import android.content.ClipData
 import android.content.ClipboardManager
@@ -137,7 +139,7 @@ fun DevicesSection(
                 val askable = d.online && onAsk != null
                 MuseRow(
                     title = d.name,
-                    icon = if (d.isPhone) Icons.Outlined.PhoneAndroid else Icons.Outlined.Computer,
+                    icon = if (d.isPhone) NmIcons.PhoneAndroid else NmIcons.Computer,
                     value = listOf(
                         d.os,
                         when {
@@ -162,7 +164,7 @@ fun DevicesSection(
     MuseCard {
         MuseRow(
             title = stringResource(R.string.nm_devices_web),
-            icon = Icons.Outlined.Language,
+            icon = NmIcons.Language,
             value = consoleUrl.removePrefix("https://").removePrefix("http://"),
             chevron = false,
             onClick = { copy(context, consoleUrl) },
@@ -208,13 +210,13 @@ private fun NameRow(label: String, name: String, onClick: () -> Unit) {
         modifier = Modifier.fillMaxWidth().clickable(onClick = onClick).padding(horizontal = 16.dp, vertical = 12.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        Icon(Icons.Outlined.PhoneAndroid, contentDescription = null, tint = MaterialTheme.colorScheme.onSurface, modifier = Modifier.size(22.dp))
+        Icon(NmIcons.PhoneAndroid, contentDescription = null, tint = MaterialTheme.colorScheme.onSurface, modifier = Modifier.size(22.dp))
         Spacer(Modifier.width(14.dp))
         Column(Modifier.weight(1f)) {
             Text(label, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
             Text(name, style = MaterialTheme.typography.bodyLarge, maxLines = 1, overflow = TextOverflow.Ellipsis)
         }
-        Icon(Icons.AutoMirrored.Filled.KeyboardArrowRight, contentDescription = null, tint = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.55f), modifier = Modifier.size(20.dp))
+        Icon(NmIcons.KeyboardArrowRight, contentDescription = null, tint = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.55f), modifier = Modifier.size(20.dp))
     }
 }
 

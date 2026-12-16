@@ -1,5 +1,7 @@
 package io.github.nanomuse.ui.home
 
+import io.github.nanomuse.ui.icons.NmIcons
+
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.combinedClickable
@@ -178,7 +180,7 @@ fun SideChatDrawer(
                 .clickable(onClick = onOpenMain)
                 .padding(horizontal = 14.dp, vertical = 13.dp),
         ) {
-            Icon(Icons.Outlined.Home, contentDescription = null, modifier = Modifier.size(22.dp), tint = nmInk)
+            Icon(NmIcons.Home, contentDescription = null, modifier = Modifier.size(22.dp), tint = nmInk)
             Spacer(Modifier.size(14.dp))
             Text(
                 text = stringResource(R.string.nm_drawer_main_chat),
@@ -206,7 +208,7 @@ fun SideChatDrawer(
                     .clickable(onClick = onDevices)
                     .padding(horizontal = 14.dp, vertical = 13.dp),
             ) {
-                Icon(Icons.Outlined.Devices, contentDescription = null, modifier = Modifier.size(22.dp), tint = nmInk)
+                Icon(NmIcons.Devices, contentDescription = null, modifier = Modifier.size(22.dp), tint = nmInk)
                 Spacer(Modifier.size(14.dp))
                 Text(
                     text = stringResource(R.string.nm_devices_title),
@@ -238,7 +240,7 @@ fun SideChatDrawer(
                     .clickable(onClick = onCoding)
                     .padding(horizontal = 14.dp, vertical = 13.dp),
             ) {
-                Icon(Icons.Outlined.Terminal, contentDescription = null, modifier = Modifier.size(22.dp), tint = nmInk)
+                Icon(NmIcons.Terminal, contentDescription = null, modifier = Modifier.size(22.dp), tint = nmInk)
                 Spacer(Modifier.size(14.dp))
                 Text(
                     text = stringResource(R.string.nm_coding_title),
@@ -281,9 +283,9 @@ fun SideChatDrawer(
                     ) {
                         Icon(
                             imageVector = if ((target?.kind ?: row.optString("kind")) == "phone") {
-                                Icons.Outlined.Smartphone
+                                NmIcons.Smartphone
                             } else {
-                                Icons.Outlined.Computer
+                                NmIcons.Computer
                             },
                             contentDescription = null,
                             tint = deviceConversationColor(deviceId),
@@ -369,7 +371,7 @@ fun SideChatDrawer(
                     .clickable(onClick = onSettings),
                 contentAlignment = Alignment.Center,
             ) {
-                Icon(Icons.Outlined.Settings, contentDescription = stringResource(R.string.nm_drawer_settings), tint = nmInk, modifier = Modifier.size(22.dp))
+                Icon(NmIcons.Settings, contentDescription = stringResource(R.string.nm_drawer_settings), tint = nmInk, modifier = Modifier.size(22.dp))
             }
             if (onSystemFiles != null) {
                 Spacer(Modifier.size(8.dp))
@@ -381,7 +383,7 @@ fun SideChatDrawer(
                         .clickable(onClick = onSystemFiles),
                     contentAlignment = Alignment.Center,
                 ) {
-                    Icon(Icons.Outlined.Description, contentDescription = stringResource(R.string.nm_sysfiles_title), tint = nmInk, modifier = Modifier.size(22.dp))
+                    Icon(NmIcons.Description, contentDescription = stringResource(R.string.nm_sysfiles_title), tint = nmInk, modifier = Modifier.size(22.dp))
                 }
             }
             Spacer(Modifier.size(8.dp))
@@ -394,7 +396,7 @@ fun SideChatDrawer(
                     .background(nmRowSelected)
                     .padding(horizontal = 14.dp),
             ) {
-                Icon(Icons.Outlined.Search, contentDescription = null, tint = nmMuted, modifier = Modifier.size(18.dp))
+                Icon(NmIcons.Search, contentDescription = null, tint = nmMuted, modifier = Modifier.size(18.dp))
                 Spacer(Modifier.size(8.dp))
                 Box(Modifier.weight(1f)) {
                     if (query.isEmpty()) {
@@ -423,7 +425,7 @@ fun SideChatDrawer(
                     .clickable(onClick = onNewChat),
                 contentAlignment = Alignment.Center,
             ) {
-                Icon(Icons.Outlined.Edit, contentDescription = stringResource(R.string.nm_drawer_new_chat), tint = nmInk, modifier = Modifier.size(22.dp))
+                Icon(NmIcons.Edit, contentDescription = stringResource(R.string.nm_drawer_new_chat), tint = nmInk, modifier = Modifier.size(22.dp))
             }
         }
     }
@@ -541,12 +543,12 @@ private fun SideChatRow(
             )
             DropdownMenuItem(
                 text = { Text(stringResource(R.string.nm_chat_menu_rename)) },
-                leadingIcon = { Icon(Icons.Outlined.Edit, contentDescription = null, modifier = Modifier.size(18.dp)) },
+                leadingIcon = { Icon(NmIcons.Edit, contentDescription = null, modifier = Modifier.size(18.dp)) },
                 onClick = { menu = false; onRename() },
             )
             DropdownMenuItem(
                 text = { Text(stringResource(R.string.delete), color = MaterialTheme.colorScheme.error) },
-                leadingIcon = { Icon(Icons.Outlined.Delete, contentDescription = null, tint = MaterialTheme.colorScheme.error, modifier = Modifier.size(18.dp)) },
+                leadingIcon = { Icon(NmIcons.Delete, contentDescription = null, tint = MaterialTheme.colorScheme.error, modifier = Modifier.size(18.dp)) },
                 onClick = { menu = false; onDelete() },
             )
         }

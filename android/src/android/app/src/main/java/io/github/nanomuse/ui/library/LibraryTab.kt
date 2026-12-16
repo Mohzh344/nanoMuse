@@ -1,5 +1,7 @@
 package io.github.nanomuse.ui.library
 
+import io.github.nanomuse.ui.icons.NmIcons
+
 import android.content.Intent
 import android.widget.Toast
 import androidx.compose.foundation.BorderStroke
@@ -126,7 +128,7 @@ fun LibraryTab(
                     horizontalAlignment = Alignment.CenterHorizontally,
                 ) {
                     Icon(
-                        Icons.AutoMirrored.Outlined.LibraryBooks,
+                        NmIcons.LibraryBooks,
                         contentDescription = null,
                         tint = MaterialTheme.colorScheme.onSurfaceVariant,
                         modifier = Modifier.size(34.dp),
@@ -190,15 +192,15 @@ fun Segmented(labels: List<String>, selected: Int, onSelect: (Int) -> Unit, modi
 }
 
 private fun iconFor(item: FileItem): ImageVector = when (item.iconRes) {
-    "text" -> Icons.Outlined.Description
-    "code" -> Icons.Outlined.Code
-    "terminal" -> Icons.Outlined.Terminal
-    "image" -> Icons.Outlined.Image
-    "audio" -> Icons.Outlined.AudioFile
-    "video" -> Icons.Outlined.VideoFile
-    "archive" -> Icons.Outlined.Archive
-    "pdf" -> Icons.Outlined.PictureAsPdf
-    else -> Icons.AutoMirrored.Outlined.InsertDriveFile
+    "text" -> NmIcons.Description
+    "code" -> NmIcons.Code
+    "terminal" -> NmIcons.Terminal
+    "image" -> NmIcons.Image
+    "audio" -> NmIcons.AudioFile
+    "video" -> NmIcons.VideoFile
+    "archive" -> NmIcons.Archive
+    "pdf" -> NmIcons.PictureAsPdf
+    else -> NmIcons.InsertDriveFile
 }
 
 @OptIn(ExperimentalFoundationApi::class)

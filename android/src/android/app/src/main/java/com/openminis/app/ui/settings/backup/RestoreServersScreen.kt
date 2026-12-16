@@ -1,5 +1,7 @@
 package com.openminis.app.ui.settings.backup
 
+import io.github.nanomuse.ui.icons.NmIcons
+
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.Add
@@ -92,7 +94,7 @@ fun RestoreServersScreen(
         ) {
             remotes.forEach { r ->
                 RestoreSourceRow(
-                    icon = Icons.Outlined.Cloud,
+                    icon = NmIcons.Cloud,
                     iconColor = MaterialTheme.colorScheme.primary,
                     label = r.name,
                     subtitle = stringResource(
@@ -109,7 +111,7 @@ fun RestoreServersScreen(
             // only row, which is exactly the affordance the old empty dialog
             // withheld.
             RestoreSourceRow(
-                icon = Icons.Outlined.Add,
+                icon = NmIcons.Add,
                 iconColor = MaterialTheme.colorScheme.primary,
                 label = stringResource(R.string.backup_dest_add_server),
                 enabled = true,

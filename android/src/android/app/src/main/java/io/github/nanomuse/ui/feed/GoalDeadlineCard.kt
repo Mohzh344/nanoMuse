@@ -1,5 +1,7 @@
 package io.github.nanomuse.ui.feed
 
+import io.github.nanomuse.ui.icons.NmIcons
+
 import android.Manifest
 import android.content.Intent
 import android.os.Build
@@ -105,7 +107,7 @@ internal fun GoalDeadlineCard(item: GoalDeadlines.Item, onOpenGoal: (Goal) -> Un
             }
             Box {
                 IconButton(onClick = { menu = true }) {
-                    Icon(Icons.Filled.MoreVert, stringResource(R.string.nm_more))
+                    Icon(NmIcons.MoreVert, stringResource(R.string.nm_more))
                 }
                 DropdownMenu(menu, onDismissRequest = { menu = false }) {
                     DropdownMenuItem(text = { Text(stringResource(R.string.nm_deadline_snooze)) }, onClick = {

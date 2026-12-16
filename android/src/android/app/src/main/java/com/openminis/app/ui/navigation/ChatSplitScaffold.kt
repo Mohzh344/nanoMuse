@@ -1,5 +1,7 @@
 package com.openminis.app.ui.navigation
 
+import io.github.nanomuse.ui.icons.NmIcons
+
 import androidx.compose.animation.core.animateDpAsState
 import androidx.compose.foundation.gestures.Orientation
 import androidx.compose.foundation.gestures.draggable
@@ -726,7 +728,7 @@ private fun NoConversationSelected(
                 Icon(
                     // Same square glyph as the chat's own toggle — see the note
                     // at ChatScreen's navigationIcon for why not `List`.
-                    Icons.Filled.Menu,
+                    NmIcons.Menu,
                     contentDescription = stringResource(
                         if (sidebarCollapsed) {
                             R.string.chat_show_sidebar

@@ -1,5 +1,7 @@
 package com.openminis.app.ui.chat
 
+import io.github.nanomuse.ui.icons.NmIcons
+
 import android.content.Context
 import android.content.Intent
 import androidx.compose.material3.MaterialTheme
@@ -1733,7 +1735,7 @@ private fun RenderBlock(block: MdBlock) {
                         modifier = Modifier.weight(1f),
                     )
                     Icon(
-                        imageVector = if (copied) Icons.Default.Check else Icons.Default.ContentCopy,
+                        imageVector = if (copied) NmIcons.Check else NmIcons.ContentCopy,
                         contentDescription = if (copied) "Copied" else "Copy code",
                         tint = if (copied) Color(0xFF34C759) else Color.White.copy(alpha = 0.4f),
                         modifier = Modifier
@@ -2232,7 +2234,7 @@ private fun BrokenImagePlaceholder(alt: String?) {
             modifier = Modifier.padding(12.dp),
         ) {
             Icon(
-                imageVector = Icons.Outlined.BrokenImage,
+                imageVector = NmIcons.BrokenImage,
                 contentDescription = null,
                 modifier = Modifier.size(28.dp),
                 tint = palette.secondaryText,
@@ -2420,7 +2422,7 @@ private fun RenderMdVideo(block: MdBlock.Video) {
                 )
             }
             Icon(
-                imageVector = Icons.Filled.PlayCircleFilled,
+                imageVector = NmIcons.PlayCircleFilled,
                 contentDescription = "Play video",
                 tint = Color.White.copy(alpha = 0.9f),
                 modifier = Modifier.size(56.dp),
@@ -2433,7 +2435,7 @@ private fun RenderMdVideo(block: MdBlock.Video) {
             verticalAlignment = Alignment.CenterVertically,
         ) {
             Icon(
-                imageVector = Icons.Filled.Videocam,
+                imageVector = NmIcons.Videocam,
                 contentDescription = null,
                 tint = colors.blockquote,
                 modifier = Modifier.size(14.dp),
@@ -2508,7 +2510,7 @@ private fun RenderMdAudio(block: MdBlock.Audio) {
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Icon(
-            imageVector = Icons.Filled.Audiotrack,
+            imageVector = NmIcons.Audiotrack,
             contentDescription = null,
             tint = colors.blockquote,
             modifier = Modifier.size(18.dp),
@@ -2543,7 +2545,7 @@ private fun RenderMdAudio(block: MdBlock.Audio) {
             }
         }
         Icon(
-            imageVector = if (isPlaying) Icons.Filled.Pause else Icons.Filled.PlayArrow,
+            imageVector = if (isPlaying) NmIcons.Pause else NmIcons.PlayArrow,
             contentDescription = if (isPlaying) "Pause" else "Play",
             tint = tint,
             modifier = Modifier.size(28.dp),
@@ -2851,7 +2853,7 @@ private fun RenderTable(block: MdBlock.Table) {
             contentAlignment = Alignment.Center,
         ) {
             Icon(
-                imageVector = Icons.Filled.OpenInFull,
+                imageVector = NmIcons.OpenInFull,
                 contentDescription = stringResource(R.string.nm_table_fullscreen_open),
                 tint = colors.text.copy(alpha = 0.78f),
                 modifier = Modifier.size(15.dp),

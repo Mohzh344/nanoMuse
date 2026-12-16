@@ -1,5 +1,7 @@
 package com.openminis.app.ui.settings
 
+import io.github.nanomuse.ui.icons.NmIcons
+
 import android.app.Activity
 import android.content.Intent
 import android.net.Uri
@@ -137,7 +139,7 @@ fun BackgroundSettingsScreen(onBack: () -> Unit) {
                 title = { Text(stringResource(R.string.bg_section_header)) },
                 navigationIcon = {
                     IconButton(onClick = onBack) {
-                        Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = null)
+                        Icon(NmIcons.ArrowBack, contentDescription = null)
                     }
                 },
             )
@@ -157,7 +159,7 @@ fun BackgroundSettingsScreen(onBack: () -> Unit) {
             // BackgroundSettingsRepository.DEFAULT_TASK_NOTIFICATIONS).
             BgSectionTitle(stringResource(R.string.settings_section_notifications))
             BgToggleRow(
-                icon = Icons.Outlined.NotificationsActive,
+                icon = NmIcons.NotificationsActive,
                 iconColor = Color(0xFF015CFB),
                 title = stringResource(R.string.settings_task_notifications),
                 checked = taskNotificationsEnabled,
@@ -172,7 +174,7 @@ fun BackgroundSettingsScreen(onBack: () -> Unit) {
             // immediately makes the UI reflect ready-to-use state.
             Spacer(Modifier.size(8.dp))
             BgToggleRow(
-                icon = Icons.Outlined.Layers,
+                icon = NmIcons.Layers,
                 iconColor = Color(0xFF5856D6),
                 title = stringResource(R.string.settings_bg_overlay),
                 // [T-android-overlay-toggle-reflects-intent] Reflect the user's
@@ -228,7 +230,7 @@ fun BackgroundSettingsScreen(onBack: () -> Unit) {
             // devices/versions that don't support it.
             Spacer(Modifier.size(8.dp))
             BgToggleRow(
-                icon = Icons.Outlined.Bolt,
+                icon = NmIcons.Bolt,
                 iconColor = Color(0xFF34C759),
                 title = stringResource(R.string.settings_dynamic_island),
                 checked = dynamicIslandEnabled && dynamicIslandCapable,
@@ -246,7 +248,7 @@ fun BackgroundSettingsScreen(onBack: () -> Unit) {
             Spacer(Modifier.size(16.dp))
             BgSectionTitle(stringResource(R.string.battery_opt_section_title))
             BgRow(
-                icon = Icons.Outlined.BatteryFull,
+                icon = NmIcons.BatteryFull,
                 iconColor = if (ignoringOptimizations) Color(0xFF34C759) else Color(0xFFFF9500),
                 title = stringResource(R.string.battery_opt_row_title),
                 onClick = {
@@ -261,7 +263,7 @@ fun BackgroundSettingsScreen(onBack: () -> Unit) {
                 Spacer(Modifier.size(16.dp))
                 BgSectionTitle(stringResource(R.string.rom_autostart_section_title))
                 BgRow(
-                    icon = Icons.Outlined.PhoneAndroid,
+                    icon = NmIcons.PhoneAndroid,
                     iconColor = Color(0xFFFF9500),
                     title = stringResource(R.string.rom_autostart_row_title),
                     onClick = {

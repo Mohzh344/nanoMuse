@@ -1,5 +1,7 @@
 package com.openminis.app.ui.markdown
 
+import io.github.nanomuse.ui.icons.NmIcons
+
 import android.content.ClipData
 import android.content.ClipboardManager
 import android.content.Context
@@ -245,7 +247,7 @@ private fun CodeBlockView(block: MarkdownParser.Block.CodeBlock) {
                 modifier = Modifier.height(28.dp),
             ) {
                 Icon(
-                    Icons.Default.ContentCopy,
+                    NmIcons.ContentCopy,
                     contentDescription = "Copy code",
                     modifier = Modifier.height(16.dp),
                     tint = MaterialTheme.colorScheme.onSurfaceVariant,
@@ -335,7 +337,7 @@ private fun BulletListView(
                 if (item.checked != null) {
                     // Task list item
                     Icon(
-                        imageVector = if (item.checked) Icons.Default.CheckBox else Icons.Default.CheckBoxOutlineBlank,
+                        imageVector = if (item.checked) NmIcons.CheckBox else NmIcons.CheckBoxOutlineBlank,
                         contentDescription = null,
                         tint = color.copy(alpha = 0.6f),
                         modifier = Modifier
@@ -851,7 +853,7 @@ private fun MinisVideoBlock(block: MarkdownParser.Block.Video) {
                 )
             }
             Icon(
-                imageVector = Icons.Filled.PlayCircleFilled,
+                imageVector = NmIcons.PlayCircleFilled,
                 contentDescription = "Play video",
                 tint = Color.White.copy(alpha = 0.9f),
                 modifier = Modifier.width(56.dp).height(56.dp),
@@ -864,7 +866,7 @@ private fun MinisVideoBlock(block: MarkdownParser.Block.Video) {
             verticalAlignment = Alignment.CenterVertically,
         ) {
             Icon(
-                imageVector = Icons.Filled.Videocam,
+                imageVector = NmIcons.Videocam,
                 contentDescription = null,
                 tint = captionColor,
                 modifier = Modifier.width(14.dp).height(14.dp),
@@ -945,7 +947,7 @@ private fun MinisAudioBlock(block: MarkdownParser.Block.Audio) {
     ) {
         // Leading icon
         Icon(
-            imageVector = Icons.Filled.Audiotrack,
+            imageVector = NmIcons.Audiotrack,
             contentDescription = null,
             tint = subtle,
             modifier = Modifier.width(18.dp).height(18.dp),
@@ -981,7 +983,7 @@ private fun MinisAudioBlock(block: MarkdownParser.Block.Audio) {
             }
         }
         Icon(
-            imageVector = if (isPlaying) Icons.Filled.Pause else Icons.Filled.PlayArrow,
+            imageVector = if (isPlaying) NmIcons.Pause else NmIcons.PlayArrow,
             contentDescription = if (isPlaying) "Pause" else "Play",
             tint = tint,
             modifier = Modifier.width(28.dp).height(28.dp),

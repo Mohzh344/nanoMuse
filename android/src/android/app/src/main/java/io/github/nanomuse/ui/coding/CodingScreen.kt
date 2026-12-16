@@ -1,5 +1,7 @@
 package io.github.nanomuse.ui.coding
 
+import io.github.nanomuse.ui.icons.NmIcons
+
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -154,7 +156,7 @@ fun CodingScreen(onBack: () -> Unit, onOpenDevices: () -> Unit) {
                 title = { Text(stringResource(R.string.nm_coding_title)) },
                 navigationIcon = {
                     IconButton(onClick = onBack) {
-                        Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = stringResource(R.string.settings_back))
+                        Icon(NmIcons.ArrowBack, contentDescription = stringResource(R.string.settings_back))
                     }
                 },
                 actions = {
@@ -163,7 +165,7 @@ fun CodingScreen(onBack: () -> Unit, onOpenDevices: () -> Unit) {
                             if (loading) {
                                 CircularProgressIndicator(modifier = Modifier.size(18.dp), strokeWidth = 2.dp, color = MuseTones.action)
                             } else {
-                                Icon(Icons.Outlined.Refresh, contentDescription = stringResource(R.string.nm_coding_refresh))
+                                Icon(NmIcons.Refresh, contentDescription = stringResource(R.string.nm_coding_refresh))
                             }
                         }
                     }
@@ -181,7 +183,7 @@ fun CodingScreen(onBack: () -> Unit, onOpenDevices: () -> Unit) {
             if (computer == null) {
                 MuseCard {
                     Column(Modifier.padding(16.dp)) {
-                        Icon(Icons.Outlined.Terminal, contentDescription = null, tint = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.size(28.dp))
+                        Icon(NmIcons.Terminal, contentDescription = null, tint = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.size(28.dp))
                         Spacer(Modifier.height(10.dp))
                         Text(stringResource(R.string.nm_coding_title), style = MaterialTheme.typography.titleMedium)
                         Spacer(Modifier.height(10.dp))
@@ -202,7 +204,7 @@ fun CodingScreen(onBack: () -> Unit, onOpenDevices: () -> Unit) {
                         }
                     }
                     MuseRowDivider(inset = 16.dp)
-                    MuseRow(title = stringResource(R.string.nm_devices_title), icon = Icons.Outlined.Computer, onClick = onOpenDevices)
+                    MuseRow(title = stringResource(R.string.nm_devices_title), icon = NmIcons.Computer, onClick = onOpenDevices)
                 }
             } else {
                 // -- which computer, and what is installed there ----------------------------
@@ -211,7 +213,7 @@ fun CodingScreen(onBack: () -> Unit, onOpenDevices: () -> Unit) {
                     Box {
                         MuseRow(
                             title = computer.name,
-                            icon = Icons.Outlined.Computer,
+                            icon = NmIcons.Computer,
                             value = computer.os.ifBlank { null },
                             chevron = computers.size > 1,
                             onClick = { if (computers.size > 1) menu = true },
@@ -261,7 +263,7 @@ fun CodingScreen(onBack: () -> Unit, onOpenDevices: () -> Unit) {
                             if (i > 0) MuseRowDivider()
                             MuseRow(
                                 title = stringResource(R.string.nm_coding_new_with, a.name),
-                                icon = Icons.Outlined.Add,
+                                icon = NmIcons.Add,
                                 value = a.version.ifBlank { null },
                                 onClick = { newWith = a },
                             )
@@ -520,12 +522,12 @@ private fun SessionScreen(computer: Device, session: Session, agentName: String,
                 },
                 navigationIcon = {
                     IconButton(onClick = onBack) {
-                        Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = stringResource(R.string.settings_back))
+                        Icon(NmIcons.ArrowBack, contentDescription = stringResource(R.string.settings_back))
                     }
                 },
                 actions = {
                     IconButton(onClick = { reload() }, enabled = !loading && sessionId.isNotBlank()) {
-                        Icon(Icons.Outlined.Refresh, contentDescription = stringResource(R.string.nm_coding_refresh))
+                        Icon(NmIcons.Refresh, contentDescription = stringResource(R.string.nm_coding_refresh))
                     }
                 },
             )
@@ -620,7 +622,7 @@ private fun LiveBlock(run: LiveRun) {
             }
             if (run.lastTool.isNotBlank() && run.status == "running") {
                 Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.padding(top = if (body.isNotBlank()) 8.dp else 0.dp)) {
-                    Icon(Icons.Outlined.Build, contentDescription = null, tint = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.size(14.dp))
+                    Icon(NmIcons.Build, contentDescription = null, tint = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.size(14.dp))
                     Spacer(Modifier.width(6.dp))
                     Text(
                         text = run.lastTool,
@@ -698,7 +700,7 @@ private fun Composer(draft: String, onDraft: (String) -> Unit, hint: String, run
             contentAlignment = Alignment.Center,
         ) {
             Icon(
-                imageVector = if (running) Icons.Outlined.Stop else Icons.AutoMirrored.Outlined.Send,
+                imageVector = if (running) NmIcons.Stop else NmIcons.Send,
                 contentDescription = stringResource(if (running) R.string.nm_coding_stop else R.string.nm_coding_send),
                 tint = if (running || canSend) Color.White else MaterialTheme.colorScheme.onSurfaceVariant,
                 modifier = Modifier.size(20.dp),

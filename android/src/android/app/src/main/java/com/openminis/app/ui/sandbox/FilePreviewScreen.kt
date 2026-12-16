@@ -1,5 +1,7 @@
 package com.openminis.app.ui.sandbox
 
+import io.github.nanomuse.ui.icons.NmIcons
+
 import com.openminis.app.R
 import androidx.compose.ui.res.stringResource
 import android.content.ContentValues
@@ -178,14 +180,14 @@ fun FilePreviewScreen(
                 },
                 navigationIcon = {
                     IconButton(onClick = onBack) {
-                        Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = stringResource(R.string.common_back))
+                        Icon(NmIcons.ArrowBack, contentDescription = stringResource(R.string.common_back))
                     }
                 },
                 actions = {
                     // T142: Share works for any file — FileProvider URI +
                     // ACTION_SEND + FLAG_GRANT_READ_URI_PERMISSION. iOS parity.
                     IconButton(onClick = { shareFile(context, item) }) {
-                        Icon(Icons.Default.Share, contentDescription = stringResource(R.string.filepreview_share))
+                        Icon(NmIcons.Share, contentDescription = stringResource(R.string.filepreview_share))
                     }
                     // Print: HTML renders via WebView; markdown / plain text /
                     // json / csv print their raw text wrapped in a WebView so we
@@ -196,7 +198,7 @@ fun FilePreviewScreen(
                         item.isJsonFile || item.isCsvFile
                     ) {
                         IconButton(onClick = { printFile(context, item) }) {
-                            Icon(Icons.Default.Print, contentDescription = stringResource(R.string.action_print))
+                            Icon(NmIcons.Print, contentDescription = stringResource(R.string.action_print))
                         }
                     }
                     if (item.isImageFile) {
@@ -211,12 +213,12 @@ fun FilePreviewScreen(
                                 ).show()
                             }
                         }) {
-                            Icon(Icons.Default.Download, contentDescription = stringResource(R.string.filepreview_save_to_gallery))
+                            Icon(NmIcons.Download, contentDescription = stringResource(R.string.filepreview_save_to_gallery))
                         }
                     } else {
                         // T144 non-image → SAF Save-As (user picks location).
                         IconButton(onClick = { saveAsLauncher.launch(item.name) }) {
-                            Icon(Icons.Default.Download, contentDescription = stringResource(R.string.filepreview_save_as))
+                            Icon(NmIcons.Download, contentDescription = stringResource(R.string.filepreview_save_as))
                         }
                     }
                 },
@@ -283,7 +285,7 @@ private fun ImagePreview(item: FileItem) {
             ) {
                 Column(horizontalAlignment = Alignment.CenterHorizontally) {
                     Icon(
-                        Icons.AutoMirrored.Filled.InsertDriveFile,
+                        NmIcons.InsertDriveFile,
                         contentDescription = null,
                         modifier = Modifier.size(48.dp),
                         tint = MaterialTheme.colorScheme.onSurfaceVariant,
@@ -610,7 +612,7 @@ private fun PdfOpenExternalFallback(item: FileItem, reason: String) {
             horizontalAlignment = Alignment.CenterHorizontally,
         ) {
             Icon(
-                Icons.AutoMirrored.Filled.InsertDriveFile,
+                NmIcons.InsertDriveFile,
                 contentDescription = null,
                 modifier = Modifier.size(64.dp),
                 tint = MaterialTheme.colorScheme.onSurfaceVariant,
@@ -892,7 +894,7 @@ private fun ApkPreview(item: FileItem) {
                 )
             } else {
                 Icon(
-                    Icons.Default.Android,
+                    NmIcons.Android,
                     contentDescription = null,
                     modifier = Modifier.size(72.dp),
                     tint = MaterialTheme.colorScheme.primary,
@@ -1066,7 +1068,7 @@ private fun OfficeOpenExternal(item: FileItem) {
             horizontalAlignment = Alignment.CenterHorizontally,
         ) {
             Icon(
-                Icons.AutoMirrored.Filled.InsertDriveFile,
+                NmIcons.InsertDriveFile,
                 contentDescription = null,
                 modifier = Modifier.size(64.dp),
                 tint = MaterialTheme.colorScheme.onSurfaceVariant,
@@ -1125,7 +1127,7 @@ private fun FileInfoView(item: FileItem) {
         ) {
             Column(horizontalAlignment = Alignment.CenterHorizontally) {
                 Icon(
-                    Icons.AutoMirrored.Filled.InsertDriveFile,
+                    NmIcons.InsertDriveFile,
                     contentDescription = null,
                     modifier = Modifier.size(48.dp),
                     tint = MaterialTheme.colorScheme.onSurfaceVariant,

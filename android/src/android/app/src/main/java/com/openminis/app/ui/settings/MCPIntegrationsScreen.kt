@@ -1,5 +1,7 @@
 package com.openminis.app.ui.settings
 
+import io.github.nanomuse.ui.icons.NmIcons
+
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -93,7 +95,7 @@ fun MCPIntegrationsScreen(
         onBack = onBack,
         actions = {
             IconButton(onClick = { showAddSheet = true }) {
-                Icon(Icons.Default.Add, contentDescription = stringResource(R.string.mcp_add))
+                Icon(NmIcons.Add, contentDescription = stringResource(R.string.mcp_add))
             }
         },
     ) {
@@ -110,7 +112,7 @@ fun MCPIntegrationsScreen(
                     verticalArrangement = Arrangement.spacedBy(6.dp),
                 ) {
                     Icon(
-                        Icons.Outlined.Extension,
+                        NmIcons.Extension,
                         contentDescription = null,
                         modifier = Modifier.size(36.dp),
                         tint = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.3f),
@@ -128,7 +130,7 @@ fun MCPIntegrationsScreen(
                 }
             } else {
                 servers.forEachIndexed { index, server ->
-                    val transportIcon = if (server.isStdio) Icons.Outlined.Terminal else Icons.Outlined.Language
+                    val transportIcon = if (server.isStdio) NmIcons.Terminal else NmIcons.Language
                     SettingsRow(
                         title = server.id,
                         subtitle = server.transportSummary.takeIf { it.isNotBlank() },
@@ -454,8 +456,8 @@ private fun MCPFormTab(
                     Spacer(Modifier.width(8.dp))
                 }
                 Icon(
-                    imageVector = if (oauthExpanded) Icons.Default.KeyboardArrowUp
-                    else Icons.Default.KeyboardArrowDown,
+                    imageVector = if (oauthExpanded) NmIcons.KeyboardArrowUp
+                    else NmIcons.KeyboardArrowDown,
                     contentDescription = null,
                 )
             }

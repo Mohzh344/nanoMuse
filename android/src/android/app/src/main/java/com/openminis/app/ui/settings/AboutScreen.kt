@@ -1,5 +1,7 @@
 package com.openminis.app.ui.settings
 
+import io.github.nanomuse.ui.icons.NmIcons
+
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -91,7 +93,7 @@ fun AboutScreen(onBack: () -> Unit) {
 
         SettingsSection(header = stringResource(R.string.about_links)) {
             SettingsRow(
-                icon = Icons.Outlined.Code,
+                icon = NmIcons.Code,
                 iconColor = tileBlue,
                 title = stringResource(R.string.about_github_repository),
                 // Settings → ABOUT siblings (Privacy Policy / Submit GitHub
@@ -109,7 +111,7 @@ fun AboutScreen(onBack: () -> Unit) {
         // to OpenMinis; see NOTICE in the repository).
         SettingsSection(header = stringResource(R.string.nm_about_build)) {
             SettingsRow(
-                icon = Icons.Outlined.Code,
+                icon = NmIcons.Code,
                 iconColor = tileBlue,
                 title = stringResource(R.string.nm_about_license),
                 subtitle = "GPL-3.0-or-later",
@@ -118,7 +120,7 @@ fun AboutScreen(onBack: () -> Unit) {
                 minHeight = 72.dp,
             )
             SettingsRow(
-                icon = Icons.Outlined.Code,
+                icon = NmIcons.Code,
                 iconColor = tileBlue,
                 title = stringResource(R.string.nm_about_upstream),
                 subtitle = stringResource(R.string.nm_about_upstream_detail),
@@ -127,7 +129,7 @@ fun AboutScreen(onBack: () -> Unit) {
                 minHeight = 72.dp,
             )
             SettingsRow(
-                icon = Icons.Outlined.Code,
+                icon = NmIcons.Code,
                 iconColor = tileBlue,
                 title = stringResource(R.string.nm_about_trademark),
                 subtitle = stringResource(R.string.nm_about_trademark_detail),

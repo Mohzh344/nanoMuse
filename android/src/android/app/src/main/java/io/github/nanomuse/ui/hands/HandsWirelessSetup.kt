@@ -1,4 +1,6 @@
 // SPDX-License-Identifier: Apache-2.0
+
+import io.github.nanomuse.ui.icons.NmIcons
 // Adapted from Mika (Copyright 2026 wangzan101) for nanoMuse background screen wireless setup.
 package io.github.nanomuse.ui.hands
 
@@ -626,8 +628,8 @@ private fun StepBadge(number: Int, mark: StepMark) {
         contentAlignment = Alignment.Center,
     ) {
         when (mark) {
-            StepMark.Done -> Icon(Icons.Filled.Check, contentDescription = null, modifier = Modifier.size(16.dp), tint = Color.White)
-            StepMark.Failed -> Icon(Icons.Outlined.PriorityHigh, contentDescription = null, modifier = Modifier.size(16.dp), tint = Color.White)
+            StepMark.Done -> Icon(NmIcons.Check, contentDescription = null, modifier = Modifier.size(16.dp), tint = Color.White)
+            StepMark.Failed -> Icon(NmIcons.PriorityHigh, contentDescription = null, modifier = Modifier.size(16.dp), tint = Color.White)
             else -> Text(
                 text = "$number",
                 fontSize = 12.sp,
@@ -854,7 +856,7 @@ private fun AutoReadHintCard() {
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(10.dp),
     ) {
-        Icon(Icons.Filled.Check, contentDescription = null, modifier = Modifier.size(20.dp), tint = OkGreen)
+        Icon(NmIcons.Check, contentDescription = null, modifier = Modifier.size(20.dp), tint = OkGreen)
         Column {
             Text(
                 text = stringResource(R.string.nm_hands_wireless_auto_read),
@@ -884,7 +886,7 @@ private fun NotifyGuideCard() {
         stringResource(R.string.nm_hands_wireless_guide_2),
         stringResource(R.string.nm_hands_wireless_guide_3, stringResource(R.string.nm_hands_wireless_notify_action)),
     )
-    val icons = listOf(Icons.Outlined.PhoneAndroid, Icons.Outlined.Notifications, Icons.Outlined.Key)
+    val icons = listOf(NmIcons.PhoneAndroid, NmIcons.Notifications, NmIcons.Key)
     Column(
         modifier = Modifier
             .padding(top = 10.dp)

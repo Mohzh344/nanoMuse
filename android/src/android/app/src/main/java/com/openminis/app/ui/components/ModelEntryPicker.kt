@@ -1,5 +1,7 @@
 package com.openminis.app.ui.components
 
+import io.github.nanomuse.ui.icons.NmIcons
+
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -181,7 +183,7 @@ fun LazyListScope.modelEntryPickerItems(
                 .padding(horizontal = 16.dp, vertical = 8.dp),
             leadingIcon = {
                 Icon(
-                    Icons.Default.Search,
+                    NmIcons.Search,
                     contentDescription = null,
                     modifier = Modifier.size(18.dp),
                     tint = MaterialTheme.colorScheme.onSurfaceVariant,
@@ -191,7 +193,7 @@ fun LazyListScope.modelEntryPickerItems(
                 if (searchQuery.value.isNotEmpty()) {
                     IconButton(onClick = { searchQuery.value = "" }) {
                         Icon(
-                            Icons.Default.Close,
+                            NmIcons.Close,
                             contentDescription = stringResource(clearContentDescriptionRes),
                             modifier = Modifier.size(18.dp),
                         )
@@ -244,7 +246,7 @@ fun LazyListScope.modelEntryPickerItems(
                     contentAlignment = Alignment.Center,
                 ) {
                     Icon(
-                        if (isCollapsed) Icons.Default.KeyboardArrowDown else Icons.Default.KeyboardArrowUp,
+                        if (isCollapsed) NmIcons.KeyboardArrowDown else NmIcons.KeyboardArrowUp,
                         contentDescription = null,
                         modifier = Modifier.size(16.dp),
                         tint = MaterialTheme.colorScheme.onSurfaceVariant,
@@ -380,7 +382,7 @@ fun LazyListScope.modelEntryPickerItems(
                                     modifier = Modifier.size(32.dp),
                                 ) {
                                     Icon(
-                                        Icons.Outlined.Bolt,
+                                        NmIcons.Bolt,
                                         contentDescription = stringResource(R.string.quicktest_button),
                                         tint = MaterialTheme.colorScheme.primary,
                                         modifier = Modifier.size(18.dp),
@@ -415,7 +417,7 @@ fun LazyListScope.modelEntryPickerItems(
 @Composable
 private fun SelectionDot(isSelected: Boolean) {
     Icon(
-        if (isSelected) Icons.Default.CheckCircle else Icons.Default.RadioButtonUnchecked,
+        if (isSelected) NmIcons.CheckCircle else NmIcons.RadioButtonUnchecked,
         contentDescription = null,
         tint = if (isSelected) Color(0xFF015CFB)
         else MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.3f),

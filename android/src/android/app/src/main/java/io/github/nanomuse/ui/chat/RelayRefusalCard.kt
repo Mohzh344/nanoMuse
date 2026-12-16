@@ -1,5 +1,7 @@
 package io.github.nanomuse.ui.chat
 
+import io.github.nanomuse.ui.icons.NmIcons
+
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -66,12 +68,12 @@ fun RelayRefusalCard(refusal: RelayRefusal.Refusal, onRetry: () -> Unit, modifie
     val context = LocalContext.current
     val sentence = NanoMuseCloud.describe(context, refusal.toException())
     val (icon, tint) = when (refusal.kind) {
-        RelayRefusal.Kind.TOO_LARGE -> Icons.Outlined.UnfoldLess to Color(0xFFE0772C)
-        RelayRefusal.Kind.CONTENT_REJECTED -> Icons.Outlined.Block to Color(0xFFE0772C)
-        RelayRefusal.Kind.SIGNED_OUT, RelayRefusal.Kind.DISABLED -> Icons.Outlined.VpnKey to MuseTones.action
-        RelayRefusal.Kind.BUSY -> Icons.Outlined.HourglassEmpty to Color(0xFF7C5CFF)
-        RelayRefusal.Kind.SERVICE_PAUSED, RelayRefusal.Kind.SYNC_PAUSED, RelayRefusal.Kind.HUB_PAUSED -> Icons.Outlined.PauseCircle to Color(0xFF7C5CFF)
-        else -> Icons.Outlined.CloudOff to Color(0xFFE0772C)
+        RelayRefusal.Kind.TOO_LARGE -> NmIcons.UnfoldLess to Color(0xFFE0772C)
+        RelayRefusal.Kind.CONTENT_REJECTED -> NmIcons.Block to Color(0xFFE0772C)
+        RelayRefusal.Kind.SIGNED_OUT, RelayRefusal.Kind.DISABLED -> NmIcons.VpnKey to MuseTones.action
+        RelayRefusal.Kind.BUSY -> NmIcons.HourglassEmpty to Color(0xFF7C5CFF)
+        RelayRefusal.Kind.SERVICE_PAUSED, RelayRefusal.Kind.SYNC_PAUSED, RelayRefusal.Kind.HUB_PAUSED -> NmIcons.PauseCircle to Color(0xFF7C5CFF)
+        else -> NmIcons.CloudOff to Color(0xFFE0772C)
     }
     // the relay's own sentence is worth a line only where ours is general
     val showRelayText = refusal.message.isNotBlank() && !refusal.message.startsWith("HTTP ") &&

@@ -1,5 +1,7 @@
 package io.github.nanomuse.ui.avatar
 
+import io.github.nanomuse.ui.icons.NmIcons
+
 import androidx.compose.animation.core.RepeatMode
 import androidx.compose.animation.core.animateFloat
 import androidx.compose.animation.core.infiniteRepeatable
@@ -103,7 +105,7 @@ fun AvatarOptionsCard(
         Spacer(Modifier.height(2.dp))
         Row(verticalAlignment = Alignment.CenterVertically) {
             TextButton(onClick = onAgain, enabled = !loading || readyCount > 0) {
-                Icon(Icons.Outlined.Refresh, contentDescription = null, modifier = Modifier.size(16.dp))
+                Icon(NmIcons.Refresh, contentDescription = null, modifier = Modifier.size(16.dp))
                 Spacer(Modifier.width(6.dp))
                 Text(stringResource(R.string.nm_avatar_options_again), fontSize = 13.sp)
             }
@@ -201,7 +203,7 @@ private fun OptionTile(
             )
             is AvatarStudio.Slot.Loading -> Placeholder()
             is AvatarStudio.Slot.Failed -> Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                Icon(Icons.Outlined.Refresh, contentDescription = null, tint = MaterialTheme.colorScheme.onSurfaceVariant)
+                Icon(NmIcons.Refresh, contentDescription = null, tint = MaterialTheme.colorScheme.onSurfaceVariant)
                 Spacer(Modifier.height(4.dp))
                 Text(stringResource(R.string.nm_avatar_option_retry), fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
             }

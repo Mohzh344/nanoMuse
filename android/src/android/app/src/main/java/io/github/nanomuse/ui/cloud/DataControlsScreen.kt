@@ -1,5 +1,7 @@
 package io.github.nanomuse.ui.cloud
 
+import io.github.nanomuse.ui.icons.NmIcons
+
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
@@ -105,7 +107,7 @@ fun DataControlsScreen(
                 title = { Text(stringResource(R.string.nm_data_title)) },
                 navigationIcon = {
                     IconButton(onClick = onBack) {
-                        Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = stringResource(R.string.settings_back))
+                        Icon(NmIcons.ArrowBack, contentDescription = stringResource(R.string.settings_back))
                     }
                 },
             )
@@ -153,7 +155,7 @@ fun DataControlsScreen(
                 MuseCard {
                     MuseRow(
                         title = stringResource(R.string.nm_data_delete),
-                        icon = Icons.Outlined.DeleteOutline,
+                        icon = NmIcons.DeleteOutline,
                         titleColor = MaterialTheme.colorScheme.error,
                         chevron = false,
                         onClick = { if (!busy) confirmDelete = true },

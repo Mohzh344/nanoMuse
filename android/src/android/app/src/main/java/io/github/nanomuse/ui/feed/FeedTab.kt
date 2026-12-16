@@ -1,5 +1,7 @@
 package io.github.nanomuse.ui.feed
 
+import io.github.nanomuse.ui.icons.NmIcons
+
 import androidx.compose.animation.animateColorAsState
 import android.Manifest
 import android.os.Build
@@ -224,7 +226,7 @@ fun FeedTab(
                 InfoRow(stringResource(R.string.nm_feed_info_file), "minis-global/nanomuse/feed/${post.day}/${"%02d".format(Locale.ROOT, post.index)}.md")
                 Spacer(Modifier.height(16.dp))
                 TextButton(onClick = { FeedStore.delete(post); infoPost = null }) {
-                    Icon(Icons.Outlined.DeleteOutline, contentDescription = null, tint = MaterialTheme.colorScheme.error, modifier = Modifier.size(18.dp))
+                    Icon(NmIcons.DeleteOutline, contentDescription = null, tint = MaterialTheme.colorScheme.error, modifier = Modifier.size(18.dp))
                     Spacer(Modifier.width(6.dp))
                     Text(stringResource(R.string.nm_feed_delete), color = MaterialTheme.colorScheme.error)
                 }
@@ -326,7 +328,7 @@ private fun PostCard(
                     label = "heartTint",
                 )
                 FooterAction(
-                    icon = if (post.liked) Icons.Filled.Favorite else Icons.Outlined.FavoriteBorder,
+                    icon = if (post.liked) NmIcons.Favorite else NmIcons.FavoriteBorder,
                     tint = heartTint,
                     label = null,
                     contentDescription = stringResource(if (post.liked) R.string.nm_a11y_unlike else R.string.nm_a11y_like),
@@ -336,7 +338,7 @@ private fun PostCard(
                 )
                 Spacer(Modifier.width(6.dp))
                 FooterAction(
-                    icon = Icons.Outlined.ChatBubbleOutline,
+                    icon = NmIcons.ChatBubbleOutline,
                     tint = MaterialTheme.colorScheme.onSurface,
                     label = stringResource(R.string.nm_feed_discuss),
                     contentDescription = null,
@@ -344,7 +346,7 @@ private fun PostCard(
                 )
                 Spacer(Modifier.weight(1f))
                 FooterAction(
-                    icon = Icons.Outlined.Info,
+                    icon = NmIcons.Info,
                     tint = MaterialTheme.colorScheme.onSurface,
                     label = null,
                     contentDescription = stringResource(R.string.nm_a11y_post_details),

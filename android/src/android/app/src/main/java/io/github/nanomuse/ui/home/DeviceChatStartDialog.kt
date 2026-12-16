@@ -1,5 +1,7 @@
 package io.github.nanomuse.ui.home
 
+import io.github.nanomuse.ui.icons.NmIcons
+
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -74,7 +76,7 @@ internal fun DeviceChatStartDialog(
             ) {
                 if (showLocal) {
                     DeviceStartRow(
-                        icon = Icons.Outlined.ChatBubbleOutline,
+                        icon = NmIcons.ChatBubbleOutline,
                         title = stringResource(R.string.nm_device_chat_here),
                         subtitle = null,
                         showOnlineDot = false,
@@ -96,7 +98,7 @@ internal fun DeviceChatStartDialog(
                         }
                     }
                     DeviceStartRow(
-                        icon = if (device.isPhone) Icons.Outlined.Smartphone else Icons.Outlined.Computer,
+                        icon = if (device.isPhone) NmIcons.Smartphone else NmIcons.Computer,
                         title = device.name,
                         subtitle = subtitle,
                         showOnlineDot = true,

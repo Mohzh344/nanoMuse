@@ -1,5 +1,7 @@
 package com.openminis.app.ui.settings
 
+import io.github.nanomuse.ui.icons.NmIcons
+
 import com.openminis.app.R
 
 import androidx.compose.animation.AnimatedVisibility
@@ -324,7 +326,7 @@ private fun ExpandableModelRow(model: ModelStats, showDivider: Boolean) {
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
                 Icon(
-                    if (expanded) Icons.Default.ExpandMore else Icons.AutoMirrored.Filled.KeyboardArrowRight,
+                    if (expanded) NmIcons.ExpandMore else NmIcons.KeyboardArrowRight,
                     contentDescription = null,
                     tint = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.6f),
                 )

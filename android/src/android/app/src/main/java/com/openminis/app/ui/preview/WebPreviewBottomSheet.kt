@@ -1,5 +1,7 @@
 package com.openminis.app.ui.preview
 
+import io.github.nanomuse.ui.icons.NmIcons
+
 import androidx.compose.ui.res.stringResource
 import com.openminis.app.R
 
@@ -314,7 +316,7 @@ internal fun WebPreviewToolbar(
         verticalAlignment = Alignment.CenterVertically,
     ) {
         ToolbarIcon(
-            icon = Icons.Default.Close,
+            icon = NmIcons.Close,
             description = stringResource(R.string.webpreview_close),
             onClick = onClose,
         )
@@ -343,14 +345,14 @@ internal fun WebPreviewToolbar(
         }
         if (isLoading) {
             ToolbarIcon(
-                icon = Icons.Default.Stop,
+                icon = NmIcons.Stop,
                 description = stringResource(R.string.webpreview_stop),
                 onClick = onStop,
             )
         }
         Box {
             ToolbarIcon(
-                icon = Icons.Default.MoreVert,
+                icon = NmIcons.MoreVert,
                 description = stringResource(R.string.webpreview_more),
                 onClick = { menuOpen = true },
             )
@@ -361,7 +363,7 @@ internal fun WebPreviewToolbar(
                 androidx.compose.material3.DropdownMenuItem(
                     text = { Text(stringResource(R.string.webpreview_open_external)) },
                     leadingIcon = {
-                        Icon(Icons.Default.OpenInBrowser, contentDescription = null)
+                        Icon(NmIcons.OpenInBrowser, contentDescription = null)
                     },
                     onClick = {
                         menuOpen = false
@@ -371,7 +373,7 @@ internal fun WebPreviewToolbar(
                 androidx.compose.material3.DropdownMenuItem(
                     text = { Text(stringResource(R.string.webpreview_reload)) },
                     leadingIcon = {
-                        Icon(Icons.Default.Refresh, contentDescription = null)
+                        Icon(NmIcons.Refresh, contentDescription = null)
                     },
                     onClick = {
                         menuOpen = false
@@ -387,8 +389,8 @@ internal fun WebPreviewToolbar(
                     },
                     leadingIcon = {
                         Icon(
-                            if (desktopMode) Icons.Default.PhoneAndroid
-                            else Icons.Default.DesktopWindows,
+                            if (desktopMode) NmIcons.PhoneAndroid
+                            else NmIcons.DesktopWindows,
                             contentDescription = null,
                         )
                     },
@@ -401,7 +403,7 @@ internal fun WebPreviewToolbar(
                     androidx.compose.material3.DropdownMenuItem(
                         text = { Text(stringResource(R.string.webpreview_open_fullscreen)) },
                         leadingIcon = {
-                            Icon(Icons.Default.Fullscreen, contentDescription = null)
+                            Icon(NmIcons.Fullscreen, contentDescription = null)
                         },
                         onClick = {
                             menuOpen = false
@@ -413,7 +415,7 @@ internal fun WebPreviewToolbar(
                     androidx.compose.material3.DropdownMenuItem(
                         text = { Text(stringResource(R.string.webpreview_pin_to_home)) },
                         leadingIcon = {
-                            Icon(Icons.Default.AddToHomeScreen, contentDescription = null)
+                            Icon(NmIcons.AddToHomeScreen, contentDescription = null)
                         },
                         onClick = {
                             menuOpen = false

@@ -1,5 +1,7 @@
 package com.openminis.app.ui.settings
 
+import io.github.nanomuse.ui.icons.NmIcons
+
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.height
 import androidx.compose.material.icons.Icons
@@ -247,16 +249,16 @@ private data class ShizukuCapability(
 )
 
 private val ShizukuCapabilities: List<ShizukuCapability> = listOf(
-    ShizukuCapability("package", R.string.shizuku_cap_package_desc, Icons.Default.Apps),
-    ShizukuCapability("permission", R.string.shizuku_cap_permission_desc, Icons.Default.Lock),
-    ShizukuCapability("activity", R.string.shizuku_cap_activity_desc, Icons.Default.Launch),
-    ShizukuCapability("display", R.string.shizuku_cap_display_desc, Icons.Default.Fullscreen),
-    ShizukuCapability("settings", R.string.shizuku_cap_settings_desc, Icons.Default.Settings),
-    ShizukuCapability("user", R.string.shizuku_cap_user_desc, Icons.Default.Person),
-    ShizukuCapability("network", R.string.shizuku_cap_network_desc, Icons.Default.Wifi),
-    ShizukuCapability("input", R.string.shizuku_cap_input_desc, Icons.Default.TouchApp),
-    ShizukuCapability("notification", R.string.shizuku_cap_notification_desc, Icons.Default.Notifications),
-    ShizukuCapability("file", R.string.shizuku_cap_file_desc, Icons.Default.Folder),
-    ShizukuCapability("device", R.string.shizuku_cap_device_desc, Icons.Default.PhoneAndroid),
-    ShizukuCapability("service", R.string.shizuku_cap_service_desc, Icons.Default.Dns),
+    ShizukuCapability("package", R.string.shizuku_cap_package_desc, NmIcons.Apps),
+    ShizukuCapability("permission", R.string.shizuku_cap_permission_desc, NmIcons.Lock),
+    ShizukuCapability("activity", R.string.shizuku_cap_activity_desc, NmIcons.Launch),
+    ShizukuCapability("display", R.string.shizuku_cap_display_desc, NmIcons.Fullscreen),
+    ShizukuCapability("settings", R.string.shizuku_cap_settings_desc, NmIcons.Settings),
+    ShizukuCapability("user", R.string.shizuku_cap_user_desc, NmIcons.Person),
+    ShizukuCapability("network", R.string.shizuku_cap_network_desc, NmIcons.Wifi),
+    ShizukuCapability("input", R.string.shizuku_cap_input_desc, NmIcons.TouchApp),
+    ShizukuCapability("notification", R.string.shizuku_cap_notification_desc, NmIcons.Notifications),
+    ShizukuCapability("file", R.string.shizuku_cap_file_desc, NmIcons.Folder),
+    ShizukuCapability("device", R.string.shizuku_cap_device_desc, NmIcons.PhoneAndroid),
+    ShizukuCapability("service", R.string.shizuku_cap_service_desc, NmIcons.Dns),
 )

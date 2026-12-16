@@ -1,5 +1,7 @@
 package com.openminis.app.ui.sandbox
 
+import io.github.nanomuse.ui.icons.NmIcons
+
 import com.openminis.app.R
 import androidx.compose.ui.res.stringResource
 import androidx.activity.compose.BackHandler
@@ -104,7 +106,7 @@ fun FileBrowserScreen(
                 title = { Text(stringResource(R.string.filebrowser_title)) },
                 navigationIcon = {
                     IconButton(onClick = handleBack) {
-                        Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = stringResource(R.string.common_back))
+                        Icon(NmIcons.ArrowBack, contentDescription = stringResource(R.string.common_back))
                     }
                 },
                 actions = {
@@ -156,7 +158,7 @@ fun FileBrowserScreen(
                     ) {
                         Column(horizontalAlignment = Alignment.CenterHorizontally) {
                             Icon(
-                                Icons.Filled.Folder,
+                                NmIcons.Folder,
                                 contentDescription = null,
                                 modifier = Modifier.size(48.dp),
                                 tint = MaterialTheme.colorScheme.onSurfaceVariant,
@@ -266,7 +268,7 @@ private fun BreadcrumbBar(
             )
             if (index < pathComponents.lastIndex) {
                 Icon(
-                    Icons.AutoMirrored.Filled.KeyboardArrowRight,
+                    NmIcons.KeyboardArrowRight,
                     contentDescription = null,
                     modifier = Modifier.size(16.dp),
                     tint = MaterialTheme.colorScheme.onSurfaceVariant,
@@ -366,7 +368,7 @@ private fun FileItemRow(
         if (!item.isDirectory) {
             IconButton(onClick = onDelete, modifier = Modifier.size(32.dp)) {
                 Icon(
-                    Icons.Filled.Delete,
+                    NmIcons.Delete,
                     contentDescription = stringResource(R.string.delete),
                     modifier = Modifier.size(18.dp),
                     tint = MaterialTheme.colorScheme.onSurfaceVariant,
@@ -377,7 +379,7 @@ private fun FileItemRow(
         // Chevron for directories
         if (item.isDirectory) {
             Icon(
-                Icons.AutoMirrored.Filled.KeyboardArrowRight,
+                NmIcons.KeyboardArrowRight,
                 contentDescription = null,
                 modifier = Modifier.size(20.dp),
                 tint = MaterialTheme.colorScheme.onSurfaceVariant,
@@ -398,7 +400,7 @@ private fun FileItemRow(
             DropdownMenuItem(
                 text = { Text(stringResource(R.string.filebrowser_copy_abs_path)) },
                 leadingIcon = {
-                    Icon(Icons.Filled.ContentCopy, contentDescription = null)
+                    Icon(NmIcons.ContentCopy, contentDescription = null)
                 },
                 onClick = {
                     menuExpanded = false
@@ -423,7 +425,7 @@ private fun FileItemRow(
             DropdownMenuItem(
                 text = { Text(stringResource(R.string.webapp_add_to_home)) },
                 leadingIcon = {
-                    Icon(Icons.Filled.AppShortcut, contentDescription = null)
+                    Icon(NmIcons.AppShortcut, contentDescription = null)
                 },
                 onClick = {
                     menuExpanded = false
@@ -465,7 +467,7 @@ private fun MoreMenu(
     var expanded by remember { mutableStateOf(false) }
     Box {
         IconButton(onClick = { expanded = true }) {
-            Icon(Icons.Filled.MoreVert, contentDescription = stringResource(R.string.filebrowser_more_action))
+            Icon(NmIcons.MoreVert, contentDescription = stringResource(R.string.filebrowser_more_action))
         }
         com.openminis.app.ui.components.MinisMenu(expanded = expanded, onDismissRequest = { expanded = false }) {
             // Display options — sort key choices first so the most
@@ -480,7 +482,7 @@ private fun MoreMenu(
                     })) },
                     leadingIcon = {
                         if (key == sortKey) {
-                            Icon(Icons.Filled.Check, contentDescription = null)
+                            Icon(NmIcons.Check, contentDescription = null)
                         } else {
                             Spacer(modifier = Modifier.size(24.dp))
                         }
@@ -496,7 +498,7 @@ private fun MoreMenu(
                 text = { Text(stringResource(if (ascending) R.string.filebrowser_sort_ascending else R.string.filebrowser_sort_descending)) },
                 leadingIcon = {
                     Icon(
-                        if (ascending) Icons.Filled.ArrowUpward else Icons.Filled.ArrowDownward,
+                        if (ascending) NmIcons.ArrowUpward else NmIcons.ArrowDownward,
                         contentDescription = null,
                     )
                 },
@@ -509,7 +511,7 @@ private fun MoreMenu(
                 text = { Text(stringResource(R.string.filebrowser_sort_folders_first)) },
                 leadingIcon = {
                     if (foldersFirst) {
-                        Icon(Icons.Filled.Check, contentDescription = null)
+                        Icon(NmIcons.Check, contentDescription = null)
                     } else {
                         Spacer(modifier = Modifier.size(24.dp))
                     }
@@ -528,7 +530,7 @@ private fun MoreMenu(
                 },
                 leadingIcon = {
                     Icon(
-                        if (showHidden) Icons.Filled.VisibilityOff else Icons.Filled.Visibility,
+                        if (showHidden) NmIcons.VisibilityOff else NmIcons.Visibility,
                         contentDescription = null,
                     )
                 },
@@ -542,17 +544,17 @@ private fun MoreMenu(
 }
 
 private fun fileIcon(item: FileItem): ImageVector {
-    if (item.isDirectory) return Icons.Filled.Folder
+    if (item.isDirectory) return NmIcons.Folder
     return when (item.iconRes) {
-        "text" -> Icons.Filled.Description
-        "terminal" -> Icons.Filled.Terminal
-        "code" -> Icons.Filled.Code
-        "image" -> Icons.Filled.Image
-        "audio" -> Icons.Filled.AudioFile
-        "video" -> Icons.Filled.VideoFile
-        "archive" -> Icons.Filled.Archive
-        "pdf" -> Icons.Filled.PictureAsPdf
-        "database" -> Icons.Filled.Storage
-        else -> Icons.AutoMirrored.Filled.InsertDriveFile
+        "text" -> NmIcons.Description
+        "terminal" -> NmIcons.Terminal
+        "code" -> NmIcons.Code
+        "image" -> NmIcons.Image
+        "audio" -> NmIcons.AudioFile
+        "video" -> NmIcons.VideoFile
+        "archive" -> NmIcons.Archive
+        "pdf" -> NmIcons.PictureAsPdf
+        "database" -> NmIcons.Storage
+        else -> NmIcons.InsertDriveFile
     }
 }

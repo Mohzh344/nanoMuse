@@ -1,5 +1,7 @@
 package com.openminis.app.ui.theme
 
+import io.github.nanomuse.ui.icons.NmIcons
+
 import android.content.Context
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -175,7 +177,7 @@ fun UserBubbleColorSheet(onDismiss: () -> Unit) {
                         ) {
                             if (selected) {
                                 Icon(
-                                    Icons.Filled.Check,
+                                    NmIcons.Check,
                                     contentDescription = null,
                                     tint = UserBubbleColor.inkOn(c),
                                     modifier = Modifier.size(20.dp),

@@ -1,5 +1,7 @@
 package com.openminis.app.ui.chat
 
+import io.github.nanomuse.ui.icons.NmIcons
+
 // [T-android-split-chat] Slash-menu STATE methods (filter / open / dismiss /
 // menu-state) extracted from ChatViewModel as extension functions. The action
 // dispatcher executeSlashCommand stays in the class (entangled with compact/
@@ -138,7 +140,7 @@ internal fun ChatViewModel.filteredSlashCommands(): List<SlashCommand> {
             val sub = if (trimmed.isNotEmpty()) trimmed else "Skill · v${skill.version}"
             SlashCommand(
                 id = "skill:${skill.id}",
-                icon = Icons.Outlined.Extension,
+                icon = NmIcons.Extension,
                 title = skill.name,
                 subtitle = sub,
                 isSkill = true,
@@ -157,7 +159,7 @@ internal fun ChatViewModel.filteredSlashCommands(): List<SlashCommand> {
             val sub = if (note.isNotEmpty()) "[mcp] $note" else "[mcp] ${server.transportSummary}"
             SlashCommand(
                 id = "mcp:${server.id}",
-                icon = Icons.Outlined.Build,
+                icon = NmIcons.Build,
                 title = server.id,
                 subtitle = sub,
                 isMcp = true,

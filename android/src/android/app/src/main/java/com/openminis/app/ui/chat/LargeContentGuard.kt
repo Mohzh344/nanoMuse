@@ -1,5 +1,7 @@
 package com.openminis.app.ui.chat
 
+import io.github.nanomuse.ui.icons.NmIcons
+
 import android.content.Intent
 import android.widget.Toast
 import androidx.compose.foundation.background
@@ -137,7 +139,7 @@ internal fun LargeContentBadge(
                 modifier = Modifier.padding(0.dp),
             ) {
                 Icon(
-                    imageVector = Icons.Filled.UnfoldMore,
+                    imageVector = NmIcons.UnfoldMore,
                     contentDescription = null,
                     modifier = Modifier.size(16.dp),
                 )
@@ -164,7 +166,7 @@ internal fun LargeContentBadge(
                 modifier = Modifier.padding(0.dp),
             ) {
                 Icon(
-                    imageVector = Icons.Filled.IosShare,
+                    imageVector = NmIcons.IosShare,
                     contentDescription = null,
                     modifier = Modifier.size(16.dp),
                 )

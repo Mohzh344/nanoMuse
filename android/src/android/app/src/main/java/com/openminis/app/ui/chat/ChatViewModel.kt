@@ -1,5 +1,7 @@
 package com.openminis.app.ui.chat
 
+import io.github.nanomuse.ui.icons.NmIcons
+
 import android.content.Context
 import android.graphics.Bitmap
 import android.graphics.BitmapFactory
@@ -1797,25 +1799,25 @@ class ChatViewModel(
     internal val availableSlashCommands: List<SlashCommand> = listOf(
         SlashCommand(
             id = "clear",
-            icon = Icons.Default.Delete,
+            icon = NmIcons.Delete,
             title = "Clear",
             subtitle = "",
         ),
         SlashCommand(
             id = "compact",
-            icon = Icons.Default.Compress,
+            icon = NmIcons.Compress,
             title = "Compact",
             subtitle = "",
         ),
         SlashCommand(
             id = "memory",
-            icon = Icons.Default.Psychology,
+            icon = NmIcons.Psychology,
             title = "Memory",
             subtitle = "",
         ),
         SlashCommand(
             id = "thinking",
-            icon = Icons.Default.Lightbulb,
+            icon = NmIcons.Lightbulb,
             title = "Thinking",
             subtitle = "",
         ),

@@ -1,5 +1,7 @@
 package com.openminis.app.ui.terminal
 
+import io.github.nanomuse.ui.icons.NmIcons
+
 import com.openminis.app.R
 import androidx.compose.ui.res.stringResource
 
@@ -329,7 +331,7 @@ private fun TerminalTopBar(
         verticalAlignment = Alignment.CenterVertically,
     ) {
         CircularIconButton(
-            icon = Icons.Default.Close,
+            icon = NmIcons.Close,
             contentDescription = stringResource(R.string.common_close),
             tint = TerminalFg,
             onClick = onClose,
@@ -345,7 +347,7 @@ private fun TerminalTopBar(
         )
         Spacer(modifier = Modifier.weight(1f))
         CircularIconButton(
-            icon = Icons.Default.Brush,
+            icon = NmIcons.Brush,
             contentDescription = stringResource(R.string.terminal_clear),
             tint = TerminalGreen,
             onClick = onClear,
@@ -405,11 +407,11 @@ private fun KeyboardAccessoryBar(
         ) {
         QuickCommandButton(
             label = stringResource(if (keyboardVisible) R.string.terminal_hide_keyboard else R.string.terminal_show_keyboard),
-            icon = if (keyboardVisible) Icons.Default.KeyboardHide else Icons.Outlined.Keyboard,
+            icon = if (keyboardVisible) NmIcons.KeyboardHide else NmIcons.Keyboard,
             onClick = onToggleKeyboard,
         )
         QuickCommandButton("Esc", iconText = "⎋") { onSendRaw(byteArrayOf(0x1B)) }
-        QuickCommandButton("Tab", icon = Icons.AutoMirrored.Filled.KeyboardTab) { onSendRaw(byteArrayOf(0x09)) }
+        QuickCommandButton("Tab", icon = NmIcons.KeyboardTab) { onSendRaw(byteArrayOf(0x09)) }
         // [T-android-shell-toolbar-enter-key] The soft keyboard's Return
         // inserts a newline inside the terminal, so it can't send a real
         // carriage return to run a command line / trigger an in-CLI prompt.
@@ -417,13 +419,13 @@ private fun KeyboardAccessoryBar(
         // Placed right after Tab, mirroring iOS fa3d2f8c.
         QuickCommandButton("⏎", iconText = "⏎") { onSendRaw(byteArrayOf(0x0D)) }
         QuickCommandButton("Ctrl", iconText = "^", isActive = ctrlActive, onClick = onCtrlToggle)
-        QuickCommandButton("\u2191", icon = Icons.Default.KeyboardArrowUp) { onArrow('A') }
-        QuickCommandButton("\u2193", icon = Icons.Default.KeyboardArrowDown) { onArrow('B') }
-        QuickCommandButton("\u2190", icon = Icons.AutoMirrored.Filled.KeyboardArrowLeft) { onArrow('D') }
-        QuickCommandButton("\u2192", icon = Icons.AutoMirrored.Filled.KeyboardArrowRight) { onArrow('C') }
-        QuickCommandButton("C-c", icon = Icons.Outlined.Cancel) { onSendRaw(byteArrayOf(0x03)) }
-        QuickCommandButton("C-d", icon = Icons.Default.Eject) { onSendRaw(byteArrayOf(0x04)) }
-        QuickCommandButton("C-z", icon = Icons.Outlined.PauseCircle) { onSendRaw(byteArrayOf(0x1A)) }
+        QuickCommandButton("\u2191", icon = NmIcons.KeyboardArrowUp) { onArrow('A') }
+        QuickCommandButton("\u2193", icon = NmIcons.KeyboardArrowDown) { onArrow('B') }
+        QuickCommandButton("\u2190", icon = NmIcons.KeyboardArrowLeft) { onArrow('D') }
+        QuickCommandButton("\u2192", icon = NmIcons.KeyboardArrowRight) { onArrow('C') }
+        QuickCommandButton("C-c", icon = NmIcons.Cancel) { onSendRaw(byteArrayOf(0x03)) }
+        QuickCommandButton("C-d", icon = NmIcons.Eject) { onSendRaw(byteArrayOf(0x04)) }
+        QuickCommandButton("C-z", icon = NmIcons.PauseCircle) { onSendRaw(byteArrayOf(0x1A)) }
         }
     }
 }

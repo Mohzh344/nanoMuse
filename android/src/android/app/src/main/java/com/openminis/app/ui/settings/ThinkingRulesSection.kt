@@ -1,5 +1,7 @@
 package com.openminis.app.ui.settings
 
+import io.github.nanomuse.ui.icons.NmIcons
+
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -69,7 +71,7 @@ fun ThinkingRulesSection(
                 verticalAlignment = Alignment.Top,
             ) {
                 Icon(
-                    Icons.Default.Info,
+                    NmIcons.Info,
                     contentDescription = null,
                     tint = MaterialTheme.colorScheme.onSurfaceVariant,
                     modifier = Modifier.size(20.dp),
@@ -146,13 +148,13 @@ fun ThinkingRulesSection(
         // --- Default (built-in) rules, collapsed ---
         SettingsRow(
             title = stringResource(R.string.thinking_rules_default_rules_count, builtIns.size),
-            icon = Icons.Default.Lock,
+            icon = NmIcons.Lock,
             iconColor = MaterialTheme.colorScheme.onSurfaceVariant,
             onClick = { defaultsExpanded = !defaultsExpanded },
             showChevron = false,
             trailing = {
                 Icon(
-                    if (defaultsExpanded) Icons.Default.KeyboardArrowUp else Icons.Default.ArrowDropDown,
+                    if (defaultsExpanded) NmIcons.KeyboardArrowUp else NmIcons.ArrowDropDown,
                     contentDescription = null,
                     tint = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
@@ -184,7 +186,7 @@ fun ThinkingRulesSection(
         // --- Add rule ---
         SettingsRow(
             title = stringResource(R.string.thinking_rules_add_rule),
-            icon = Icons.Default.Add,
+            icon = NmIcons.Add,
             iconColor = MaterialTheme.colorScheme.primary,
             onClick = {
                 editorRequest = ThinkingRuleEditorRequest(
@@ -251,7 +253,7 @@ private fun ThinkingRuleRow(
         ) {
             if (locked) {
                 Icon(
-                    Icons.Default.Lock,
+                    NmIcons.Lock,
                     contentDescription = null,
                     tint = MaterialTheme.colorScheme.onSurfaceVariant,
                     modifier = Modifier.size(16.dp),
@@ -276,7 +278,7 @@ private fun ThinkingRuleRow(
             }
             if (onMoveUp != null) {
                 Icon(
-                    Icons.Default.KeyboardArrowUp,
+                    NmIcons.KeyboardArrowUp,
                     contentDescription = stringResource(R.string.thinking_rules_move_up),
                     tint = MaterialTheme.colorScheme.primary,
                     modifier = Modifier.size(24.dp).clickable(onClick = onMoveUp),
@@ -285,7 +287,7 @@ private fun ThinkingRuleRow(
             }
             if (onMoveDown != null) {
                 Icon(
-                    Icons.Default.KeyboardArrowDown,
+                    NmIcons.KeyboardArrowDown,
                     contentDescription = stringResource(R.string.thinking_rules_move_down),
                     tint = MaterialTheme.colorScheme.primary,
                     modifier = Modifier.size(24.dp).clickable(onClick = onMoveDown),

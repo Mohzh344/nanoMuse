@@ -1,5 +1,7 @@
 package com.openminis.app.ui.chat
 
+import io.github.nanomuse.ui.icons.NmIcons
+
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -197,7 +199,7 @@ private fun NewChatRow(onClick: () -> Unit) {
             contentAlignment = Alignment.Center,
         ) {
             Icon(
-                imageVector = Icons.Outlined.Add,
+                imageVector = NmIcons.Add,
                 contentDescription = null,
                 tint = accent,
                 modifier = Modifier.size(20.dp),
@@ -285,23 +287,23 @@ private data class CategoryStyle(val icon: ImageVector, val color: Color)
 
 private fun categoryStyle(category: String?): CategoryStyle {
     return when (category?.lowercase()) {
-        "code"         -> CategoryStyle(Icons.Outlined.Code, Color(0xFFF09A37))
-        "writing"      -> CategoryStyle(Icons.Outlined.Description, Color(0xFF3478F6))
-        "research"     -> CategoryStyle(Icons.Outlined.Language, Color(0xFF30B0C7))
-        "analysis"     -> CategoryStyle(Icons.Outlined.BarChart, Color(0xFF5856D6))
-        "creative"     -> CategoryStyle(Icons.Outlined.Brush, Color(0xFFFF2D55))
-        "chat"         -> CategoryStyle(Icons.Outlined.Forum, Color(0xFF34C759))
-        "math"         -> CategoryStyle(Icons.Outlined.Calculate, Color(0xFF9B59B6))
-        "translation"  -> CategoryStyle(Icons.Outlined.Translate, Color(0xFF00BCD4))
-        "health"       -> CategoryStyle(Icons.Outlined.Favorite, Color(0xFFFF3B30))
-        "finance"      -> CategoryStyle(Icons.Outlined.Payments, Color(0xFF00C7BE))
-        "travel"       -> CategoryStyle(Icons.Outlined.Map, Color(0xFFF09A37))
-        "education"    -> CategoryStyle(Icons.Outlined.Book, Color(0xFF3478F6))
-        "design"       -> CategoryStyle(Icons.Outlined.Palette, Color(0xFFFF2D55))
-        "productivity" -> CategoryStyle(Icons.Outlined.CalendarMonth, Color(0xFFFFCC00))
-        "support"      -> CategoryStyle(Icons.Outlined.Settings, Color(0xFF8B6914))
-        "other"        -> CategoryStyle(Icons.Outlined.GridView, Color(0xFF8E8E93))
-        else           -> CategoryStyle(Icons.Outlined.Forum, Color(0xFF8E8E93))
+        "code"         -> CategoryStyle(NmIcons.Code, Color(0xFFF09A37))
+        "writing"      -> CategoryStyle(NmIcons.Description, Color(0xFF3478F6))
+        "research"     -> CategoryStyle(NmIcons.Language, Color(0xFF30B0C7))
+        "analysis"     -> CategoryStyle(NmIcons.BarChart, Color(0xFF5856D6))
+        "creative"     -> CategoryStyle(NmIcons.Brush, Color(0xFFFF2D55))
+        "chat"         -> CategoryStyle(NmIcons.Forum, Color(0xFF34C759))
+        "math"         -> CategoryStyle(NmIcons.Calculate, Color(0xFF9B59B6))
+        "translation"  -> CategoryStyle(NmIcons.Translate, Color(0xFF00BCD4))
+        "health"       -> CategoryStyle(NmIcons.Favorite, Color(0xFFFF3B30))
+        "finance"      -> CategoryStyle(NmIcons.Payments, Color(0xFF00C7BE))
+        "travel"       -> CategoryStyle(NmIcons.Map, Color(0xFFF09A37))
+        "education"    -> CategoryStyle(NmIcons.Book, Color(0xFF3478F6))
+        "design"       -> CategoryStyle(NmIcons.Palette, Color(0xFFFF2D55))
+        "productivity" -> CategoryStyle(NmIcons.CalendarMonth, Color(0xFFFFCC00))
+        "support"      -> CategoryStyle(NmIcons.Settings, Color(0xFF8B6914))
+        "other"        -> CategoryStyle(NmIcons.GridView, Color(0xFF8E8E93))
+        else           -> CategoryStyle(NmIcons.Forum, Color(0xFF8E8E93))
     }
 }
 

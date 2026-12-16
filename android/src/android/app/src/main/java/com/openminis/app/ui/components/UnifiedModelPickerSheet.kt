@@ -1,5 +1,7 @@
 package com.openminis.app.ui.components
 
+import io.github.nanomuse.ui.icons.NmIcons
+
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
@@ -236,7 +238,7 @@ fun UnifiedModelPickerSheet(
                         label = null,
                         leadingIcon = {
                             Icon(
-                                Icons.Default.Search,
+                                NmIcons.Search,
                                 contentDescription = null,
                                 modifier = Modifier.size(18.dp),
                                 tint = MaterialTheme.colorScheme.onSurfaceVariant,
@@ -246,7 +248,7 @@ fun UnifiedModelPickerSheet(
                             if (searchText.isNotEmpty()) {
                                 IconButton(onClick = { searchText = "" }) {
                                     Icon(
-                                        Icons.Default.Close,
+                                        NmIcons.Close,
                                         contentDescription = stringResource(R.string.model_picker_search_clear),
                                         modifier = Modifier.size(18.dp),
                                     )
@@ -327,8 +329,8 @@ fun UnifiedModelPickerSheet(
                                     selectedId == null ||
                                         boundGroup.memberEntryIds.contains(selectedId)
                                 Icon(
-                                    if (groupSelected) Icons.Default.CheckCircle
-                                    else Icons.Default.RadioButtonUnchecked,
+                                    if (groupSelected) NmIcons.CheckCircle
+                                    else NmIcons.RadioButtonUnchecked,
                                     contentDescription = null,
                                     tint = if (groupSelected) Color(0xFF34C759)
                                     else MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.3f),
@@ -336,7 +338,7 @@ fun UnifiedModelPickerSheet(
                                 )
                                 Spacer(Modifier.width(10.dp))
                                 Icon(
-                                    Icons.Default.Layers,
+                                    NmIcons.Layers,
                                     contentDescription = null,
                                     tint = Color(0xFF015CFB),
                                     modifier = Modifier.size(18.dp),
@@ -360,7 +362,7 @@ fun UnifiedModelPickerSheet(
                                                 .padding(horizontal = 5.dp, vertical = 1.dp),
                                         ) {
                                             Icon(
-                                                Icons.Default.ArrowCircleDown,
+                                                NmIcons.ArrowCircleDown,
                                                 contentDescription = null,
                                                 modifier = Modifier.size(9.dp),
                                                 tint = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.7f),
@@ -403,8 +405,8 @@ fun UnifiedModelPickerSheet(
                                     contentAlignment = Alignment.Center,
                                 ) {
                                     Icon(
-                                        if (groupExpanded) Icons.Default.KeyboardArrowUp
-                                        else Icons.Default.KeyboardArrowDown,
+                                        if (groupExpanded) NmIcons.KeyboardArrowUp
+                                        else NmIcons.KeyboardArrowDown,
                                         contentDescription = null,
                                         modifier = Modifier.size(16.dp),
                                         tint = MaterialTheme.colorScheme.onSurfaceVariant,
@@ -700,8 +702,8 @@ fun UnifiedModelPickerSheet(
                                     contentAlignment = Alignment.Center,
                                 ) {
                                     Icon(
-                                        if (collapsed) Icons.Default.KeyboardArrowDown
-                                        else Icons.Default.KeyboardArrowUp,
+                                        if (collapsed) NmIcons.KeyboardArrowDown
+                                        else NmIcons.KeyboardArrowUp,
                                         contentDescription = null,
                                         modifier = Modifier.size(16.dp),
                                         tint = MaterialTheme.colorScheme.onSurfaceVariant,
@@ -776,7 +778,7 @@ fun UnifiedModelPickerSheet(
                                             modifier = Modifier.size(32.dp),
                                         ) {
                                             Icon(
-                                                Icons.Outlined.Bolt,
+                                                NmIcons.Bolt,
                                                 contentDescription = stringResource(R.string.quicktest_button),
                                                 tint = MaterialTheme.colorScheme.primary,
                                                 modifier = Modifier.size(18.dp),
@@ -829,7 +831,7 @@ private fun PickerSectionHeader(
 @Composable
 private fun SelectionMark(selected: Boolean) {
     Icon(
-        if (selected) Icons.Default.CheckCircle else Icons.Default.RadioButtonUnchecked,
+        if (selected) NmIcons.CheckCircle else NmIcons.RadioButtonUnchecked,
         contentDescription = null,
         tint = if (selected) Color(0xFF015CFB)
         else MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.3f),

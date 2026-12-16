@@ -1,5 +1,7 @@
 package io.github.nanomuse.ui.goals
 
+import io.github.nanomuse.ui.icons.NmIcons
+
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -281,7 +283,7 @@ fun GoalsTab(
                     colors = ButtonDefaults.buttonColors(containerColor = io.github.nanomuse.ui.home.MuseTones.action, contentColor = Color.White),
                     modifier = Modifier.fillMaxWidth().height(50.dp),
                 ) {
-                    Icon(Icons.Outlined.ChatBubbleOutline, contentDescription = null, modifier = Modifier.size(18.dp))
+                    Icon(NmIcons.ChatBubbleOutline, contentDescription = null, modifier = Modifier.size(18.dp))
                     Spacer(Modifier.width(8.dp))
                     Text(stringResource(R.string.nm_goal_sheet_go), fontSize = 16.sp, fontWeight = FontWeight.SemiBold)
                 }
@@ -311,7 +313,7 @@ private fun SectionHeader(
         Text(label, fontSize = 15.sp, fontWeight = FontWeight.SemiBold, color = labelColor, modifier = Modifier.weight(1f))
         trailing?.invoke()
         IconButton(onClick = onAdd) {
-            Icon(Icons.Filled.Add, contentDescription = stringResource(R.string.nm_a11y_add), tint = MaterialTheme.colorScheme.onSurfaceVariant)
+            Icon(NmIcons.Add, contentDescription = stringResource(R.string.nm_a11y_add), tint = MaterialTheme.colorScheme.onSurfaceVariant)
         }
     }
 }
@@ -355,7 +357,7 @@ private fun GoalRow(goal: Goal, onOpenSession: (String) -> Unit) {
             modifier = Modifier.size(28.dp).semantics { stateDescription = doneState },
         ) {
             Icon(
-                if (done) Icons.Outlined.CheckBox else Icons.Outlined.CheckBoxOutlineBlank,
+                if (done) NmIcons.CheckBox else NmIcons.CheckBoxOutlineBlank,
                 contentDescription = stringResource(if (done) R.string.nm_a11y_mark_not_done else R.string.nm_a11y_mark_done),
                 tint = MaterialTheme.colorScheme.onSurfaceVariant,
                 modifier = Modifier.size(22.dp),
@@ -397,7 +399,7 @@ private fun GoalRow(goal: Goal, onOpenSession: (String) -> Unit) {
         }
         Box {
             IconButton(onClick = { menu = true }) {
-                Icon(Icons.Filled.MoreVert, contentDescription = stringResource(R.string.nm_more), tint = MaterialTheme.colorScheme.onSurfaceVariant)
+                Icon(NmIcons.MoreVert, contentDescription = stringResource(R.string.nm_more), tint = MaterialTheme.colorScheme.onSurfaceVariant)
             }
             DropdownMenu(expanded = menu, onDismissRequest = { menu = false }) {
                 DropdownMenuItem(text = { Text(stringResource(R.string.nm_deadline_date)) }, onClick = {
@@ -469,7 +471,7 @@ private fun RoutineRow(
             .padding(start = 20.dp, end = 4.dp, top = 6.dp, bottom = 6.dp),
     ) {
         Icon(
-            if (task.enabled) Icons.Outlined.Bolt else Icons.Outlined.RadioButtonUnchecked,
+            if (task.enabled) NmIcons.Bolt else NmIcons.RadioButtonUnchecked,
             contentDescription = null,
             tint = if (task.enabled) trackingGreen else MaterialTheme.colorScheme.onSurfaceVariant,
             modifier = Modifier.size(20.dp),
@@ -500,7 +502,7 @@ private fun RoutineRow(
         )
         Box {
             IconButton(onClick = { menu = true }) {
-                Icon(Icons.Filled.MoreVert, contentDescription = stringResource(R.string.nm_more), tint = MaterialTheme.colorScheme.onSurfaceVariant)
+                Icon(NmIcons.MoreVert, contentDescription = stringResource(R.string.nm_more), tint = MaterialTheme.colorScheme.onSurfaceVariant)
             }
             DropdownMenu(expanded = menu, onDismissRequest = { menu = false }) {
                 DropdownMenuItem(text = { Text(stringResource(R.string.nm_routine_edit)) }, onClick = { menu = false; onEdit() })
@@ -534,13 +536,13 @@ private fun RoutineRow(
 }
 
 private fun GoalCategory.icon(): ImageVector = when (this) {
-    GoalCategory.HEALTH -> Icons.Outlined.FavoriteBorder
-    GoalCategory.RELATIONSHIPS -> Icons.Outlined.Group
-    GoalCategory.FINANCE -> Icons.Outlined.AttachMoney
-    GoalCategory.CAREER -> Icons.Outlined.WorkOutline
-    GoalCategory.INTERESTS -> Icons.Outlined.Palette
-    GoalCategory.PRODUCTIVITY -> Icons.Outlined.Laptop
-    GoalCategory.OTHER -> Icons.Outlined.RadioButtonUnchecked
+    GoalCategory.HEALTH -> NmIcons.FavoriteBorder
+    GoalCategory.RELATIONSHIPS -> NmIcons.Group
+    GoalCategory.FINANCE -> NmIcons.AttachMoney
+    GoalCategory.CAREER -> NmIcons.WorkOutline
+    GoalCategory.INTERESTS -> NmIcons.Palette
+    GoalCategory.PRODUCTIVITY -> NmIcons.Laptop
+    GoalCategory.OTHER -> NmIcons.RadioButtonUnchecked
 }
 
 @Composable
@@ -564,7 +566,7 @@ private fun CategoryRow(category: GoalCategory, onClick: () -> Unit) {
             modifier = Modifier.weight(1f),
         )
         IconButton(onClick = onClick) {
-            Icon(Icons.Filled.Add, contentDescription = stringResource(R.string.nm_a11y_add), tint = MaterialTheme.colorScheme.onSurfaceVariant)
+            Icon(NmIcons.Add, contentDescription = stringResource(R.string.nm_a11y_add), tint = MaterialTheme.colorScheme.onSurfaceVariant)
         }
     }
 }

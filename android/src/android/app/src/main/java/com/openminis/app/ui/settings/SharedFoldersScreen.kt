@@ -1,5 +1,7 @@
 package com.openminis.app.ui.settings
 
+import io.github.nanomuse.ui.icons.NmIcons
+
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -59,7 +61,7 @@ fun SharedFoldersScreen(
                 title = { Text(stringResource(R.string.shared_folders_title)) },
                 navigationIcon = {
                     IconButton(onClick = onBack) {
-                        Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = null)
+                        Icon(NmIcons.ArrowBack, contentDescription = null)
                     }
                 },
             )
@@ -190,7 +192,7 @@ internal object SharedFolderRegistry {
             nameRes = R.string.shared_folder_name_shared,
             linuxPath = "/var/minis/shared",
             writable = true,
-            icon = Icons.Outlined.Folder,
+            icon = NmIcons.Folder,
             iconColor = Color(0xFF015CFB),
         ),
         SharedFolderEntry(
@@ -198,7 +200,7 @@ internal object SharedFolderRegistry {
             nameRes = R.string.shared_folder_name_skills,
             linuxPath = "/var/minis/skills",
             writable = false,
-            icon = Icons.Outlined.AutoAwesome,
+            icon = NmIcons.AutoAwesome,
             iconColor = Color(0xFFAF52DE),
         ),
         SharedFolderEntry(
@@ -206,7 +208,7 @@ internal object SharedFolderRegistry {
             nameRes = R.string.shared_folder_name_memory,
             linuxPath = "/var/minis/memory",
             writable = false,
-            icon = Icons.Outlined.Psychology,
+            icon = NmIcons.Psychology,
             iconColor = Color(0xFFFF2D55),
         ),
     )

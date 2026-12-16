@@ -1,5 +1,7 @@
 package io.github.nanomuse.ui.guard
 
+import io.github.nanomuse.ui.icons.NmIcons
+
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.core.tween
 import androidx.compose.animation.fadeIn
@@ -111,10 +113,10 @@ private fun RiskApprovalCard(request: RiskRequest) {
     val name = NanoMuseIdentity.name(context)
     val queued by RiskGate.queued.collectAsState()
     val icon: ImageVector = when {
-        request.assessment.warnings.isNotEmpty() -> Icons.Outlined.WarningAmber
-        request.assessment.riskClass == RiskClass.DESTRUCTIVE -> Icons.Outlined.DeleteOutline
-        request.assessment.riskClass == RiskClass.MONEY -> Icons.Outlined.Payments
-        else -> Icons.AutoMirrored.Outlined.Send
+        request.assessment.warnings.isNotEmpty() -> NmIcons.WarningAmber
+        request.assessment.riskClass == RiskClass.DESTRUCTIVE -> NmIcons.DeleteOutline
+        request.assessment.riskClass == RiskClass.MONEY -> NmIcons.Payments
+        else -> NmIcons.Send
     }
     // The card never grows past two thirds of the room it is given (#436): a long command
     // used to push Allow, Deny and the composer below the screen's bottom edge, which looked
@@ -280,7 +282,7 @@ private fun RememberWithLockPill(label: String, title: String, subtitle: String,
         colors = ButtonDefaults.buttonColors(containerColor = MuseTones.fill, contentColor = MaterialTheme.colorScheme.onSurface),
         elevation = null,
     ) {
-        Icon(Icons.Outlined.Lock, contentDescription = null, modifier = Modifier.size(16.dp))
+        Icon(NmIcons.Lock, contentDescription = null, modifier = Modifier.size(16.dp))
         Spacer(Modifier.width(6.dp))
         Text(label, fontSize = 15.sp, fontWeight = FontWeight.Medium, maxLines = 1, overflow = TextOverflow.Ellipsis)
     }

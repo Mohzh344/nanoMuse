@@ -1,5 +1,7 @@
 package io.github.nanomuse.ui.cloud
 
+import io.github.nanomuse.ui.icons.NmIcons
+
 import android.content.Intent
 import android.net.Uri
 import androidx.compose.foundation.background
@@ -187,7 +189,7 @@ fun CloudSignInScreen(
                 title = {},
                 navigationIcon = {
                     IconButton(onClick = onBack) {
-                        Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = stringResource(R.string.settings_back))
+                        Icon(NmIcons.ArrowBack, contentDescription = stringResource(R.string.settings_back))
                     }
                 },
             )
@@ -302,7 +304,7 @@ fun CloudSignInScreen(
                     trailingIcon = {
                         IconButton(onClick = { showPassword = !showPassword }) {
                             Icon(
-                                if (showPassword) Icons.Outlined.VisibilityOff else Icons.Outlined.Visibility,
+                                if (showPassword) NmIcons.VisibilityOff else NmIcons.Visibility,
                                 contentDescription = stringResource(if (showPassword) R.string.nm_a11y_hide_password else R.string.nm_a11y_show_password),
                                 tint = muted,
                             )

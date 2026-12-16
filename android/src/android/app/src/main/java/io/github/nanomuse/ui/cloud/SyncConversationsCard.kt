@@ -1,5 +1,7 @@
 package io.github.nanomuse.ui.cloud
 
+import io.github.nanomuse.ui.icons.NmIcons
+
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.DeleteOutline
@@ -128,7 +130,7 @@ fun SyncConversationsCard(signedIn: Boolean, onSignIn: () -> Unit) {
         MuseCard {
             MuseRow(
                 title = stringResource(R.string.nm_sync_delete),
-                icon = Icons.Outlined.DeleteOutline,
+                icon = NmIcons.DeleteOutline,
                 titleColor = MaterialTheme.colorScheme.error,
                 chevron = false,
                 onClick = { if (!busy) confirm = true },

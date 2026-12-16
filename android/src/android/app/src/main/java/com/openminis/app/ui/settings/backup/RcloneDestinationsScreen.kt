@@ -1,5 +1,7 @@
 package com.openminis.app.ui.settings.backup
 
+import io.github.nanomuse.ui.icons.NmIcons
+
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Box
@@ -452,7 +454,7 @@ internal fun FolderBrowser(vm: RcloneDestinationsViewModel, onSaved: (String) ->
             )
             IconButton(onClick = { showNewFolder = true }, enabled = !busy) {
                 Icon(
-                    Icons.Outlined.CreateNewFolder,
+                    NmIcons.CreateNewFolder,
                     contentDescription = stringResource(R.string.backup_dest_new_folder),
                     tint = MaterialTheme.colorScheme.primary,
                 )
@@ -473,7 +475,7 @@ internal fun FolderBrowser(vm: RcloneDestinationsViewModel, onSaved: (String) ->
             // is navigation of the same kind as going down.
             if (b.path.isNotEmpty()) {
                 FolderPickerRow(
-                    icon = Icons.Outlined.NorthWest,
+                    icon = NmIcons.NorthWest,
                     label = stringResource(R.string.backup_dest_up),
                     tint = MaterialTheme.colorScheme.primary,
                     enabled = !busy,
@@ -484,7 +486,7 @@ internal fun FolderBrowser(vm: RcloneDestinationsViewModel, onSaved: (String) ->
 
             b.entries.forEachIndexed { i, entry ->
                 FolderPickerRow(
-                    icon = Icons.Outlined.Folder,
+                    icon = NmIcons.Folder,
                     label = entry.name,
                     tint = MaterialTheme.colorScheme.primary,
                     enabled = !busy,

@@ -1,5 +1,7 @@
 package io.github.nanomuse.ui.cloud
 
+import io.github.nanomuse.ui.icons.NmIcons
+
 import android.content.Context
 import android.content.Intent
 import androidx.compose.foundation.BorderStroke
@@ -169,7 +171,7 @@ fun AllowanceWaysCard(
             // ① one's own key — the region's vendor first, then the rest, each with what it covers
             val first = vendors.firstOrNull()
             Way(
-                Icons.Outlined.Key,
+                NmIcons.Key,
                 MuseTones.action,
                 stringResource(R.string.nm_ways_key_title),
                 stringResource(if (mainland) R.string.nm_ways_region_cn else R.string.nm_ways_region_global),
@@ -204,7 +206,7 @@ fun AllowanceWaysCard(
 
             // ② a subscription one already pays for — the vendor's sign-in, through the same form
             if (signIns.isNotEmpty()) {
-                Way(Icons.Outlined.Person, Color(0xFF2E9E6B), stringResource(R.string.nm_ways_sub_title), stringResource(R.string.nm_ways_sub_body)) {}
+                Way(NmIcons.Person, Color(0xFF2E9E6B), stringResource(R.string.nm_ways_sub_title), stringResource(R.string.nm_ways_sub_body)) {}
                 signIns.forEach { s ->
                     VendorRow(
                         s.vendor,
@@ -222,7 +224,7 @@ fun AllowanceWaysCard(
             // ③ a model of one's own — the catalogue's local servers, on a computer the person owns
             if (locals.isNotEmpty()) {
                 Way(
-                    Icons.Outlined.Computer,
+                    NmIcons.Computer,
                     Color(0xFF5B8DEF),
                     stringResource(R.string.nm_ways_local_title),
                     stringResource(R.string.nm_ways_local_body, locals.joinToString(", ") { it.displayName(chinese) }),
@@ -237,7 +239,7 @@ fun AllowanceWaysCard(
 
             // ④ the person's computer, when the account has one: the turn runs there
             if (signedIn) {
-                Way(Icons.Outlined.Devices, Color(0xFF2E9E6B), stringResource(R.string.nm_ways_computer_title), stringResource(R.string.nm_ways_computer_body)) {
+                Way(NmIcons.Devices, Color(0xFF2E9E6B), stringResource(R.string.nm_ways_computer_title), stringResource(R.string.nm_ways_computer_body)) {
                     TextButton(onClick = { com.openminis.app.ui.chat.ChatLinkResolver.dispatchDeepLink(context, "minis://settings/devices") }) {
                         Text(stringResource(R.string.nm_ways_devices), fontSize = 13.sp, color = MuseTones.action)
                     }
@@ -245,7 +247,7 @@ fun AllowanceWaysCard(
             }
 
             // ⑤ an invitation: both sides gain
-            Way(Icons.Outlined.PersonAdd, Color(0xFF7C5CFF), stringResource(R.string.nm_ways_invite_title, money(inviteBonus), money(inviteeBonus)), null) {
+            Way(NmIcons.PersonAdd, Color(0xFF7C5CFF), stringResource(R.string.nm_ways_invite_title, money(inviteBonus), money(inviteeBonus)), null) {
                 TextButton(onClick = {
                     val text = context.getString(R.string.nm_cloud_invite_share_text, account?.inviteCode.orEmpty(), link)
                     val send = Intent(Intent.ACTION_SEND).apply { type = "text/plain"; putExtra(Intent.EXTRA_TEXT, text) }
@@ -253,12 +255,12 @@ fun AllowanceWaysCard(
                         context.startActivity(Intent.createChooser(send, context.getString(R.string.nm_cloud_invite_share)).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
                     }
                 }) {
-                    Icon(Icons.Outlined.Share, contentDescription = null, modifier = Modifier.size(15.dp), tint = MuseTones.action)
+                    Icon(NmIcons.Share, contentDescription = null, modifier = Modifier.size(15.dp), tint = MuseTones.action)
                     Spacer(Modifier.width(5.dp))
                     Text(stringResource(R.string.nm_ways_invite_share), fontSize = 13.sp, color = MuseTones.action)
                 }
                 TextButton(onClick = { clipboard.setPlainText("nanoMuse", link); copied = true }) {
-                    Icon(Icons.Outlined.ContentCopy, contentDescription = null, modifier = Modifier.size(15.dp), tint = MuseTones.action)
+                    Icon(NmIcons.ContentCopy, contentDescription = null, modifier = Modifier.size(15.dp), tint = MuseTones.action)
                     Spacer(Modifier.width(5.dp))
                     Text(stringResource(if (copied) R.string.nm_cloud_invite_copied else R.string.nm_ways_invite_copy), fontSize = 13.sp, color = MuseTones.action)
                 }
@@ -266,9 +268,9 @@ fun AllowanceWaysCard(
 
             // ⑥ a star — asked only when the pool is spent, and only until the person went
             if (starAsk && !starred) {
-                Way(Icons.Outlined.StarOutline, Color(0xFFF5A623), remember { io.github.nanomuse.community.StarPrompt.text(context, io.github.nanomuse.community.StarPrompt.Ask(io.github.nanomuse.community.StarPrompt.Moment.EXHAUSTED)) }, null) {
+                Way(NmIcons.StarOutline, Color(0xFFF5A623), remember { io.github.nanomuse.community.StarPrompt.text(context, io.github.nanomuse.community.StarPrompt.Ask(io.github.nanomuse.community.StarPrompt.Moment.EXHAUSTED)) }, null) {
                     TextButton(onClick = { io.github.nanomuse.community.StarPrompt.open(context); starred = true }) {
-                        Icon(Icons.Outlined.StarOutline, contentDescription = null, modifier = Modifier.size(15.dp), tint = MuseTones.action)
+                        Icon(NmIcons.StarOutline, contentDescription = null, modifier = Modifier.size(15.dp), tint = MuseTones.action)
                         Spacer(Modifier.width(5.dp))
                         Text(stringResource(R.string.nm_star_action), fontSize = 13.sp, color = MuseTones.action)
                     }

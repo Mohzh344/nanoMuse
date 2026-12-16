@@ -1,5 +1,7 @@
 package io.github.nanomuse.ui.ideas
 
+import io.github.nanomuse.ui.icons.NmIcons
+
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -131,9 +133,9 @@ fun IdeasTab(
                 Spacer(Modifier.height(14.dp))
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     val (kindIcon, kindText) = when (idea.kind) {
-                        IdeaKind.CHAT -> Icons.Outlined.ChatBubbleOutline to stringResource(R.string.nm_idea_kind_chat)
-                        IdeaKind.ROUTINE -> Icons.Outlined.Schedule to stringResource(R.string.nm_idea_kind_routine)
-                        IdeaKind.GOAL -> Icons.Outlined.Flag to stringResource(R.string.nm_idea_kind_goal)
+                        IdeaKind.CHAT -> NmIcons.ChatBubbleOutline to stringResource(R.string.nm_idea_kind_chat)
+                        IdeaKind.ROUTINE -> NmIcons.Schedule to stringResource(R.string.nm_idea_kind_routine)
+                        IdeaKind.GOAL -> NmIcons.Flag to stringResource(R.string.nm_idea_kind_goal)
                     }
                     Icon(kindIcon, contentDescription = null, tint = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.size(16.dp))
                     Spacer(Modifier.width(6.dp))
@@ -162,7 +164,7 @@ fun IdeasTab(
                     colors = ButtonDefaults.buttonColors(containerColor = io.github.nanomuse.ui.home.MuseTones.action, contentColor = Color.White),
                     modifier = Modifier.fillMaxWidth().height(50.dp),
                 ) {
-                    Icon(Icons.Outlined.ChatBubbleOutline, contentDescription = null, modifier = Modifier.size(18.dp))
+                    Icon(NmIcons.ChatBubbleOutline, contentDescription = null, modifier = Modifier.size(18.dp))
                     Spacer(Modifier.width(8.dp))
                     Text(primaryLabel, fontSize = 16.sp, fontWeight = FontWeight.SemiBold)
                 }

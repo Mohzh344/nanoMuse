@@ -1,5 +1,7 @@
 package io.github.nanomuse.ui.hands
 
+import io.github.nanomuse.ui.icons.NmIcons
+
 import android.content.Context
 import android.content.Intent
 import android.net.Uri
@@ -107,7 +109,7 @@ fun HandsScreen(
                 },
                 checked = enabled,
                 onCheckedChange = { Hands.setEnabled(context, it) },
-                icon = Icons.Outlined.PhoneAndroid,
+                icon = NmIcons.PhoneAndroid,
                 iconColor = if (enabled) MuseTones.action else MaterialTheme.colorScheme.onSurfaceVariant,
             )
             val supportsBackground = readiness.backgroundAndroidOk && readiness.secondaryDisplays
@@ -120,7 +122,7 @@ fun HandsScreen(
                     tick++
                     if (it && !readiness.backgroundBridgeReady) showWireless = true
                 },
-                icon = Icons.Outlined.Layers,
+                icon = NmIcons.Layers,
                 showDivider = active,
             )
             if (active) {
@@ -171,7 +173,7 @@ fun HandsScreen(
                         trailing = {
                             if (selected) {
                                 Icon(
-                                    Icons.Filled.Check,
+                                    NmIcons.Check,
                                     contentDescription = null,
                                     tint = MuseTones.action,
                                 )
@@ -231,12 +233,12 @@ fun HandsScreen(
                             else -> R.string.nm_hands_wireless_pair
                         },
                     ),
-                    icon = Icons.Outlined.Layers,
+                    icon = NmIcons.Layers,
                     onClick = { showWireless = true },
                 )
             }
             NeedRow(
-                icon = Icons.Outlined.Accessibility,
+                icon = NmIcons.Accessibility,
                 title = stringResource(R.string.nm_hands_need_a11y),
                 ok = readiness.serviceOn,
                 okText = stringResource(R.string.nm_hands_need_on),
@@ -244,7 +246,7 @@ fun HandsScreen(
                 onFix = { openAccessibilitySettings(context) },
             )
             NeedRow(
-                icon = Icons.Outlined.Layers,
+                icon = NmIcons.Layers,
                 title = stringResource(R.string.nm_hands_need_overlay),
                 ok = readiness.overlayOk,
                 okText = stringResource(R.string.nm_hands_need_granted),
@@ -252,7 +254,7 @@ fun HandsScreen(
                 onFix = { openOverlaySettings(context) },
             )
             NeedRow(
-                icon = Icons.Outlined.Visibility,
+                icon = NmIcons.Visibility,
                 title = stringResource(R.string.nm_hands_need_model),
                 ok = readiness.model != null,
                 // the model and how it was arrived at, so "why qwen-vl-max?" has its answer here
@@ -284,7 +286,7 @@ fun HandsScreen(
         }
 
         SettingsSection {
-            SettingsRow(title = stringResource(R.string.nm_hands_replay_title), icon = Icons.Outlined.History,
+            SettingsRow(title = stringResource(R.string.nm_hands_replay_title), icon = NmIcons.History,
                 onClick = { showReplay = true }, showDivider = false)
         }
 

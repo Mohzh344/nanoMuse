@@ -1,5 +1,7 @@
 package io.github.nanomuse.ui.cloud
 
+import io.github.nanomuse.ui.icons.NmIcons
+
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Box
@@ -163,7 +165,7 @@ fun CloudAccountScreen(
                 title = { Text(stringResource(R.string.nm_cloud_title)) },
                 navigationIcon = {
                     IconButton(onClick = onBack) {
-                        Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = stringResource(R.string.settings_back))
+                        Icon(NmIcons.ArrowBack, contentDescription = stringResource(R.string.settings_back))
                     }
                 },
             )
@@ -243,14 +245,14 @@ fun CloudAccountScreen(
                     MuseRowDivider(inset = 16.dp)
                     MuseRow(
                         title = stringResource(R.string.nm_cloud_password),
-                        icon = Icons.Outlined.Password,
+                        icon = NmIcons.Password,
                         value = stringResource(if (a?.hasPassword == true) R.string.nm_cloud_password_set else R.string.nm_cloud_password_unset),
                         onClick = { passwordDialog = true },
                     )
                     MuseRowDivider()
                     MuseRow(
                         title = stringResource(R.string.nm_cloud_devices_signed_in),
-                        icon = Icons.Outlined.PhoneAndroid,
+                        icon = NmIcons.PhoneAndroid,
                         value = (if (sessions.isNotEmpty()) sessions.size else a?.sessions ?: 0).toString(),
                         chevron = false,
                         onClick = { refresh() },
@@ -259,7 +261,7 @@ fun CloudAccountScreen(
                     // the relay the key belongs to (0.1.38: people who run their own); changing it means signing out first
                     MuseRow(
                         title = stringResource(R.string.nm_cloud_server_row),
-                        icon = Icons.Outlined.Storage,
+                        icon = NmIcons.Storage,
                         value = RelayAddress.display(NanoMuseCloud.baseUrl(context)),
                         chevron = false,
                         trailing = {
@@ -421,7 +423,7 @@ fun CloudAccountScreen(
                     MuseRowDivider(inset = 16.dp)
                     MuseRow(
                         title = if (refreshing) stringResource(R.string.nm_cloud_refreshing) else stringResource(R.string.nm_cloud_refresh),
-                        icon = Icons.Outlined.Refresh,
+                        icon = NmIcons.Refresh,
                         chevron = false,
                         onClick = { refresh() },
                     )
@@ -523,7 +525,7 @@ fun CloudAccountScreen(
                     MuseCard {
                         MuseRow(
                             title = stringResource(R.string.nm_data_improve),
-                            icon = Icons.Outlined.Storage,
+                            icon = NmIcons.Storage,
                             // the count is what the relay holds of this account: the record's turns
                             // (relay 0.29) or, on an older relay, the training set's
                             value = stringResource(if (a.contribute) R.string.nm_data_status_on else R.string.nm_data_status_off) +
@@ -546,9 +548,9 @@ fun CloudAccountScreen(
                                 verticalAlignment = Alignment.CenterVertically,
                             ) {
                                 Icon(
-                                    imageVector = if (s.device.contains("web", ignoreCase = true)) Icons.Outlined.Language
-                                    else if (s.device.contains("mac", true) || s.device.contains("windows", true) || s.device.contains("linux", true)) Icons.Outlined.Computer
-                                    else Icons.Outlined.PhoneAndroid,
+                                    imageVector = if (s.device.contains("web", ignoreCase = true)) NmIcons.Language
+                                    else if (s.device.contains("mac", true) || s.device.contains("windows", true) || s.device.contains("linux", true)) NmIcons.Computer
+                                    else NmIcons.PhoneAndroid,
                                     contentDescription = null,
                                     tint = MaterialTheme.colorScheme.onSurfaceVariant,
                                     modifier = Modifier.size(22.dp),
@@ -647,7 +649,7 @@ fun CloudAccountScreen(
                     MuseRowDivider(inset = 16.dp)
                     MuseRow(
                         title = stringResource(R.string.nm_cloud_open_provider),
-                        icon = Icons.Outlined.Tune,
+                        icon = NmIcons.Tune,
                         onClick = { NanoMuseCloud.instance(context)?.let { onOpenProvider(it.id) } },
                     )
                     MuseRowDivider()
@@ -661,21 +663,21 @@ fun CloudAccountScreen(
                 MuseCard {
                     MuseRow(
                         title = stringResource(R.string.nm_cloud_sign_out_here),
-                        icon = Icons.AutoMirrored.Outlined.Logout,
+                        icon = NmIcons.Logout,
                         chevron = false,
                         onClick = { confirm = Confirm.SIGN_OUT },
                     )
                     MuseRowDivider()
                     MuseRow(
                         title = stringResource(R.string.nm_cloud_sign_out_everywhere),
-                        icon = Icons.AutoMirrored.Outlined.Logout,
+                        icon = NmIcons.Logout,
                         chevron = false,
                         onClick = { confirm = Confirm.SIGN_OUT_ALL },
                     )
                     MuseRowDivider()
                     MuseRow(
                         title = stringResource(R.string.nm_cloud_delete_account),
-                        icon = Icons.Outlined.DeleteOutline,
+                        icon = NmIcons.DeleteOutline,
                         chevron = false,
                         titleColor = MaterialTheme.colorScheme.error,
                         onClick = { confirm = Confirm.DELETE },
@@ -903,7 +905,7 @@ private fun PasswordDialog(hasPassword: Boolean, onDismiss: () -> Unit, onSaved:
                     trailingIcon = {
                         IconButton(onClick = { show = !show }) {
                             Icon(
-                                if (show) Icons.Outlined.VisibilityOff else Icons.Outlined.Visibility,
+                                if (show) NmIcons.VisibilityOff else NmIcons.Visibility,
                                 contentDescription = stringResource(if (show) R.string.nm_a11y_hide_password else R.string.nm_a11y_show_password),
                                 tint = muted,
                             )
@@ -998,11 +1000,11 @@ private fun SegmentTab(label: String, selected: Boolean, modifier: Modifier = Mo
 }
 
 private fun kindIcon(kind: String): ImageVector = when (kind) {
-    "chat" -> Icons.Outlined.ChatBubbleOutline
-    "image" -> Icons.Outlined.Image
-    "video" -> Icons.Outlined.Videocam
-    "realtime" -> Icons.Outlined.Phone
-    else -> Icons.Outlined.Tune
+    "chat" -> NmIcons.ChatBubbleOutline
+    "image" -> NmIcons.Image
+    "video" -> NmIcons.Videocam
+    "realtime" -> NmIcons.Phone
+    else -> NmIcons.Tune
 }
 
 @Composable
@@ -1073,7 +1075,7 @@ private fun InviteCard(a: NanoMuseCloud.Account) {
                     Text(a.inviteCode, style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.SemiBold, letterSpacing = 2.sp)
                 }
                 TextButton(onClick = { clipboard.setPlainText("nanoMuse", a.inviteCode); copied = true }) {
-                    Icon(Icons.Outlined.ContentCopy, contentDescription = null, modifier = Modifier.size(16.dp))
+                    Icon(NmIcons.ContentCopy, contentDescription = null, modifier = Modifier.size(16.dp))
                     Spacer(Modifier.width(6.dp))
                     Text(stringResource(if (copied) R.string.nm_cloud_invite_copied else R.string.nm_cloud_invite_copy))
                 }
@@ -1094,7 +1096,7 @@ private fun InviteCard(a: NanoMuseCloud.Account) {
                 colors = ButtonDefaults.buttonColors(containerColor = MuseTones.action, contentColor = Color.White),
                 modifier = Modifier.fillMaxWidth(),
             ) {
-                Icon(Icons.Outlined.Share, contentDescription = null, modifier = Modifier.size(16.dp))
+                Icon(NmIcons.Share, contentDescription = null, modifier = Modifier.size(16.dp))
                 Spacer(Modifier.width(8.dp))
                 Text(stringResource(R.string.nm_cloud_invite_share), fontWeight = FontWeight.Medium)
             }
@@ -1130,11 +1132,11 @@ fun CommunityNoticeCard(inset: Dp = 16.dp) {
                 verticalAlignment = Alignment.Top,
                 modifier = Modifier.fillMaxWidth().clickable { openExternalUrl(context, NOTICE_URL) },
             ) {
-                Icon(Icons.Outlined.Code, contentDescription = null, tint = MuseTones.action, modifier = Modifier.padding(top = 2.dp).size(18.dp))
+                Icon(NmIcons.Code, contentDescription = null, tint = MuseTones.action, modifier = Modifier.padding(top = 2.dp).size(18.dp))
                 Spacer(Modifier.width(8.dp))
                 Text(stringResource(R.string.nm_cloud_notice_title), style = MaterialTheme.typography.titleSmall, modifier = Modifier.weight(1f))
                 Spacer(Modifier.width(6.dp))
-                Icon(Icons.AutoMirrored.Outlined.OpenInNew, contentDescription = null, tint = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.padding(top = 3.dp).size(14.dp))
+                Icon(NmIcons.OpenInNew, contentDescription = null, tint = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.padding(top = 3.dp).size(14.dp))
             }
             Text(
                 stringResource(R.string.nm_cloud_notice),
@@ -1151,12 +1153,12 @@ fun CommunityNoticeCard(inset: Dp = 16.dp) {
             Spacer(Modifier.height(6.dp))
             Row {
                 TextButton(onClick = { openExternalUrl(context, "https://github.com/nano-muse/nanoMuse") }, contentPadding = androidx.compose.foundation.layout.PaddingValues(horizontal = 8.dp)) {
-                    Icon(Icons.Outlined.Code, contentDescription = null, modifier = Modifier.size(16.dp))
+                    Icon(NmIcons.Code, contentDescription = null, modifier = Modifier.size(16.dp))
                     Spacer(Modifier.width(6.dp))
                     Text(stringResource(R.string.nm_notice_github))
                 }
                 TextButton(onClick = { openExternalUrl(context, "https://github.com/nano-muse/nanoMuse/issues/new/choose") }, contentPadding = androidx.compose.foundation.layout.PaddingValues(horizontal = 8.dp)) {
-                    Icon(Icons.Outlined.BugReport, contentDescription = null, modifier = Modifier.size(16.dp))
+                    Icon(NmIcons.BugReport, contentDescription = null, modifier = Modifier.size(16.dp))
                     Spacer(Modifier.width(6.dp))
                     Text(stringResource(R.string.nm_notice_issue))
                 }

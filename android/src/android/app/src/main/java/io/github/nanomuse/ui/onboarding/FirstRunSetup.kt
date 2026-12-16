@@ -1,5 +1,7 @@
 package io.github.nanomuse.ui.onboarding
 
+import io.github.nanomuse.ui.icons.NmIcons
+
 import android.content.Context
 import android.content.Intent
 import android.net.Uri
@@ -213,7 +215,7 @@ fun FirstRunSetupScreen(
             Box(modifier = Modifier.fillMaxWidth().height(56.dp)) {
                 Dots(current = FirstRunSetup.dot(stage), total = 3, modifier = Modifier.align(Alignment.Center))
                 IconButton(onClick = onSettings, modifier = Modifier.align(Alignment.CenterEnd).padding(end = 8.dp)) {
-                    Icon(Icons.Outlined.Settings, contentDescription = stringResource(R.string.nm_setup_settings), tint = onSurface)
+                    Icon(NmIcons.Settings, contentDescription = stringResource(R.string.nm_setup_settings), tint = onSurface)
                 }
             }
             AnimatedContent(
@@ -269,11 +271,11 @@ private fun WelcomePage(onSignIn: () -> Unit, onOwnKey: () -> Unit) {
         finePrint = stringResource(R.string.nm_welcome_fine_print),
         onLearnMore = { runCatching { context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(PRIVACY_URL))) } },
     ) {
-        FeatureRow(Icons.Outlined.ChatBubbleOutline, stringResource(R.string.nm_welcome_feat_chat), stringResource(R.string.nm_welcome_feat_chat_sub))
+        FeatureRow(NmIcons.ChatBubbleOutline, stringResource(R.string.nm_welcome_feat_chat), stringResource(R.string.nm_welcome_feat_chat_sub))
         Spacer(Modifier.height(10.dp))
-        FeatureRow(Icons.Outlined.TouchApp, stringResource(R.string.nm_welcome_feat_hands), stringResource(R.string.nm_welcome_feat_hands_sub))
+        FeatureRow(NmIcons.TouchApp, stringResource(R.string.nm_welcome_feat_hands), stringResource(R.string.nm_welcome_feat_hands_sub))
         Spacer(Modifier.height(10.dp))
-        FeatureRow(Icons.Outlined.Computer, stringResource(R.string.nm_welcome_feat_reach), stringResource(R.string.nm_welcome_feat_reach_sub))
+        FeatureRow(NmIcons.Computer, stringResource(R.string.nm_welcome_feat_reach), stringResource(R.string.nm_welcome_feat_reach_sub))
         Spacer(Modifier.height(18.dp))
         NoticeCard(title = stringResource(R.string.nm_cloud_notice_title), body = stringResource(R.string.nm_welcome_notice))
     }
@@ -287,7 +289,7 @@ private fun WelcomePage(onSignIn: () -> Unit, onOwnKey: () -> Unit) {
 @Composable
 private fun SourcePage(onCloud: () -> Unit, onOwnKey: () -> Unit) {
     Page(
-        hero = { HeroGlyph(Icons.Outlined.CloudQueue) },
+        hero = { HeroGlyph(NmIcons.CloudQueue) },
         title = stringResource(R.string.nm_setup_source_title),
         subtitle = stringResource(R.string.nm_setup_source_sub),
         primaryLabel = stringResource(R.string.nm_setup_source_cloud),
@@ -296,9 +298,9 @@ private fun SourcePage(onCloud: () -> Unit, onOwnKey: () -> Unit) {
         onSecondary = onOwnKey,
         finePrint = stringResource(R.string.nm_setup_source_fine_print),
     ) {
-        FeatureRow(Icons.Outlined.CloudQueue, stringResource(R.string.nm_setup_source_cloud), stringResource(R.string.nm_setup_source_cloud_sub))
+        FeatureRow(NmIcons.CloudQueue, stringResource(R.string.nm_setup_source_cloud), stringResource(R.string.nm_setup_source_cloud_sub))
         Spacer(Modifier.height(10.dp))
-        FeatureRow(Icons.Outlined.Key, stringResource(R.string.nm_setup_own_key), stringResource(R.string.nm_setup_source_own_sub))
+        FeatureRow(NmIcons.Key, stringResource(R.string.nm_setup_own_key), stringResource(R.string.nm_setup_source_own_sub))
     }
 }
 
@@ -322,7 +324,7 @@ private fun PasswordPage(onDone: () -> Unit) {
     )
     val transformation = if (show) VisualTransformation.None else PasswordVisualTransformation()
     Page(
-        hero = { HeroGlyph(Icons.Outlined.Key) },
+        hero = { HeroGlyph(NmIcons.Key) },
         title = stringResource(R.string.nm_setup_password_title),
         subtitle = stringResource(R.string.nm_setup_password_sub),
         primaryLabel = stringResource(R.string.nm_setup_password_set),
@@ -357,7 +359,7 @@ private fun PasswordPage(onDone: () -> Unit) {
             trailingIcon = {
                 IconButton(onClick = { show = !show }) {
                     Icon(
-                        if (show) Icons.Outlined.VisibilityOff else Icons.Outlined.Visibility,
+                        if (show) NmIcons.VisibilityOff else NmIcons.Visibility,
                         contentDescription = stringResource(if (show) R.string.nm_a11y_hide_password else R.string.nm_a11y_show_password),
                         tint = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
@@ -390,7 +392,7 @@ private fun PasswordPage(onDone: () -> Unit) {
 @Composable
 private fun ModelsPage(onSelectModels: () -> Unit, onSkip: () -> Unit) {
     Page(
-        hero = { HeroGlyph(Icons.Outlined.AutoAwesome) },
+        hero = { HeroGlyph(NmIcons.AutoAwesome) },
         title = stringResource(R.string.nm_setup_step_models),
         subtitle = stringResource(R.string.nm_setup_step_models_sub),
         primaryLabel = stringResource(R.string.nm_setup_continue),
@@ -436,7 +438,7 @@ private fun HandsPage(onDone: () -> Unit) {
         finePrint = stringResource(R.string.nm_welcome_hands_fine_print),
     ) {
         PermissionRow(
-            icon = Icons.Outlined.Accessibility,
+            icon = NmIcons.Accessibility,
             title = stringResource(R.string.nm_hands_need_a11y),
             subtitle = stringResource(R.string.nm_hands_need_a11y_fix),
             ok = readiness.serviceOn,
@@ -445,7 +447,7 @@ private fun HandsPage(onDone: () -> Unit) {
         )
         Spacer(Modifier.height(10.dp))
         PermissionRow(
-            icon = Icons.Outlined.Layers,
+            icon = NmIcons.Layers,
             title = stringResource(R.string.nm_hands_need_overlay),
             subtitle = stringResource(R.string.nm_hands_need_overlay_fix),
             ok = readiness.overlayOk,
@@ -634,7 +636,7 @@ private fun PermissionRow(icon: ImageVector, title: String, subtitle: String, ok
                     Box(
                         modifier = Modifier.size(20.dp).clip(CircleShape).background(Color(0xFF2E9E5B)),
                         contentAlignment = Alignment.Center,
-                    ) { Icon(Icons.Filled.Check, contentDescription = null, tint = Color.White, modifier = Modifier.size(13.dp)) }
+                    ) { Icon(NmIcons.Check, contentDescription = null, tint = Color.White, modifier = Modifier.size(13.dp)) }
                     Spacer(Modifier.width(6.dp))
                     Text(okLabel, fontSize = 13.sp, color = muted)
                 }

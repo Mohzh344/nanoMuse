@@ -1,5 +1,7 @@
 package io.github.nanomuse.ui.feedback
 
+import io.github.nanomuse.ui.icons.NmIcons
+
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -83,7 +85,7 @@ fun ThumbsRow(
                 modifier = Modifier.size(28.dp),
             ) {
                 Icon(
-                    if (vote == "up") Icons.Filled.ThumbUp else Icons.Outlined.ThumbUp,
+                    if (vote == "up") NmIcons.ThumbUp else NmIcons.ThumbUp,
                     contentDescription = stringResource(R.string.nm_fb_up),
                     tint = if (vote == "up") strong else quiet,
                     modifier = Modifier.size(15.dp),
@@ -99,7 +101,7 @@ fun ThumbsRow(
                 modifier = Modifier.size(28.dp),
             ) {
                 Icon(
-                    if (vote == "down") Icons.Filled.ThumbDown else Icons.Outlined.ThumbDown,
+                    if (vote == "down") NmIcons.ThumbDown else NmIcons.ThumbDown,
                     contentDescription = stringResource(R.string.nm_fb_down),
                     tint = if (vote == "down") strong else quiet,
                     modifier = Modifier.size(15.dp),

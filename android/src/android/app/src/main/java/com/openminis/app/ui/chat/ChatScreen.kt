@@ -1,5 +1,7 @@
 package com.openminis.app.ui.chat
 
+import io.github.nanomuse.ui.icons.NmIcons
+
 // nanoMuse: equipment rows reuse the file mention picker.
 import androidx.compose.material.icons.filled.Computer
 import androidx.compose.material.icons.filled.Smartphone
@@ -2752,7 +2754,7 @@ fun ChatScreen(
                                             style = noFontPad,
                                         )
                                         Icon(
-                                            Icons.Default.KeyboardArrowDown,
+                                            NmIcons.KeyboardArrowDown,
                                             contentDescription = null,
                                             tint = ChatColors.tertiaryText,
                                             modifier = Modifier.size(14.dp),
@@ -2803,7 +2805,7 @@ fun ChatScreen(
                                                     .background(Color(0xFFFF9500), CircleShape),
                                             ) {
                                                 Icon(
-                                                    Icons.Default.Bolt,
+                                                    NmIcons.Bolt,
                                                     contentDescription = null,
                                                     tint = Color.White,
                                                     modifier = Modifier.size(9.dp),
@@ -2860,7 +2862,7 @@ fun ChatScreen(
                     // hamburger, which opens the chats drawer.
                     if (nmHome != null) {
                         io.github.nanomuse.ui.home.MuseRoundButton(
-                            icon = Icons.Filled.Menu,
+                            icon = NmIcons.Menu,
                             contentDescription = stringResource(R.string.nm_open_drawer),
                             onClick = nmHome.onOpenDrawer,
                             modifier = Modifier.padding(start = 12.dp),
@@ -2869,7 +2871,7 @@ fun ChatScreen(
                     // [T-android-tablet-split] See `isTwoPane`.
                     if (!isTwoPane) {
                         IconButton(onClick = onBack) {
-                            Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "Back")
+                            Icon(NmIcons.ArrowBack, contentDescription = "Back")
                         }
                     } else if (onToggleSidebar != null) {
                         // [T-android-tablet-sidebar-collapse] The slot the back
@@ -2930,7 +2932,7 @@ fun ChatScreen(
                             modifier = Modifier.offset(y = (-2).dp),
                         ) {
                             Icon(
-                                Icons.Filled.Menu,
+                                NmIcons.Menu,
                                 contentDescription = stringResource(
                                     if (sidebarCollapsed) {
                                         R.string.chat_show_sidebar
@@ -2949,14 +2951,14 @@ fun ChatScreen(
                         // nanoMuse: Muse's round "•••" when hosted in the home shell.
                         if (nmHome != null) {
                             io.github.nanomuse.ui.home.MuseRoundButton(
-                                icon = Icons.Filled.MoreHoriz,
+                                icon = NmIcons.MoreHoriz,
                                 contentDescription = stringResource(R.string.nm_more),
                                 onClick = { showChatMenu = true },
                                 modifier = Modifier.padding(end = 12.dp),
                             )
                         } else
                         IconButton(onClick = { showChatMenu = true }) {
-                            Icon(Icons.Default.MoreVert, contentDescription = "More")
+                            Icon(NmIcons.MoreVert, contentDescription = "More")
                         }
                         MinisMenu(
                             expanded = showChatMenu,
@@ -2986,7 +2988,7 @@ fun ChatScreen(
                                     }
                                 },
                                 leadingIcon = {
-                                    Icon(Icons.Outlined.Forum, contentDescription = null)
+                                    Icon(NmIcons.Forum, contentDescription = null)
                                 },
                             )
                             // nanoMuse: the top-bar pill now carries the agent's
@@ -3001,7 +3003,7 @@ fun ChatScreen(
                                     }
                                 },
                                 leadingIcon = {
-                                    Icon(Icons.Default.Edit, contentDescription = null)
+                                    Icon(NmIcons.Edit, contentDescription = null)
                                 },
                             )
                             // nanoMuse: with the model rows off the header, the
@@ -3028,7 +3030,7 @@ fun ChatScreen(
                                         showModelPicker = true
                                     },
                                     leadingIcon = {
-                                        Icon(Icons.Outlined.Tune, contentDescription = null)
+                                        Icon(NmIcons.Tune, contentDescription = null)
                                     },
                                 )
                             }
@@ -3041,7 +3043,7 @@ fun ChatScreen(
                                     showClearChatDialog = true
                                 },
                                 leadingIcon = {
-                                    Icon(Icons.Default.Delete, contentDescription = null, tint = MaterialTheme.colorScheme.error)
+                                    Icon(NmIcons.Delete, contentDescription = null, tint = MaterialTheme.colorScheme.error)
                                 },
                             )
                             MinisMenuDivider()
@@ -3053,7 +3055,7 @@ fun ChatScreen(
                                     onOpenTerminal()
                                 },
                                 leadingIcon = {
-                                    Icon(Icons.Default.Terminal, contentDescription = null)
+                                    Icon(NmIcons.Terminal, contentDescription = null)
                                 },
                             )
                             // Open Browser (iOS parity)
@@ -3064,7 +3066,7 @@ fun ChatScreen(
                                     viewModel.toggleBrowserSheet()
                                 },
                                 leadingIcon = {
-                                    Icon(Icons.Default.Language, contentDescription = null)
+                                    Icon(NmIcons.Language, contentDescription = null)
                                 },
                             )
                             // Browse Chat Files (iOS parity) — opens file browser at /var/minis
@@ -3075,7 +3077,7 @@ fun ChatScreen(
                                     onBrowseChatFiles()
                                 },
                                 leadingIcon = {
-                                    Icon(Icons.Default.Description, contentDescription = null)
+                                    Icon(NmIcons.Description, contentDescription = null)
                                 },
                             )
                             MinisMenuDivider()
@@ -3088,7 +3090,7 @@ fun ChatScreen(
                                         showSkillsSheet = true
                                     },
                                     leadingIcon = {
-                                        Icon(Icons.Default.Build, contentDescription = null)
+                                        Icon(NmIcons.Build, contentDescription = null)
                                     },
                                 )
                             }
@@ -3101,7 +3103,7 @@ fun ChatScreen(
                                         showMcpsSheet = true
                                     },
                                     leadingIcon = {
-                                        Icon(Icons.Default.Extension, contentDescription = null)
+                                        Icon(NmIcons.Extension, contentDescription = null)
                                     },
                                 )
                             }
@@ -3114,7 +3116,7 @@ fun ChatScreen(
                                         viewModel.toggleMemorySheet()
                                     },
                                     leadingIcon = {
-                                        Icon(Icons.Default.Psychology, contentDescription = null)
+                                        Icon(NmIcons.Psychology, contentDescription = null)
                                     },
                                 )
                             }
@@ -3133,8 +3135,8 @@ fun ChatScreen(
                                 },
                                 leadingIcon = {
                                     Icon(
-                                        if (nmReadReplies) Icons.AutoMirrored.Filled.VolumeUp
-                                        else Icons.AutoMirrored.Filled.VolumeOff,
+                                        if (nmReadReplies) NmIcons.VolumeUp
+                                        else NmIcons.VolumeOff,
                                         contentDescription = null,
                                     )
                                 },
@@ -3163,7 +3165,7 @@ fun ChatScreen(
                                     showTokenUsageSheet = true
                                 },
                                 leadingIcon = {
-                                    Icon(Icons.Default.DataUsage, contentDescription = null)
+                                    Icon(NmIcons.DataUsage, contentDescription = null)
                                 },
                             )
                             // Enhanced Cache (iOS parity, commit 57aaf122):
@@ -3188,7 +3190,7 @@ fun ChatScreen(
                                         }
                                     },
                                     leadingIcon = {
-                                        Icon(Icons.Default.Bolt, contentDescription = null)
+                                        Icon(NmIcons.Bolt, contentDescription = null)
                                     },
                                     trailingIcon = {
                                         SettingsSwitch(
@@ -3224,7 +3226,7 @@ fun ChatScreen(
                                     text = { Text(stringResource(R.string.chat_menu_fast_mode)) },
                                     onClick = { viewModel.setFastModeEnabled(!fastModeOn) },
                                     leadingIcon = {
-                                        Icon(Icons.Default.Bolt, contentDescription = null)
+                                        Icon(NmIcons.Bolt, contentDescription = null)
                                     },
                                     trailingIcon = {
                                         SettingsSwitch(
@@ -3245,7 +3247,7 @@ fun ChatScreen(
                                 text = { Text(stringResource(R.string.chat_menu_auto_compact)) },
                                 onClick = { viewModel.setAutoCompactEnabled(!autoCompactOn) },
                                 leadingIcon = {
-                                    Icon(Icons.Default.Compress, contentDescription = null)
+                                    Icon(NmIcons.Compress, contentDescription = null)
                                 },
                                 trailingIcon = {
                                     SettingsSwitch(
@@ -3276,7 +3278,7 @@ fun ChatScreen(
                                     },
                                     leadingIcon = {
                                         Icon(
-                                            Icons.Default.BugReport,
+                                            NmIcons.BugReport,
                                             contentDescription = null,
                                             tint = MaterialTheme.colorScheme.error,
                                         )
@@ -4864,7 +4866,7 @@ fun ChatScreen(
                             // an arrow pointing at a top line reads as "jump to a top
                             // anchor" for the turn-walk, and keeps this button visually
                             // distinct from the down button's plain chevron.
-                            imageVector = Icons.Default.VerticalAlignTop,
+                            imageVector = NmIcons.VerticalAlignTop,
                             contentDescription = "Scroll to previous message",
                             modifier = Modifier.size(20.dp),
                         )
@@ -4917,7 +4919,7 @@ fun ChatScreen(
                         ),
                     ) {
                         Icon(
-                            imageVector = Icons.Default.KeyboardArrowDown,
+                            imageVector = NmIcons.KeyboardArrowDown,
                             contentDescription = "Scroll to bottom",
                             modifier = Modifier.size(20.dp),
                         )
@@ -5235,7 +5237,7 @@ fun ChatScreen(
                                     }
                                     if (cmd.id == "memory") {
                                         Icon(
-                                            imageVector = if (memoryOnState) Icons.Default.CheckCircle else Icons.Default.Block,
+                                            imageVector = if (memoryOnState) NmIcons.CheckCircle else NmIcons.Block,
                                             contentDescription = null,
                                             tint = if (memoryOnState) ChatColors.sendButton else ChatColors.secondaryText,
                                             modifier = Modifier.size(18.dp),
@@ -5411,7 +5413,7 @@ fun ChatScreen(
                                             // visually consistent at small sizes on Pixel 4a.
                                             Icon(
                                                 // nanoMuse: distinguish equipment from file entries.
-                                                imageVector = entry.nmDevice?.let { if (it.isPhone) Icons.Default.Smartphone else Icons.Default.Computer } ?: Icons.Default.Description,
+                                                imageVector = entry.nmDevice?.let { if (it.isPhone) NmIcons.Smartphone else NmIcons.Computer } ?: NmIcons.Description,
                                                 contentDescription = null,
                                                 tint = ChatColors.secondaryText,
                                                 modifier = Modifier.size(16.dp),
@@ -5644,7 +5646,7 @@ fun ChatScreen(
                                         contentAlignment = Alignment.Center,
                                     ) {
                                         Icon(
-                                            Icons.AutoMirrored.Filled.ArrowForward,
+                                            NmIcons.ArrowForward,
                                             contentDescription = null,
                                             modifier = Modifier.size(10.dp),
                                             tint = ChatColors.secondaryText,
@@ -5835,7 +5837,7 @@ fun ChatScreen(
                                             text = { Text(stringResource(R.string.webapp_add_to_home)) },
                                             leadingIcon = {
                                                 Icon(
-                                                    Icons.Default.AppShortcut,
+                                                    NmIcons.AppShortcut,
                                                     contentDescription = null,
                                                 )
                                             },
@@ -6340,7 +6342,7 @@ fun ChatScreen(
                                 contentAlignment = Alignment.Center,
                             ) {
                                 Icon(
-                                    imageVector = Icons.Filled.OpenInFull,
+                                    imageVector = NmIcons.OpenInFull,
                                     contentDescription = stringResource(R.string.nm_composer_expand),
                                     tint = ChatColors.secondaryText,
                                     modifier = Modifier.size(15.dp),
@@ -6439,7 +6441,7 @@ fun ChatScreen(
                                 plain = nmPill, // nanoMuse: a bare glyph inside the pill
                             ) {
                                 Icon(
-                                    Icons.Default.Add,
+                                    NmIcons.Add,
                                     contentDescription = "Attach",
                                     tint = if (nmPill) MaterialTheme.colorScheme.onSurface else MaterialTheme.colorScheme.onSurfaceVariant,
                                     modifier = Modifier.size(if (nmPill) 24.dp else 20.dp),
@@ -6455,7 +6457,7 @@ fun ChatScreen(
                                 if (nmPill) {
                                     DropdownMenuItem(
                                         text = { Text(stringResource(R.string.nm_attach_commands)) },
-                                        leadingIcon = { Icon(Icons.Default.Terminal, contentDescription = null) },
+                                        leadingIcon = { Icon(NmIcons.Terminal, contentDescription = null) },
                                         onClick = {
                                             showAttachMenu = false
                                             viewModel.setInputText(viewModel.showSlashMenuOverInput(inputText))
@@ -6466,7 +6468,7 @@ fun ChatScreen(
                                 // iOS parity: Take Photo / Choose Photos & Videos / Add File
                                 DropdownMenuItem(
                                     text = { Text(stringResource(R.string.chat_attach_take_photo)) },
-                                    leadingIcon = { Icon(Icons.Default.CameraAlt, contentDescription = null) },
+                                    leadingIcon = { Icon(NmIcons.CameraAlt, contentDescription = null) },
                                     onClick = {
                                         showAttachMenu = false
                                         val granted = ContextCompat.checkSelfPermission(
@@ -6482,7 +6484,7 @@ fun ChatScreen(
                                 )
                                 DropdownMenuItem(
                                     text = { Text(stringResource(R.string.chat_attach_choose_photos_videos)) },
-                                    leadingIcon = { Icon(Icons.Default.PhotoLibrary, contentDescription = null) },
+                                    leadingIcon = { Icon(NmIcons.PhotoLibrary, contentDescription = null) },
                                     onClick = {
                                         showAttachMenu = false
                                         mediaPickerLauncher.launch(
@@ -6494,7 +6496,7 @@ fun ChatScreen(
                                 )
                                 DropdownMenuItem(
                                     text = { Text(stringResource(R.string.chat_attach_add_file)) },
-                                    leadingIcon = { Icon(Icons.Default.Description, contentDescription = null) },
+                                    leadingIcon = { Icon(NmIcons.Description, contentDescription = null) },
                                     onClick = {
                                         showAttachMenu = false
                                         // OpenMultipleDocuments takes a mime-
@@ -6701,7 +6703,7 @@ fun ChatScreen(
                                     .padding(horizontal = 10.dp, vertical = 6.dp),
                             ) {
                                 Icon(
-                                    if (readReplies) Icons.AutoMirrored.Filled.VolumeUp else Icons.AutoMirrored.Filled.VolumeOff,
+                                    if (readReplies) NmIcons.VolumeUp else NmIcons.VolumeOff,
                                     contentDescription = null,
                                     modifier = Modifier.size(14.dp),
                                     tint = if (ttsEnabled) MaterialTheme.colorScheme.primary else ChatColors.secondaryText,
@@ -6789,7 +6791,7 @@ fun ChatScreen(
                                 contentAlignment = Alignment.Center,
                             ) {
                                 Icon(
-                                    Icons.Default.Stop,
+                                    NmIcons.Stop,
                                     contentDescription = "Stop",
                                     tint = ChatColors.background,
                                     modifier = Modifier.size(20.dp),
@@ -6833,7 +6835,7 @@ fun ChatScreen(
                                 contentAlignment = Alignment.Center,
                             ) {
                                 Icon(
-                                    Icons.Default.ArrowUpward,
+                                    NmIcons.ArrowUpward,
                                     contentDescription = "Send",
                                     tint = nmSendFg,
                                     modifier = Modifier.size(20.dp),
@@ -7357,7 +7359,7 @@ fun ChatScreen(
  *
  * Deliberately smaller than the 11sp model-name text next to it — a 9dp
  * lightbulb + 9sp level label — so it reads as secondary auxiliary info and
- * never crowds out the model name. Uses [Icons.Default.Lightbulb], the same
+ * never crowds out the model name. Uses [NmIcons.Lightbulb], the same
  * glyph the `/thinking` slash command uses.
  *
  * Colors mirror iOS AIChatView.thinkingLevelBadge exactly — a NEUTRAL look, not
@@ -7401,7 +7403,7 @@ private fun ThinkingLevelBadge(
             .padding(horizontal = 5.dp, vertical = 1.dp),
     ) {
         Icon(
-            imageVector = Icons.Default.Lightbulb,
+            imageVector = NmIcons.Lightbulb,
             contentDescription = null,
             // Dimmed in the Off state (sheet Off-row convention) so "Off" reads
             // as "thinking disabled" at a glance.
@@ -7467,7 +7469,7 @@ private fun ThinkingLevelSheet(
                         .padding(horizontal = 20.dp, vertical = 14.dp),
                 ) {
                     Icon(
-                        imageVector = Icons.Default.Lightbulb,
+                        imageVector = NmIcons.Lightbulb,
                         contentDescription = null,
                         tint = ChatColors.thinking.copy(
                             alpha = if (level == com.openminis.app.data.model.ThinkingLevel.OFF) 0.4f else 1f,
@@ -7483,7 +7485,7 @@ private fun ThinkingLevelSheet(
                     )
                     if (isSelected) {
                         Icon(
-                            imageVector = Icons.Default.Check,
+                            imageVector = NmIcons.Check,
                             contentDescription = null,
                             tint = ChatColors.thinking,
                             modifier = Modifier.size(18.dp),

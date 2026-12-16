@@ -1,5 +1,7 @@
 package com.openminis.app.ui.components
 
+import io.github.nanomuse.ui.icons.NmIcons
+
 import android.content.ClipData
 import android.content.ClipboardManager
 import android.content.ContentValues
@@ -243,7 +245,7 @@ fun FullscreenImageViewer(
                         .padding(8.dp),
                 ) {
                     Icon(
-                        Icons.Default.Close,
+                        NmIcons.Close,
                         contentDescription = "Close",
                         tint = Color.White,
                         modifier = Modifier.size(28.dp),
@@ -283,7 +285,7 @@ fun FullscreenImageViewer(
                 ) {
                     // Copy
                     ImageActionButton(
-                        icon = Icons.Outlined.ContentCopy,
+                        icon = NmIcons.ContentCopy,
                         label = stringResource(R.string.image_action_copy),
                         onClick = {
                             // T139: copyBitmapToClipboard is now self-contained —
@@ -296,7 +298,7 @@ fun FullscreenImageViewer(
                     // concurrent loadBitmap coroutines (OOM on big PNGs).
                     var sharing by remember { mutableStateOf(false) }
                     ImageActionButton(
-                        icon = Icons.Outlined.Share,
+                        icon = NmIcons.Share,
                         label = stringResource(R.string.image_action_share),
                         onClick = onClick@{
                             if (sharing) return@onClick
@@ -314,7 +316,7 @@ fun FullscreenImageViewer(
                     val savedToAlbumMsg = stringResource(R.string.image_saved_to_album_toast)
                     val saveFailedMsg = stringResource(R.string.image_save_failed_toast)
                     ImageActionButton(
-                        icon = Icons.Outlined.Download,
+                        icon = NmIcons.Download,
                         label = stringResource(R.string.image_action_save),
                         onClick = {
                             scope.launch {

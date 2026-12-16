@@ -1,5 +1,7 @@
 package com.openminis.app.ui.settings.backup
 
+import io.github.nanomuse.ui.icons.NmIcons
+
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.background
@@ -299,7 +301,7 @@ private fun BackupTab(
                     subtitle = stringResource(
                         if (chatFiles) R.string.nm_backup_chat_files_on else R.string.nm_backup_chat_files_off,
                     ),
-                    icon = Icons.Outlined.Attachment,
+                    icon = NmIcons.Attachment,
                     iconColor = categoryTint(cat).copy(alpha = 0.7f),
                     checked = chatFiles,
                     onCheckedChange = { vm.setChatFiles(it) },
@@ -338,7 +340,7 @@ private fun BackupTab(
     ) {
         CategorySwitchRow(
             title = stringResource(R.string.backup_encrypt_backup),
-            icon = Icons.Outlined.Lock,
+            icon = NmIcons.Lock,
             iconColor = Color(0xFF34C759),
             checked = encrypt,
             onCheckedChange = { vm.setEncrypt(it) },
@@ -440,7 +442,7 @@ private fun BackupTab(
             // on the red container rather than the same cloud-upload icon in a
             // different colour.
             PrimaryActionContent(
-                icon = if (running) Icons.Outlined.Stop else Icons.Outlined.CloudUpload,
+                icon = if (running) NmIcons.Stop else NmIcons.CloudUpload,
                 label = stringResource(
                     if (running) R.string.backup_stop else R.string.backup_start,
                 ),
@@ -564,7 +566,7 @@ private fun BackupHistorySection(
         }
         if (!expanded && records.size > shown.size) {
             RestoreSourceRow(
-                icon = Icons.Outlined.History,
+                icon = NmIcons.History,
                 iconColor = Color(0xFF8E8E93),
                 label = stringResource(
                     R.string.backup_history_show_all,
@@ -585,10 +587,10 @@ private fun BackupHistoryRow(
     onClick: () -> Unit,
 ) {
     val (icon, tint) = when (record.status) {
-        BackupHistory.Status.RUNNING -> Icons.Outlined.Sync to Color(0xFF8E8E93)
-        BackupHistory.Status.SUCCEEDED -> Icons.Outlined.CheckCircle to Color(0xFF34C759)
-        BackupHistory.Status.COMPLETED_WITH_ISSUES -> Icons.Outlined.Warning to Color(0xFFFF9500)
-        BackupHistory.Status.FAILED -> Icons.Outlined.ErrorOutline to Color(0xFFFF3B30)
+        BackupHistory.Status.RUNNING -> NmIcons.Sync to Color(0xFF8E8E93)
+        BackupHistory.Status.SUCCEEDED -> NmIcons.CheckCircle to Color(0xFF34C759)
+        BackupHistory.Status.COMPLETED_WITH_ISSUES -> NmIcons.Warning to Color(0xFFFF9500)
+        BackupHistory.Status.FAILED -> NmIcons.ErrorOutline to Color(0xFFFF3B30)
     }
     Column {
         Row(
@@ -625,7 +627,7 @@ private fun BackupHistoryRow(
             // status readout, and the detail screen behind it goes unfound.
             Spacer(Modifier.width(4.dp))
             Icon(
-                Icons.AutoMirrored.Filled.KeyboardArrowRight,
+                NmIcons.KeyboardArrowRight,
                 contentDescription = null,
                 tint = MaterialTheme.colorScheme.onSurfaceVariant,
                 modifier = Modifier.size(20.dp),
@@ -716,7 +718,7 @@ private fun MaxFileSizeRow(
                 contentAlignment = Alignment.Center,
             ) {
                 Icon(
-                    Icons.Outlined.FolderZip, contentDescription = null,
+                    NmIcons.FolderZip, contentDescription = null,
                     tint = Color.White, modifier = Modifier.size(17.dp),
                 )
             }
@@ -742,7 +744,7 @@ private fun MaxFileSizeRow(
                     )
                     Spacer(Modifier.width(4.dp))
                     Icon(
-                        Icons.Outlined.UnfoldMore,
+                        NmIcons.UnfoldMore,
                         contentDescription = null,
                         tint = MaterialTheme.colorScheme.onSurfaceVariant,
                         modifier = Modifier.size(18.dp),
@@ -758,7 +760,7 @@ private fun MaxFileSizeRow(
                         DropdownMenuItem(
                             text = { Text(text) },
                             trailingIcon = if (value == current) {
-                                { Icon(Icons.Outlined.Check, contentDescription = null, modifier = Modifier.size(18.dp)) }
+                                { Icon(NmIcons.Check, contentDescription = null, modifier = Modifier.size(18.dp)) }
                             } else null,
                             onClick = { onSelect(value); expanded = false },
                         )
@@ -818,7 +820,7 @@ private fun RestoreTab(
             ) {
                 destinations.forEachIndexed { i, r ->
                     RestoreSourceRow(
-                        icon = Icons.Outlined.Cloud,
+                        icon = NmIcons.Cloud,
                         iconColor = Color(0xFFAF52DE),
                         label = r.name,
                         subtitle = stringResource(
@@ -845,7 +847,7 @@ private fun RestoreTab(
             // was pure redundancy on the restore screen. The underlying shared
             // folder support is untouched — only this duplicate entry is gone.
             RestoreSourceRow(
-                icon = Icons.Outlined.Description,
+                icon = NmIcons.Description,
                 iconColor = Color(0xFF015CFB),
                 label = if (running) status ?: stringResource(R.string.backup_reading)
                 else stringResource(R.string.backup_choose_file),
@@ -854,7 +856,7 @@ private fun RestoreTab(
                 showDivider = true,
             )
             RestoreSourceRow(
-                icon = Icons.Outlined.Cloud,
+                icon = NmIcons.Cloud,
                 iconColor = Color(0xFFAF52DE),
                 label = stringResource(R.string.backup_choose_server),
                 enabled = !running,
@@ -995,7 +997,7 @@ private fun RestoreTab(
                 }
             }
             PrimaryActionContent(
-                icon = Icons.Outlined.CloudDownload,
+                icon = NmIcons.CloudDownload,
                 label = liveLabel,
                 busy = running,
             )
@@ -1158,7 +1160,7 @@ private fun DestinationsSection(
         // would ask the user to know which mechanism they wanted before they
         // knew what either did.
         RestoreSourceRow(
-            icon = Icons.Outlined.Add,
+            icon = NmIcons.Add,
             iconColor = Color(0xFF34C759),
             label = stringResource(R.string.backup_manage_destinations),
             enabled = enabled,
@@ -1187,12 +1189,12 @@ private fun DestinationRow(
 ) {
     // Material equivalents of the SF Symbols iOS picks per backend.
     val icon = when (remote.backend) {
-        "smb" -> Icons.Outlined.Dns
-        "webdav" -> Icons.Outlined.Cloud
-        "sftp" -> Icons.Outlined.Terminal
-        "s3" -> Icons.Outlined.Storage
-        "ftp" -> Icons.Outlined.SwapVert
-        else -> Icons.Outlined.Cloud
+        "smb" -> NmIcons.Dns
+        "webdav" -> NmIcons.Cloud
+        "sftp" -> NmIcons.Terminal
+        "s3" -> NmIcons.Storage
+        "ftp" -> NmIcons.SwapVert
+        else -> NmIcons.Cloud
     }
     Column {
         Row(
@@ -1280,7 +1282,7 @@ private fun ResultDestinationRow(
             verticalAlignment = Alignment.CenterVertically,
         ) {
             Icon(
-                if (outcome.succeeded) Icons.Outlined.CheckCircle else Icons.Outlined.Warning,
+                if (outcome.succeeded) NmIcons.CheckCircle else NmIcons.Warning,
                 contentDescription = null,
                 tint = if (outcome.succeeded) Color(0xFF34C759) else Color(0xFFFF9500),
                 modifier = Modifier.size(20.dp),
@@ -1541,14 +1543,14 @@ internal fun categoryNameRes(cat: BackupCategory): Int = io.github.nanomuse.back
  * nearest Compose Material icon).
  */
 private fun categoryIcon(cat: BackupCategory): ImageVector = when (cat) {
-    BackupCategory.CHATS -> Icons.Outlined.Forum                 // bubble.left.and.bubble.right
-    BackupCategory.SHARED_FILES -> Icons.Outlined.Description    // doc.fill
-    BackupCategory.SKILLS -> Icons.Outlined.Extension            // puzzlepiece.fill
-    BackupCategory.MEMORY -> Icons.Outlined.Psychology           // brain.head.profile
-    BackupCategory.PROVIDERS -> Icons.Outlined.Link              // link
-    BackupCategory.MCP_SERVERS -> Icons.Outlined.Layers          // square.stack.3d.up.fill
-    BackupCategory.ENVIRONMENT_VARIABLES -> Icons.Outlined.Terminal // terminal.fill
-    BackupCategory.VOICE_CORRECTIONS -> Icons.Outlined.RecordVoiceOver // waveform
+    BackupCategory.CHATS -> NmIcons.Forum                 // bubble.left.and.bubble.right
+    BackupCategory.SHARED_FILES -> NmIcons.Description    // doc.fill
+    BackupCategory.SKILLS -> NmIcons.Extension            // puzzlepiece.fill
+    BackupCategory.MEMORY -> NmIcons.Psychology           // brain.head.profile
+    BackupCategory.PROVIDERS -> NmIcons.Link              // link
+    BackupCategory.MCP_SERVERS -> NmIcons.Layers          // square.stack.3d.up.fill
+    BackupCategory.ENVIRONMENT_VARIABLES -> NmIcons.Terminal // terminal.fill
+    BackupCategory.VOICE_CORRECTIONS -> NmIcons.RecordVoiceOver // waveform
 }
 
 /** Tint per category, mirroring iOS BackupCategoryIcon.tint(for:). */

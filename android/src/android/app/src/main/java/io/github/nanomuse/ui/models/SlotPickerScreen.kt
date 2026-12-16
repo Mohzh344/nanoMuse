@@ -1,5 +1,7 @@
 package io.github.nanomuse.ui.models
 
+import io.github.nanomuse.ui.icons.NmIcons
+
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.selection.selectable
@@ -223,7 +225,7 @@ private fun SearchField(query: String, onChange: (String) -> Unit) {
             .background(MuseTones.fill)
             .padding(start = 14.dp, end = 6.dp),
     ) {
-        Icon(Icons.Outlined.Search, contentDescription = null, tint = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.size(18.dp))
+        Icon(NmIcons.Search, contentDescription = null, tint = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.size(18.dp))
         Spacer(Modifier.width(8.dp))
         Box(Modifier.weight(1f)) {
             if (query.isEmpty()) {
@@ -240,7 +242,7 @@ private fun SearchField(query: String, onChange: (String) -> Unit) {
         }
         if (query.isNotEmpty()) {
             IconButton(onClick = { onChange("") }, modifier = Modifier.size(32.dp)) {
-                Icon(Icons.Default.Close, contentDescription = stringResource(R.string.nm_models_search_clear), tint = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.size(16.dp))
+                Icon(NmIcons.Close, contentDescription = stringResource(R.string.nm_models_search_clear), tint = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.size(16.dp))
             }
         }
     }
@@ -278,7 +280,7 @@ private fun AutomaticRow(subtitle: String?, selected: Boolean, onSelect: () -> U
                     ),
                 contentAlignment = Alignment.Center,
             ) {
-                if (selected) Icon(Icons.Default.Check, contentDescription = null, tint = MaterialTheme.colorScheme.surface, modifier = Modifier.size(14.dp))
+                if (selected) Icon(NmIcons.Check, contentDescription = null, tint = MaterialTheme.colorScheme.surface, modifier = Modifier.size(14.dp))
             }
         }
         if (showDivider) {

@@ -1,5 +1,7 @@
 package com.openminis.app.ui.chat.voice
 
+import io.github.nanomuse.ui.icons.NmIcons
+
 import androidx.compose.animation.animateContentSize
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.background
@@ -480,7 +482,7 @@ fun InlineVoiceInputPanel(
         Box(modifier = Modifier.fillMaxWidth()) {
             // Top-left: expand/collapse chevron.
             CircleIconButton(
-                icon = if (expanded) Icons.Default.KeyboardArrowDown else Icons.Default.KeyboardArrowUp,
+                icon = if (expanded) NmIcons.KeyboardArrowDown else NmIcons.KeyboardArrowUp,
                 contentDescription = stringResource(
                     if (expanded) R.string.voice_panel_collapse else R.string.voice_panel_expand,
                 ),
@@ -542,7 +544,7 @@ fun InlineVoiceInputPanel(
                         )
                     } else {
                         CircleIconButton(
-                            icon = Icons.Default.AutoAwesome,
+                            icon = NmIcons.AutoAwesome,
                             contentDescription = stringResource(
                                 R.string.voice_correction_button_a11y,
                             ),
@@ -564,7 +566,7 @@ fun InlineVoiceInputPanel(
             } else if (!isEditing) {
                 Box(modifier = Modifier.align(Alignment.TopEnd)) {
                     CircleIconButton(
-                        icon = Icons.Default.Language,
+                        icon = NmIcons.Language,
                         contentDescription = stringResource(R.string.voice_panel_language),
                     ) { showLanguageMenu = true }
                     DropdownMenu(
@@ -789,7 +791,7 @@ private fun ExpandedContent(
             )
             Spacer(Modifier.width(3.dp))
             Icon(
-                Icons.Default.UnfoldMore,
+                NmIcons.UnfoldMore,
                 contentDescription = null,
                 modifier = Modifier.size(12.dp),
                 tint = ChatColors.secondaryText.copy(alpha = 0.6f),
@@ -969,13 +971,13 @@ private fun MicCircleButton(
         when {
             isRecording -> InlineMiniWaveform(levels = levels)
             isTranscribing -> Icon(
-                Icons.Default.Close,
+                NmIcons.Close,
                 contentDescription = stringResource(R.string.voice_panel_cancel_transcription),
                 tint = Color.Black,
                 modifier = Modifier.size(22.dp),
             )
             else -> Icon(
-                Icons.Default.Mic,
+                NmIcons.Mic,
                 contentDescription = stringResource(R.string.voice_panel_toggle_recording),
                 tint = Color.Black,
                 modifier = Modifier.size(26.dp),
@@ -1105,7 +1107,7 @@ private fun VoiceDeleteButton(onDeleteOne: () -> Unit) {
         contentAlignment = Alignment.Center,
     ) {
         Icon(
-            Icons.AutoMirrored.Filled.Backspace,
+            NmIcons.Backspace,
             contentDescription = stringResource(R.string.voice_panel_delete),
             tint = ChatColors.secondaryText,
             modifier = Modifier.size(21.dp),
@@ -1216,7 +1218,7 @@ private fun VoiceEngineUnavailableNotice(
     ) {
         Box(modifier = Modifier.fillMaxWidth()) {
             CircleIconButton(
-                icon = if (expanded) Icons.Default.KeyboardArrowDown else Icons.Default.KeyboardArrowUp,
+                icon = if (expanded) NmIcons.KeyboardArrowDown else NmIcons.KeyboardArrowUp,
                 contentDescription = stringResource(
                     if (expanded) R.string.voice_panel_collapse else R.string.voice_panel_expand,
                 ),

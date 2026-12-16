@@ -1,5 +1,7 @@
 package com.openminis.app.ui.settings
 
+import io.github.nanomuse.ui.icons.NmIcons
+
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -97,7 +99,7 @@ fun MountDetailScreen(
                 title = { Text(stringResource(R.string.mount_detail_title)) },
                 navigationIcon = {
                     IconButton(onClick = onBack) {
-                        Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = null)
+                        Icon(NmIcons.ArrowBack, contentDescription = null)
                     }
                 },
                 actions = {
@@ -189,7 +191,7 @@ fun MountDetailScreen(
 
             Spacer(Modifier.height(20.dp))
             ActionRow(
-                icon = Icons.Outlined.Folder,
+                icon = NmIcons.Folder,
                 tint = Color(0xFF015CFB),
                 label = stringResource(R.string.mount_detail_browse_files),
                 onClick = onBrowseFiles,
@@ -197,7 +199,7 @@ fun MountDetailScreen(
 
             Spacer(Modifier.height(12.dp))
             ActionRow(
-                icon = Icons.Outlined.Folder,
+                icon = NmIcons.Folder,
                 tint = MaterialTheme.colorScheme.error,
                 label = stringResource(R.string.mount_unmount_confirm),
                 destructive = true,
@@ -255,7 +257,7 @@ private fun HeaderCard(entry: MountedFoldersStore.Entry) {
                 contentAlignment = Alignment.Center,
             ) {
                 Icon(
-                    imageVector = Icons.Outlined.FolderShared,
+                    imageVector = NmIcons.FolderShared,
                     contentDescription = null,
                     tint = Color.White,
                     modifier = Modifier.size(20.dp),

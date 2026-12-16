@@ -1,5 +1,7 @@
 package com.openminis.app.ui.settings
 
+import io.github.nanomuse.ui.icons.NmIcons
+
 import com.openminis.app.R
 import com.openminis.app.ui.components.MinisButton
 import com.openminis.app.ui.components.MinisTextButton
@@ -166,7 +168,7 @@ fun SkillsManagementScreen(
                 var sortMenuExpanded by remember { mutableStateOf(false) }
                 IconButton(onClick = { sortMenuExpanded = true }) {
                     Icon(
-                        Icons.AutoMirrored.Filled.Sort,
+                        NmIcons.Sort,
                         contentDescription = stringResource(R.string.filebrowser_sort_by),
                     )
                 }
@@ -177,7 +179,7 @@ fun SkillsManagementScreen(
                     DropdownMenuItem(
                         text = { Text(stringResource(R.string.filebrowser_sort_name)) },
                         leadingIcon = {
-                            if (!sortByModified) Icon(Icons.Filled.Check, contentDescription = null)
+                            if (!sortByModified) Icon(NmIcons.Check, contentDescription = null)
                             else Spacer(modifier = Modifier.size(24.dp))
                         },
                         onClick = {
@@ -189,7 +191,7 @@ fun SkillsManagementScreen(
                     DropdownMenuItem(
                         text = { Text(stringResource(R.string.filebrowser_sort_modified)) },
                         leadingIcon = {
-                            if (sortByModified) Icon(Icons.Filled.Check, contentDescription = null)
+                            if (sortByModified) Icon(NmIcons.Check, contentDescription = null)
                             else Spacer(modifier = Modifier.size(24.dp))
                         },
                         onClick = {
@@ -208,7 +210,7 @@ fun SkillsManagementScreen(
                         },
                         leadingIcon = {
                             Icon(
-                                if (sortAscending) Icons.Filled.ArrowUpward else Icons.Filled.ArrowDownward,
+                                if (sortAscending) NmIcons.ArrowUpward else NmIcons.ArrowDownward,
                                 contentDescription = null,
                             )
                         },
@@ -221,7 +223,7 @@ fun SkillsManagementScreen(
                 }
             }
             IconButton(onClick = { showAddMenu = true }) {
-                Icon(Icons.Default.Add, contentDescription = stringResource(R.string.skill_add))
+                Icon(NmIcons.Add, contentDescription = stringResource(R.string.skill_add))
             }
         },
     ) {
@@ -255,7 +257,7 @@ fun SkillsManagementScreen(
                     verticalArrangement = Arrangement.spacedBy(6.dp),
                 ) {
                     Icon(
-                        Icons.Outlined.Description,
+                        NmIcons.Description,
                         contentDescription = null,
                         modifier = Modifier.size(36.dp),
                         tint = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.3f),
@@ -329,7 +331,7 @@ fun SkillsManagementScreen(
                         .padding(horizontal = 20.dp, vertical = 14.dp),
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
-                    Icon(Icons.Outlined.Description, contentDescription = null, modifier = Modifier.size(22.dp))
+                    Icon(NmIcons.Description, contentDescription = null, modifier = Modifier.size(22.dp))
                     Spacer(Modifier.width(16.dp))
                     Text(stringResource(R.string.skill_import_modal_title), style = MaterialTheme.typography.bodyLarge)
                 }
@@ -344,7 +346,7 @@ fun SkillsManagementScreen(
                         .padding(horizontal = 20.dp, vertical = 14.dp),
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
-                    Icon(Icons.Outlined.Language, contentDescription = null, modifier = Modifier.size(22.dp))
+                    Icon(NmIcons.Language, contentDescription = null, modifier = Modifier.size(22.dp))
                     Spacer(Modifier.width(16.dp))
                     Text(stringResource(R.string.skill_minis_skills_modal), style = MaterialTheme.typography.bodyLarge)
                 }
@@ -648,7 +650,7 @@ fun SkillDetailScreen(
                 title = { Text(skill.name) },
                 navigationIcon = {
                     IconButton(onClick = onBack) {
-                        Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = stringResource(R.string.common_back))
+                        Icon(NmIcons.ArrowBack, contentDescription = stringResource(R.string.common_back))
                     }
                 },
                 actions = {
@@ -678,7 +680,7 @@ fun SkillDetailScreen(
                         },
                     ) {
                         Icon(
-                            Icons.Default.IosShare,
+                            NmIcons.IosShare,
                             contentDescription = stringResource(R.string.skill_export_share),
                         )
                     }
@@ -703,7 +705,7 @@ fun SkillDetailScreen(
                     // nanoMuse: bundled skill names are managed by the app.
                     if (!skill.isReadOnly) {
                         Icon(
-                            Icons.Default.Edit, contentDescription = "Edit name",
+                            NmIcons.Edit, contentDescription = "Edit name",
                             modifier = Modifier.size(14.dp).clickable {
                                 editName = skill.name
                                 showEditNameDialog = true
@@ -762,7 +764,7 @@ fun SkillDetailScreen(
                                 }
                             }
                         }) {
-                            SettingsActionIcon(Icons.Default.Refresh, SettingsIconBlue)
+                            SettingsActionIcon(NmIcons.Refresh, SettingsIconBlue)
                             Spacer(Modifier.width(14.dp))
                             Text(stringResource(R.string.skill_detail_update_url), color = MaterialTheme.colorScheme.primary, modifier = Modifier.weight(1f))
                             Text(relativeTime(skill.updatedAt), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
@@ -774,7 +776,7 @@ fun SkillDetailScreen(
                         if (isBusy) return@DetailRow
                         fileUpdateLauncher.launch("*/*")
                     }) {
-                        SettingsActionIcon(Icons.Outlined.Description, SettingsIconBlue)
+                        SettingsActionIcon(NmIcons.Description, SettingsIconBlue)
                         Spacer(Modifier.width(14.dp))
                         Text(stringResource(R.string.skill_detail_update_file), color = MaterialTheme.colorScheme.primary)
                     }
@@ -787,7 +789,7 @@ fun SkillDetailScreen(
                         updateStatus = if (refreshed != null) UpdateStatus.Done
                             else UpdateStatus.Failed(context.getString(R.string.skill_detail_error_missing))
                     }) {
-                        SettingsActionIcon(Icons.Default.Refresh, SettingsIconGreen)
+                        SettingsActionIcon(NmIcons.Refresh, SettingsIconGreen)
                         Spacer(Modifier.width(14.dp))
                         Text(stringResource(R.string.skill_detail_rescan), color = MaterialTheme.colorScheme.primary, modifier = Modifier.weight(1f))
                     }
@@ -807,7 +809,7 @@ fun SkillDetailScreen(
                         is UpdateStatus.Done -> {
                             DetailDivider()
                             DetailRow {
-                                Icon(Icons.Default.CheckCircle, contentDescription = null, tint = Color(0xFF34C759), modifier = Modifier.size(16.dp))
+                                Icon(NmIcons.CheckCircle, contentDescription = null, tint = Color(0xFF34C759), modifier = Modifier.size(16.dp))
                                 Spacer(Modifier.width(10.dp))
                                 Text(stringResource(R.string.skill_detail_updated), style = MaterialTheme.typography.bodySmall, color = Color(0xFF34C759))
                             }
@@ -815,7 +817,7 @@ fun SkillDetailScreen(
                         is UpdateStatus.Failed -> {
                             DetailDivider()
                             DetailRow {
-                                Icon(Icons.Default.Error, contentDescription = null, tint = MaterialTheme.colorScheme.error, modifier = Modifier.size(16.dp))
+                                Icon(NmIcons.Error, contentDescription = null, tint = MaterialTheme.colorScheme.error, modifier = Modifier.size(16.dp))
                                 Spacer(Modifier.width(10.dp))
                                 Text(s.reason, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.error)
                             }
@@ -854,7 +856,7 @@ fun SkillDetailScreen(
                 skillFiles.forEachIndexed { index, relativePath ->
                     if (index > 0) DetailDivider()
                     DetailRow(clickable = true, onClick = { onFileClick(skill.id, relativePath) }) {
-                        Icon(Icons.Outlined.Description, contentDescription = null, tint = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.size(18.dp))
+                        Icon(NmIcons.Description, contentDescription = null, tint = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.size(18.dp))
                         Spacer(Modifier.width(10.dp))
                         Text(
                             relativePath,
@@ -862,7 +864,7 @@ fun SkillDetailScreen(
                             modifier = Modifier.weight(1f),
                         )
                         Icon(
-                            Icons.AutoMirrored.Filled.KeyboardArrowRight,
+                            NmIcons.KeyboardArrowRight,
                             contentDescription = null,
                             tint = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.5f),
                             modifier = Modifier.size(20.dp),
@@ -1149,7 +1151,7 @@ fun SkillFileViewerScreen(
                 title = { Text(fileName) },
                 navigationIcon = {
                     IconButton(onClick = onBack) {
-                        Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = stringResource(R.string.common_back))
+                        Icon(NmIcons.ArrowBack, contentDescription = stringResource(R.string.common_back))
                     }
                 },
                 actions = {

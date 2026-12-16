@@ -1,5 +1,7 @@
 package com.openminis.app.ui.settings
 
+import io.github.nanomuse.ui.icons.NmIcons
+
 import android.content.Intent
 import android.net.Uri
 import android.os.Build
@@ -163,7 +165,7 @@ fun MountedFoldersScreen(
                 title = { Text(stringResource(R.string.settings_mount_external_folders)) },
                 navigationIcon = {
                     IconButton(onClick = onBack) {
-                        Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = null)
+                        Icon(NmIcons.ArrowBack, contentDescription = null)
                     }
                 },
                 actions = {
@@ -191,7 +193,7 @@ fun MountedFoldersScreen(
                         },
                         enabled = !isAtCapacity,
                     ) {
-                        Icon(Icons.Filled.Add, contentDescription = null)
+                        Icon(NmIcons.Add, contentDescription = null)
                     }
                 },
             )
@@ -470,7 +472,7 @@ private fun EmptyState() {
         verticalArrangement = Arrangement.Center,
     ) {
         Icon(
-            imageVector = Icons.Outlined.FolderShared,
+            imageVector = NmIcons.FolderShared,
             contentDescription = null,
             tint = MaterialTheme.colorScheme.onSurfaceVariant,
             modifier = Modifier.size(48.dp),
@@ -526,7 +528,7 @@ private fun MountRow(
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Icon(
-            imageVector = Icons.Outlined.Folder,
+            imageVector = NmIcons.Folder,
             contentDescription = null,
             tint = Color(0xFF015CFB),
             modifier = Modifier.size(28.dp),

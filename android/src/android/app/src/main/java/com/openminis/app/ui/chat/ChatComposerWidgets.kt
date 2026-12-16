@@ -1,5 +1,7 @@
 package com.openminis.app.ui.chat
 
+import io.github.nanomuse.ui.icons.NmIcons
+
 // [T-android-split-chat] Composer/input widgets + tool preview/status bar
 // extracted verbatim from ChatScreen.kt: AttachmentChip, InputCircleButton,
 // MicButton, ToolPreviewThumbnail, FloatingToolStatusBar, ThinkingLevelPicker.
@@ -328,7 +330,7 @@ internal fun AttachmentChip(
                     verticalArrangement = Arrangement.Center,
                 ) {
                     Icon(
-                        Icons.AutoMirrored.Filled.InsertDriveFile,
+                        NmIcons.InsertDriveFile,
                         contentDescription = null,
                         tint = MaterialTheme.colorScheme.onSurfaceVariant,
                         modifier = Modifier.size(20.dp),
@@ -359,7 +361,7 @@ internal fun AttachmentChip(
             contentAlignment = Alignment.Center,
         ) {
             Icon(
-                Icons.Default.Close,
+                NmIcons.Close,
                 contentDescription = "Remove",
                 tint = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.7f),
                 modifier = Modifier.size(13.dp),
@@ -430,7 +432,7 @@ internal fun MicButton(
         contentAlignment = Alignment.Center,
     ) {
         Icon(
-            if (isVoiceActive) Icons.Default.Keyboard else if (plain) Icons.Outlined.Mic else Icons.Default.Mic, // nanoMuse: plain composer
+            if (isVoiceActive) NmIcons.Keyboard else if (plain) NmIcons.Mic else NmIcons.Mic, // nanoMuse: plain composer
             contentDescription = if (isVoiceActive) "Switch to keyboard"
             else if (isRecording) "Stop recording" else "Voice input",
             tint = tint,
@@ -724,7 +726,7 @@ private fun ToolPreviewThumbnail(
                 } else {
                     Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
                         Icon(
-                            Icons.Default.Language,
+                            NmIcons.Language,
                             contentDescription = null,
                             tint = toolAccent.copy(alpha = 0.6f),
                             modifier = Modifier.size(24.dp),
@@ -889,10 +891,10 @@ internal fun FloatingToolStatusBar(
                 )
             } else {
                 val (icon, tint) = when {
-                    isDone -> Icons.Default.CheckCircle to ToolCheckColor
-                    isFailed -> Icons.Default.Error to ToolErrorColor
-                    isCancelled -> Icons.Default.Close to ToolCancelColor
-                    else -> Icons.Default.Build to MaterialTheme.colorScheme.onSurfaceVariant
+                    isDone -> NmIcons.CheckCircle to ToolCheckColor
+                    isFailed -> NmIcons.Error to ToolErrorColor
+                    isCancelled -> NmIcons.Close to ToolCancelColor
+                    else -> NmIcons.Build to MaterialTheme.colorScheme.onSurfaceVariant
                 }
                 Icon(icon, contentDescription = null, tint = tint, modifier = Modifier.size(15.dp))
             }
@@ -934,7 +936,7 @@ internal fun FloatingToolStatusBar(
                     horizontalArrangement = Arrangement.spacedBy(0.dp),
                 ) {
                     Icon(
-                        Icons.Default.ChevronLeft,
+                        NmIcons.ChevronLeft,
                         contentDescription = "Previous",
                         tint = if (currentIndex > 0) MaterialTheme.colorScheme.onSurface
                                else MaterialTheme.colorScheme.onSurface.copy(alpha = 0.25f),
@@ -954,7 +956,7 @@ internal fun FloatingToolStatusBar(
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
                     Icon(
-                        Icons.Default.ChevronRight,
+                        NmIcons.ChevronRight,
                         contentDescription = "Next",
                         tint = if (currentIndex < toolBlocks.lastIndex) MaterialTheme.colorScheme.onSurface
                                else MaterialTheme.colorScheme.onSurface.copy(alpha = 0.25f),
@@ -1079,7 +1081,7 @@ internal fun ThinkingLevelPicker(
                 )
                 if (isClampedHighlight) {
                     Icon(
-                        imageVector = Icons.Default.KeyboardArrowUp,
+                        imageVector = NmIcons.KeyboardArrowUp,
                         contentDescription = null,
                         tint = fg,
                         modifier = Modifier.size(12.dp),

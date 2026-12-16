@@ -1,5 +1,7 @@
 package com.openminis.app.ui.settings
 
+import io.github.nanomuse.ui.icons.NmIcons
+
 import android.widget.Toast
 import android.app.Activity
 import android.content.Context
@@ -113,7 +115,7 @@ fun SystemPermissionsScreen(onBack: () -> Unit) {
                 title = { Text(stringResource(R.string.system_permissions_title)) },
                 navigationIcon = {
                     IconButton(onClick = onBack) {
-                        Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = stringResource(R.string.back))
+                        Icon(NmIcons.ArrowBack, contentDescription = stringResource(R.string.back))
                     }
                 },
             )
@@ -130,7 +132,7 @@ fun SystemPermissionsScreen(onBack: () -> Unit) {
                 footer = stringResource(R.string.system_permissions_a11y_footer),
             ) {
                 SettingsRow(
-                    icon = Icons.Outlined.Accessibility,
+                    icon = NmIcons.Accessibility,
                     iconColor = Color(0xFF34C759),
                     title = stringResource(R.string.system_permissions_a11y_row),
                     subtitle = if (a11yEnabled)
@@ -162,7 +164,7 @@ fun SystemPermissionsScreen(onBack: () -> Unit) {
                 ) {
                     if (shizukuReady) {
                         SettingsRow(
-                            icon = Icons.Outlined.LockOpen,
+                            icon = NmIcons.LockOpen,
                             iconColor = Color(0xFF34C759),
                             title = stringResource(R.string.system_permissions_a11y_restricted_shizuku),
                             subtitle = when {
@@ -188,7 +190,7 @@ fun SystemPermissionsScreen(onBack: () -> Unit) {
                         )
                     }
                     SettingsRow(
-                        icon = Icons.Outlined.Info,
+                        icon = NmIcons.Info,
                         iconColor = Color(0xFFFF9500),
                         title = stringResource(R.string.system_permissions_a11y_restricted_manual),
                         subtitle = stringResource(R.string.system_permissions_a11y_restricted_manual_sub),
@@ -220,7 +222,7 @@ fun SystemPermissionsScreen(onBack: () -> Unit) {
                     ),
                 ) {
                     SettingsRow(
-                        icon = Icons.Outlined.Build,
+                        icon = NmIcons.Build,
                         iconColor = Color(0xFFFF3B30),
                         title = stringResource(
                             if (shizukuReady) R.string.a11y_repair_row_shizuku
@@ -269,7 +271,7 @@ fun SystemPermissionsScreen(onBack: () -> Unit) {
                     footer = stringResource(R.string.system_permissions_a11y_oem_footer, vendor),
                 ) {
                     SettingsRow(
-                        icon = Icons.Outlined.RestartAlt,
+                        icon = NmIcons.RestartAlt,
                         iconColor = Color(0xFFFF9500),
                         title = stringResource(R.string.system_permissions_a11y_oem_autostart),
                         subtitle = stringResource(R.string.system_permissions_a11y_oem_autostart_sub),
@@ -280,7 +282,7 @@ fun SystemPermissionsScreen(onBack: () -> Unit) {
                         },
                     )
                     SettingsRow(
-                        icon = Icons.Outlined.BatteryAlert,
+                        icon = NmIcons.BatteryAlert,
                         iconColor = Color(0xFFFF9500),
                         title = stringResource(R.string.system_permissions_a11y_oem_battery),
                         subtitle = stringResource(R.string.system_permissions_a11y_oem_battery_sub),
@@ -309,7 +311,7 @@ fun SystemPermissionsScreen(onBack: () -> Unit) {
                 footer = stringResource(R.string.voice_correction_footer),
             ) {
                 SettingsSwitchRow(
-                    icon = Icons.Outlined.RecordVoiceOver,
+                    icon = NmIcons.RecordVoiceOver,
                     title = stringResource(R.string.voice_correction_toggle),
                     checked = correctionEnabled,
                     onCheckedChange = { on ->
@@ -323,7 +325,7 @@ fun SystemPermissionsScreen(onBack: () -> Unit) {
                     },
                 )
                 SettingsRow(
-                    icon = Icons.Outlined.DeleteSweep,
+                    icon = NmIcons.DeleteSweep,
                     iconColor = MaterialTheme.colorScheme.error,
                     title = stringResource(R.string.voice_correction_clear),
                     titleColor = MaterialTheme.colorScheme.error,

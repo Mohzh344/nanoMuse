@@ -1,5 +1,7 @@
 package io.github.nanomuse.ui.chat
 
+import io.github.nanomuse.ui.icons.NmIcons
+
 import android.app.Activity
 import android.content.ClipData
 import android.content.ClipboardManager
@@ -128,7 +130,7 @@ fun TableFullscreenDialog(
                 ) {
                     IconButton(onClick = onDismiss) {
                         Icon(
-                            Icons.Default.Close,
+                            NmIcons.Close,
                             contentDescription = stringResource(R.string.nm_table_close),
                             tint = textColor,
                         )
@@ -158,7 +160,7 @@ fun TableFullscreenDialog(
                             },
                         ) {
                             Icon(
-                                Icons.Outlined.ScreenRotation,
+                                NmIcons.ScreenRotation,
                                 contentDescription = stringResource(
                                     if (landscape) R.string.nm_table_portrait else R.string.nm_table_landscape,
                                 ),
@@ -175,7 +177,7 @@ fun TableFullscreenDialog(
                             },
                         ) {
                             Icon(
-                                Icons.Outlined.ContentCopy,
+                                NmIcons.ContentCopy,
                                 contentDescription = stringResource(R.string.nm_table_copy),
                                 tint = textColor,
                                 modifier = Modifier.size(20.dp),

@@ -1,5 +1,7 @@
 package io.github.nanomuse.ui.profile
 
+import io.github.nanomuse.ui.icons.NmIcons
+
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -123,13 +125,13 @@ fun AgentProfileScreen(
             // ×, the face with its pen, share.
             Box(Modifier.fillMaxWidth().padding(top = 6.dp)) {
                 MuseRoundButton(
-                    icon = Icons.Outlined.Close,
+                    icon = NmIcons.Close,
                     contentDescription = stringResource(R.string.nm_back),
                     onClick = onBack,
                     modifier = Modifier.align(Alignment.TopStart).padding(start = 16.dp),
                 )
                 MuseRoundButton(
-                    icon = Icons.Outlined.Share,
+                    icon = NmIcons.Share,
                     contentDescription = stringResource(R.string.nm_avatar_share_button),
                     onClick = { share = true },
                     modifier = Modifier.align(Alignment.TopEnd).padding(end = 16.dp),
@@ -151,7 +153,7 @@ fun AgentProfileScreen(
                             modifier = Modifier.size(24.dp),
                         ) {
                             Box(contentAlignment = Alignment.Center) {
-                                Icon(Icons.Outlined.Edit, contentDescription = stringResource(R.string.nm_profile_edit), modifier = Modifier.size(13.dp), tint = MaterialTheme.colorScheme.onSurface)
+                                Icon(NmIcons.Edit, contentDescription = stringResource(R.string.nm_profile_edit), modifier = Modifier.size(13.dp), tint = MaterialTheme.colorScheme.onSurface)
                             }
                         }
                         DropdownMenu(expanded = penMenu, onDismissRequest = { penMenu = false }) {
@@ -190,7 +192,7 @@ fun AgentProfileScreen(
             PaneSwitch(
                 selected = pane,
                 onSelect = { pane = it },
-                icons = listOf(Icons.AutoMirrored.Outlined.List, Icons.Outlined.VerifiedUser, Icons.Outlined.Schedule, Icons.Outlined.Fingerprint),
+                icons = listOf(NmIcons.List, NmIcons.VerifiedUser, NmIcons.Schedule, NmIcons.Fingerprint),
                 labels = listOf(
                     stringResource(R.string.nm_profile_pane_activity),
                     stringResource(R.string.nm_profile_pane_approvals),
@@ -292,7 +294,7 @@ private fun ActivityPane(chatRepository: ChatRepository, onOpenSession: (String)
                             modifier = Modifier.size(36.dp).clip(CircleShape).background(Color(0xFFE6E3F2)),
                             contentAlignment = Alignment.Center,
                         ) {
-                            Icon(Icons.Outlined.Widgets, contentDescription = null, tint = Color(0xFF6B5FA5), modifier = Modifier.size(18.dp))
+                            Icon(NmIcons.Widgets, contentDescription = null, tint = Color(0xFF6B5FA5), modifier = Modifier.size(18.dp))
                         }
                         Spacer(Modifier.width(14.dp))
                         Column(Modifier.weight(1f)) {
@@ -433,7 +435,7 @@ private fun GrantRow(g: Grant) {
             contentAlignment = Alignment.Center,
         ) {
             Icon(
-                if (g.riskClass == RiskClass.MONEY) Icons.Outlined.Payments else Icons.Outlined.VerifiedUser,
+                if (g.riskClass == RiskClass.MONEY) NmIcons.Payments else NmIcons.VerifiedUser,
                 contentDescription = null, tint = Color(0xFF2F5FA8), modifier = Modifier.size(18.dp),
             )
         }
@@ -465,7 +467,7 @@ private fun ManageRow(text: String, onClick: () -> Unit) {
     ) {
         Row(Modifier.padding(horizontal = 16.dp).heightIn(min = 50.dp), verticalAlignment = Alignment.CenterVertically) {
             Text(text, fontSize = 15.sp, color = MaterialTheme.colorScheme.onSurface, modifier = Modifier.weight(1f))
-            Icon(Icons.AutoMirrored.Filled.KeyboardArrowRight, contentDescription = null, tint = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.55f))
+            Icon(NmIcons.KeyboardArrowRight, contentDescription = null, tint = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.55f))
         }
     }
 }
@@ -496,7 +498,7 @@ private fun RoutineRow(t: ScheduledTask, onClick: () -> Unit) {
             modifier = Modifier.size(36.dp).clip(RoundedCornerShape(10.dp)).background(Color(0xFFFBEFC7)),
             contentAlignment = Alignment.Center,
         ) {
-            Icon(Icons.Outlined.Schedule, contentDescription = null, tint = Color(0xFF9A6B12), modifier = Modifier.size(18.dp))
+            Icon(NmIcons.Schedule, contentDescription = null, tint = Color(0xFF9A6B12), modifier = Modifier.size(18.dp))
         }
         Spacer(Modifier.width(14.dp))
         Column(Modifier.weight(1f)) {
@@ -507,7 +509,7 @@ private fun RoutineRow(t: ScheduledTask, onClick: () -> Unit) {
                 fontSize = 14.sp, lineHeight = 19.sp, color = MaterialTheme.colorScheme.onSurfaceVariant, maxLines = 1, overflow = TextOverflow.Ellipsis,
             )
         }
-        Icon(Icons.AutoMirrored.Filled.KeyboardArrowRight, contentDescription = null, tint = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.55f))
+        Icon(NmIcons.KeyboardArrowRight, contentDescription = null, tint = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.55f))
     }
 }
 
@@ -525,7 +527,7 @@ private fun SoulPane(name: String, onEditName: () -> Unit, onOpenSystemFile: (Sy
         modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp),
     ) {
         Row(Modifier.height(50.dp), horizontalArrangement = Arrangement.Center, verticalAlignment = Alignment.CenterVertically) {
-            Icon(Icons.Outlined.Edit, contentDescription = null, modifier = Modifier.size(18.dp), tint = MaterialTheme.colorScheme.onSurface)
+            Icon(NmIcons.Edit, contentDescription = null, modifier = Modifier.size(18.dp), tint = MaterialTheme.colorScheme.onSurface)
             Spacer(Modifier.width(8.dp))
             Text(stringResource(R.string.nm_profile_edit), fontSize = 15.sp, fontWeight = FontWeight.Medium, color = MaterialTheme.colorScheme.onSurface)
         }

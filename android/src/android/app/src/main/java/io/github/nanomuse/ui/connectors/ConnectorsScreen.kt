@@ -1,5 +1,7 @@
 package io.github.nanomuse.ui.connectors
 
+import io.github.nanomuse.ui.icons.NmIcons
+
 import android.content.ClipData
 import android.content.ClipboardManager
 import android.content.Context
@@ -122,7 +124,7 @@ fun ConnectorsScreen(onBack: () -> Unit, onOpenMcp: () -> Unit) {
                 title = { Text(stringResource(R.string.nm_connectors_title)) },
                 navigationIcon = {
                     IconButton(onClick = onBack) {
-                        Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = stringResource(R.string.settings_back))
+                        Icon(NmIcons.ArrowBack, contentDescription = stringResource(R.string.settings_back))
                     }
                 },
             )
@@ -183,7 +185,7 @@ fun ConnectorsScreen(onBack: () -> Unit, onOpenMcp: () -> Unit) {
                             modifier = Modifier.weight(1f),
                         )
                         Text(stringResource(R.string.nm_connectors_manage), fontSize = 14.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
-                        Icon(Icons.AutoMirrored.Filled.KeyboardArrowRight, contentDescription = null, tint = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.55f), modifier = Modifier.size(20.dp))
+                        Icon(NmIcons.KeyboardArrowRight, contentDescription = null, tint = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.55f), modifier = Modifier.size(20.dp))
                     }
                 }
             }
@@ -258,7 +260,7 @@ fun ConnectorsScreen(onBack: () -> Unit, onOpenMcp: () -> Unit) {
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                         )
                     }
-                    Icon(Icons.AutoMirrored.Filled.KeyboardArrowRight, contentDescription = null, tint = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.55f), modifier = Modifier.size(20.dp))
+                    Icon(NmIcons.KeyboardArrowRight, contentDescription = null, tint = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.55f), modifier = Modifier.size(20.dp))
                 }
             }
             MuseGap(24.dp)
@@ -457,7 +459,7 @@ private fun ConnectorSheet(connector: Connector, state: Connectors.State, elsewh
                 ) {
                     Text(stringResource(R.string.nm_connectors_docs), fontSize = 13.sp, color = MuseTones.action)
                     Spacer(Modifier.width(4.dp))
-                    Icon(Icons.AutoMirrored.Outlined.OpenInNew, contentDescription = null, tint = MuseTones.action, modifier = Modifier.size(14.dp))
+                    Icon(NmIcons.OpenInNew, contentDescription = null, tint = MuseTones.action, modifier = Modifier.size(14.dp))
                 }
             }
             if (wantsClient && !wantsKey && state != Connectors.State.Connected && !done) {
@@ -470,7 +472,7 @@ private fun ConnectorSheet(connector: Connector, state: Connectors.State, elsewh
                     ) {
                         Text(stringResource(R.string.nm_connectors_client_developer, connector.name), fontSize = 13.sp, color = MuseTones.action)
                         Spacer(Modifier.width(4.dp))
-                        Icon(Icons.AutoMirrored.Outlined.OpenInNew, contentDescription = null, tint = MuseTones.action, modifier = Modifier.size(14.dp))
+                        Icon(NmIcons.OpenInNew, contentDescription = null, tint = MuseTones.action, modifier = Modifier.size(14.dp))
                     }
                 }
                 Text(stringResource(R.string.nm_connectors_client_redirect), fontSize = 13.sp, lineHeight = 18.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
@@ -484,7 +486,7 @@ private fun ConnectorSheet(connector: Connector, state: Connectors.State, elsewh
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
                     Text(redirectUri, fontSize = 13.sp, fontFamily = FontFamily.Monospace, color = MaterialTheme.colorScheme.onSurface, modifier = Modifier.weight(1f))
-                    Icon(Icons.Outlined.ContentCopy, contentDescription = stringResource(R.string.nm_connectors_client_copy), tint = MuseTones.action, modifier = Modifier.size(16.dp))
+                    Icon(NmIcons.ContentCopy, contentDescription = stringResource(R.string.nm_connectors_client_copy), tint = MuseTones.action, modifier = Modifier.size(16.dp))
                 }
                 Spacer(Modifier.height(8.dp))
                 OutlinedTextField(
@@ -533,7 +535,7 @@ private fun ConnectorSheet(connector: Connector, state: Connectors.State, elsewh
             Spacer(Modifier.height(16.dp))
             if (done || state == Connectors.State.Connected) {
                 Row(verticalAlignment = Alignment.CenterVertically) {
-                    Icon(Icons.Outlined.Check, contentDescription = null, tint = MuseTones.action, modifier = Modifier.size(18.dp))
+                    Icon(NmIcons.Check, contentDescription = null, tint = MuseTones.action, modifier = Modifier.size(18.dp))
                     Spacer(Modifier.width(6.dp))
                     Text(stringResource(R.string.nm_connectors_connected_sub, connector.serverId), fontSize = 13.sp, lineHeight = 18.sp, color = MaterialTheme.colorScheme.onSurface, modifier = Modifier.weight(1f))
                 }

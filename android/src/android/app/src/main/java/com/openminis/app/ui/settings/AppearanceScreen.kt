@@ -1,5 +1,7 @@
 package com.openminis.app.ui.settings
 
+import io.github.nanomuse.ui.icons.NmIcons
+
 import com.openminis.app.R
 import com.openminis.app.data.repository.AppIconRepository
 import com.openminis.app.ui.components.MinisTextButton
@@ -320,7 +322,7 @@ fun AppearanceScreen(
             footer = stringResource(R.string.nm_appearance_header_model_footer),
         ) {
             SettingsSwitchRow(
-                icon = Icons.Outlined.Visibility,
+                icon = NmIcons.Visibility,
                 iconColor = tileBlue,
                 title = stringResource(R.string.nm_appearance_header_model_title),
                 checked = headerModel,
@@ -340,7 +342,7 @@ fun AppearanceScreen(
             footer = stringResource(R.string.nm_appearance_steps_footer),
         ) {
             SettingsSwitchRow(
-                icon = Icons.Outlined.Psychology,
+                icon = NmIcons.Psychology,
                 iconColor = tilePurple,
                 title = stringResource(R.string.nm_appearance_steps_title),
                 checked = showSteps,
@@ -351,7 +353,7 @@ fun AppearanceScreen(
                 showDivider = true,
             )
             SettingsSwitchRow(
-                icon = Icons.Outlined.RecordVoiceOver,
+                icon = NmIcons.RecordVoiceOver,
                 iconColor = tileTeal,
                 title = stringResource(R.string.nm_tts_final_only_title),
                 subtitle = stringResource(R.string.nm_tts_final_only_sub),
@@ -363,7 +365,7 @@ fun AppearanceScreen(
                 showDivider = true,
             )
             SettingsSwitchRow(
-                icon = Icons.Outlined.Mic,
+                icon = NmIcons.Mic,
                 iconColor = tileOrange,
                 title = stringResource(R.string.nm_voice_input_button_title),
                 subtitle = stringResource(R.string.nm_voice_input_button_sub),
@@ -392,7 +394,7 @@ fun AppearanceScreen(
                     },
                     leading = {
                         androidx.compose.material3.Icon(
-                            if (size.shown) Icons.Outlined.Face else Icons.Outlined.VisibilityOff,
+                            if (size.shown) NmIcons.Face else NmIcons.VisibilityOff,
                             contentDescription = null,
                             tint = if (size.shown) tileBlue else tilePurple,
                         )
@@ -410,7 +412,7 @@ fun AppearanceScreen(
         SettingsSection(header = stringResource(R.string.nm_appearance_section_bubble)) {
             SettingsRow(
                 title = stringResource(R.string.nm_bubble_color_title),
-                icon = Icons.Outlined.Palette,
+                icon = NmIcons.Palette,
                 onClick = { showBubbleColor = true },
                 showDivider = false,
                 trailing = {
@@ -439,9 +441,9 @@ fun AppearanceScreen(
         ) {
             data class ThemeRow(val label: String, val icon: ImageVector, val tint: Color)
             val themeRows = listOf(
-                ThemeRow(stringResource(R.string.appearance_theme_system), Icons.Outlined.BrightnessAuto, tilePurple),
-                ThemeRow(stringResource(R.string.appearance_theme_light), Icons.Outlined.LightMode, tileOrange),
-                ThemeRow(stringResource(R.string.appearance_theme_dark), Icons.Outlined.DarkMode, tilePurple),
+                ThemeRow(stringResource(R.string.appearance_theme_system), NmIcons.BrightnessAuto, tilePurple),
+                ThemeRow(stringResource(R.string.appearance_theme_light), NmIcons.LightMode, tileOrange),
+                ThemeRow(stringResource(R.string.appearance_theme_dark), NmIcons.DarkMode, tilePurple),
             )
             themeRows.forEachIndexed { idx, row ->
                 SettingsChoiceRow(
@@ -474,10 +476,10 @@ fun AppearanceScreen(
         ) {
             data class LaunchRow(val label: String, val icon: ImageVector, val tint: Color)
             val launchRows = listOf(
-                LaunchRow(stringResource(R.string.appearance_launch_auto), Icons.Outlined.Bolt, tileBlue),
-                LaunchRow(stringResource(R.string.appearance_launch_last), Icons.Outlined.History, tileTeal),
-                LaunchRow(stringResource(R.string.appearance_launch_new), Icons.Outlined.ChatBubbleOutline, tileGreen),
-                LaunchRow(stringResource(R.string.appearance_launch_home), Icons.Outlined.Home, tileBlue),
+                LaunchRow(stringResource(R.string.appearance_launch_auto), NmIcons.Bolt, tileBlue),
+                LaunchRow(stringResource(R.string.appearance_launch_last), NmIcons.History, tileTeal),
+                LaunchRow(stringResource(R.string.appearance_launch_new), NmIcons.ChatBubbleOutline, tileGreen),
+                LaunchRow(stringResource(R.string.appearance_launch_home), NmIcons.Home, tileBlue),
             )
             launchRows.forEachIndexed { idx, row ->
                 SettingsChoiceRow(
@@ -523,13 +525,13 @@ fun AppearanceScreen(
                     leading = {
                         if (idx == 0) {
                             androidx.compose.material3.Icon(
-                                Icons.AutoMirrored.Outlined.KeyboardReturn,
+                                NmIcons.KeyboardReturn,
                                 contentDescription = null,
                                 tint = tilePurple,
                             )
                         } else {
                             androidx.compose.material3.Icon(
-                                Icons.AutoMirrored.Outlined.Send,
+                                NmIcons.Send,
                                 contentDescription = null,
                                 tint = tileGreen,
                             )
@@ -550,7 +552,7 @@ fun AppearanceScreen(
             footer = stringResource(R.string.appearance_keep_awake_footer),
         ) {
             SettingsSwitchRow(
-                icon = Icons.Outlined.ScreenLockPortrait,
+                icon = NmIcons.ScreenLockPortrait,
                 iconColor = tileGreen,
                 title = stringResource(R.string.appearance_keep_awake_title),
                 checked = keepScreenAwake,
@@ -568,7 +570,7 @@ fun AppearanceScreen(
             footer = stringResource(R.string.appearance_tool_preview_footer),
         ) {
             SettingsSwitchRow(
-                icon = Icons.Outlined.Visibility,
+                icon = NmIcons.Visibility,
                 iconColor = tileTeal,
                 title = stringResource(R.string.appearance_tool_preview_title),
                 checked = toolPreview,
@@ -590,7 +592,7 @@ fun AppearanceScreen(
             footer = stringResource(R.string.appearance_auto_expand_thinking_footer),
         ) {
             SettingsSwitchRow(
-                icon = Icons.Outlined.Psychology,
+                icon = NmIcons.Psychology,
                 iconColor = tilePurple,
                 title = stringResource(R.string.appearance_auto_expand_thinking_title),
                 checked = autoExpandThinking,
@@ -610,7 +612,7 @@ fun AppearanceScreen(
             footer = stringResource(R.string.appearance_auto_focus_after_reply_footer),
         ) {
             SettingsSwitchRow(
-                icon = Icons.Outlined.Keyboard,
+                icon = NmIcons.Keyboard,
                 iconColor = tileBlue,
                 title = stringResource(R.string.appearance_auto_focus_after_reply_title),
                 checked = autoFocusAfterReply,
@@ -637,7 +639,7 @@ fun AppearanceScreen(
             footer = stringResource(R.string.appearance_auto_grouping_footer),
         ) {
             SettingsSwitchRow(
-                icon = Icons.Outlined.Folder,
+                icon = NmIcons.Folder,
                 iconColor = tileBlue,
                 title = stringResource(R.string.appearance_auto_grouping),
                 subtitle = stringResource(R.string.appearance_auto_grouping_subtitle),
@@ -656,7 +658,7 @@ fun AppearanceScreen(
             footer = stringResource(R.string.appearance_font_size_footer),
         ) {
             SettingsRow(
-                icon = Icons.Outlined.FormatSize,
+                icon = NmIcons.FormatSize,
                 iconColor = tileOrange,
                 title = stringResource(R.string.appearance_font_scale_title),
                 subtitle = stringResource(R.string.appearance_font_scale_subtitle),
@@ -846,7 +848,7 @@ fun AppearanceScreen(
                                     contentAlignment = Alignment.Center,
                                 ) {
                                     Icon(
-                                        Icons.Filled.CheckCircle,
+                                        NmIcons.CheckCircle,
                                         contentDescription = null,
                                         tint = MaterialTheme.colorScheme.primary,
                                         modifier = Modifier.size(22.dp),

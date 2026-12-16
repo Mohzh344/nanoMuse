@@ -1,5 +1,7 @@
 package com.openminis.app.ui.chat
 
+import io.github.nanomuse.ui.icons.NmIcons
+
 // [T-android-split-chat] User-message rendering extracted verbatim from
 // ChatScreen.kt: UserMessageBubble, UserAttachmentList, FileAttachmentTile,
 // fileIconFor, ImageGalleryDialog. Full import block copied (unused=warnings).
@@ -458,7 +460,7 @@ internal fun UserMessageBubble(
                                 modifier = Modifier.size(44.dp),
                             ) {
                                 Icon(
-                                    imageVector = Icons.Filled.Cancel,
+                                    imageVector = NmIcons.Cancel,
                                     contentDescription = "Withdraw queued message",
                                     tint = Color(0xFFFF3B30),
                                     modifier = Modifier.size(24.dp),
@@ -501,7 +503,7 @@ internal fun UserMessageBubble(
                 DropdownMenuItem(
                     text = { Text(stringResource(R.string.chat_longpress_copy)) },
                     onClick = { showMenu = false; onCopy() },
-                    leadingIcon = { Icon(Icons.Default.ContentCopy, contentDescription = null, modifier = Modifier.size(18.dp)) },
+                    leadingIcon = { Icon(NmIcons.ContentCopy, contentDescription = null, modifier = Modifier.size(18.dp)) },
                 )
                 // T119: while the model is generating, hide every action that
                 // would mutate the in-flight turn. Retry truncates history and
@@ -511,7 +513,7 @@ internal fun UserMessageBubble(
                     DropdownMenuItem(
                         text = { Text(stringResource(R.string.chat_longpress_retry)) },
                         onClick = { showMenu = false; onRetry() },
-                        leadingIcon = { Icon(Icons.Default.Refresh, contentDescription = null, modifier = Modifier.size(18.dp)) },
+                        leadingIcon = { Icon(NmIcons.Refresh, contentDescription = null, modifier = Modifier.size(18.dp)) },
                     )
                 }
                 // T187: Edit replaces the original turn with edited text. Same
@@ -520,7 +522,7 @@ internal fun UserMessageBubble(
                     DropdownMenuItem(
                         text = { Text(stringResource(R.string.chat_longpress_edit)) },
                         onClick = { showMenu = false; onEdit() },
-                        leadingIcon = { Icon(Icons.Default.Edit, contentDescription = null, modifier = Modifier.size(18.dp)) },
+                        leadingIcon = { Icon(NmIcons.Edit, contentDescription = null, modifier = Modifier.size(18.dp)) },
                     )
                 }
                 // [T-android-delete-from-here] Removes this message and every
@@ -540,7 +542,7 @@ internal fun UserMessageBubble(
                         onClick = { showMenu = false; onDeleteFromHere() },
                         leadingIcon = {
                             Icon(
-                                Icons.Default.Delete,
+                                NmIcons.Delete,
                                 contentDescription = null,
                                 tint = MaterialTheme.colorScheme.error,
                                 modifier = Modifier.size(18.dp),
@@ -673,13 +675,13 @@ private fun FileAttachmentTile(
 private fun fileIconFor(fileName: String): androidx.compose.ui.graphics.vector.ImageVector {
     val ext = fileName.substringAfterLast('.', "").lowercase()
     return when (ext) {
-        "pdf" -> Icons.Default.PictureAsPdf
-        "doc", "docx", "pages" -> Icons.AutoMirrored.Filled.Article
-        "txt", "log", "csv", "md", "markdown" -> Icons.AutoMirrored.Filled.Article
-        "mp4", "mov", "avi", "mkv" -> Icons.Default.VideoFile
-        "mp3", "wav", "m4a", "aac" -> Icons.Default.AudioFile
-        "zip", "tar", "gz", "7z" -> Icons.Default.FolderZip
-        else -> Icons.AutoMirrored.Filled.InsertDriveFile
+        "pdf" -> NmIcons.PictureAsPdf
+        "doc", "docx", "pages" -> NmIcons.Article
+        "txt", "log", "csv", "md", "markdown" -> NmIcons.Article
+        "mp4", "mov", "avi", "mkv" -> NmIcons.VideoFile
+        "mp3", "wav", "m4a", "aac" -> NmIcons.AudioFile
+        "zip", "tar", "gz", "7z" -> NmIcons.FolderZip
+        else -> NmIcons.InsertDriveFile
     }
 }
 
@@ -727,7 +729,7 @@ private fun ImageGalleryDialog(
                     .padding(8.dp),
             ) {
                 Icon(
-                    androidx.compose.material.icons.Icons.Default.Close,
+                    androidx.compose.material.icons.NmIcons.Close,
                     contentDescription = "Close",
                     tint = Color.White,
                 )

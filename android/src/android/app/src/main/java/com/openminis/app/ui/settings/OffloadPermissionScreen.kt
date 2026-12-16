@@ -1,5 +1,7 @@
 package com.openminis.app.ui.settings
 
+import io.github.nanomuse.ui.icons.NmIcons
+
 import android.content.Context
 import android.content.Intent
 import android.net.Uri
@@ -128,7 +130,7 @@ fun OffloadPermissionScreen(
         // system-layer status, and (when system-layer is not satisfied) a
         // deeplink back to the OS settings page that fixes it.
         IntegrationSection(
-            iconVector = Icons.Outlined.Accessibility,
+            iconVector = NmIcons.Accessibility,
             iconTint = Color(0xFF34C759),
             sectionHeaderRes = R.string.perm_section_a11y,
             sectionFooterRes = R.string.perm_a11y_section_footer,
@@ -201,7 +203,7 @@ fun OffloadPermissionScreen(
         }
 
         IntegrationSection(
-            iconVector = Icons.Outlined.Shield,
+            iconVector = NmIcons.Shield,
             iconTint = Color(0xFFAF52DE),
             // [T-android-privileged-backend] One section covers both Shizuku
             // and AXManager (they share the same binder slot + protocol);

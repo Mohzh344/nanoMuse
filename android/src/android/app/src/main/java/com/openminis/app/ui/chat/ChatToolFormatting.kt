@@ -1,5 +1,7 @@
 package com.openminis.app.ui.chat
 
+import io.github.nanomuse.ui.icons.NmIcons
+
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.NoteAdd
 import androidx.compose.material.icons.filled.Build
@@ -66,16 +68,16 @@ internal fun toolAccentColor(toolName: String): Color = when (toolName) {
 
 // Helper: tool icon (iOS: distinct SF Symbols per tool type)
 internal fun toolIconFor(toolName: String) = when (toolName) {
-    "shell_execute" -> Icons.Default.Terminal
-    "file_read" -> Icons.Default.Description         // iOS: doc.text
-    "file_write" -> Icons.AutoMirrored.Filled.NoteAdd   // iOS: doc.text.fill (filled variant)
-    "file_edit" -> Icons.Default.EditNote             // iOS: square.and.pencil
-    "browser_use" -> Icons.Default.Language            // iOS: globe
-    "hands_run" -> Icons.Default.Smartphone
-    "read_image" -> Icons.Default.Image                // iOS: photo
-    "memory_write", "memory_get" -> Icons.Default.Psychology // iOS: brain.head.profile
-    "web_search" -> Icons.Default.Search               // iOS: magnifyingglass
-    else -> Icons.Default.Build
+    "shell_execute" -> NmIcons.Terminal
+    "file_read" -> NmIcons.Description         // iOS: doc.text
+    "file_write" -> NmIcons.NoteAdd   // iOS: doc.text.fill (filled variant)
+    "file_edit" -> NmIcons.EditNote             // iOS: square.and.pencil
+    "browser_use" -> NmIcons.Language            // iOS: globe
+    "hands_run" -> NmIcons.Smartphone
+    "read_image" -> NmIcons.Image                // iOS: photo
+    "memory_write", "memory_get" -> NmIcons.Psychology // iOS: brain.head.profile
+    "web_search" -> NmIcons.Search               // iOS: magnifyingglass
+    else -> NmIcons.Build
 }
 
 // Helper: tool display name for "nanoMuse is using X"

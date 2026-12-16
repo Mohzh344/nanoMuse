@@ -1,5 +1,7 @@
 package io.github.nanomuse.community
 
+import io.github.nanomuse.ui.icons.NmIcons
+
 import android.content.Context
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.layout.Arrangement
@@ -300,7 +302,7 @@ fun StarNudgeCard(
     ) {
         Column(Modifier.padding(14.dp)) {
             Row(verticalAlignment = Alignment.Top) {
-                Icon(Icons.Outlined.StarOutline, contentDescription = null, tint = StarAmber, modifier = Modifier.padding(top = 1.dp).size(20.dp))
+                Icon(NmIcons.StarOutline, contentDescription = null, tint = StarAmber, modifier = Modifier.padding(top = 1.dp).size(20.dp))
                 Spacer(Modifier.width(10.dp))
                 Column(Modifier.weight(1f)) {
                     Text(

@@ -1,5 +1,7 @@
 package com.openminis.app.ui.chat.voice
 
+import io.github.nanomuse.ui.icons.NmIcons
+
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.core.LinearEasing
 import androidx.compose.animation.core.RepeatMode
@@ -474,7 +476,7 @@ private fun ExpandedCapsule(
             modifier = Modifier.widthIn(max = 130.dp).clickable(onClick = onModelTap),
         ) {
             Icon(
-                Icons.Default.GraphicEq,
+                NmIcons.GraphicEq,
                 contentDescription = null,
                 tint = MaterialTheme.colorScheme.onSurfaceVariant,
                 modifier = Modifier.size(13.dp),
@@ -493,7 +495,7 @@ private fun ExpandedCapsule(
             // that the chip is a switcher, not a label. UnfoldMore is the
             // Material equivalent (stacked up/down chevrons).
             Icon(
-                Icons.Default.UnfoldMore,
+                NmIcons.UnfoldMore,
                 contentDescription = null,
                 tint = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.6f),
                 modifier = Modifier.size(12.dp),
@@ -535,7 +537,7 @@ private fun ExpandedCapsule(
         Spacer(Modifier.width(10.dp))
         // Close — read-replies fully off (capsule hides).
         Icon(
-            Icons.Default.Close,
+            NmIcons.Close,
             contentDescription = stringResource(R.string.standard_sheet_close),
             tint = MaterialTheme.colorScheme.onSurfaceVariant,
             modifier = Modifier.size(20.dp).clickable(onClick = onClose),
@@ -548,7 +550,7 @@ private fun ExpandedCapsule(
 private fun SpeakerGlyph(muted: Boolean, synthesizing: Boolean, ring: androidx.compose.ui.unit.Dp) {
     Box(contentAlignment = Alignment.Center) {
         Icon(
-            if (muted) Icons.AutoMirrored.Filled.VolumeOff else Icons.AutoMirrored.Filled.VolumeUp,
+            if (muted) NmIcons.VolumeOff else NmIcons.VolumeUp,
             contentDescription = null,
             tint = if (muted) MaterialTheme.colorScheme.onSurfaceVariant
             else MaterialTheme.colorScheme.primary,

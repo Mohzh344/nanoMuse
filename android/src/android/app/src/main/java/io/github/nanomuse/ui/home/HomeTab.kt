@@ -1,5 +1,7 @@
 package io.github.nanomuse.ui.home
 
+import io.github.nanomuse.ui.icons.NmIcons
+
 import androidx.annotation.StringRes
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Category
@@ -24,9 +26,9 @@ enum class HomeTab(
     val icon: ImageVector,
     val selectedIcon: ImageVector,
 ) {
-    CHAT(R.string.nm_tab_chat, Icons.Outlined.ChatBubbleOutline, Icons.Filled.ChatBubble),
-    FEED(R.string.nm_tab_feed, Icons.AutoMirrored.Outlined.Feed, Icons.AutoMirrored.Filled.Feed),
-    IDEAS(R.string.nm_tab_ideas, Icons.Outlined.Lightbulb, Icons.Filled.Lightbulb),
-    GOALS(R.string.nm_tab_goals, Icons.Outlined.CheckBox, Icons.Filled.CheckBox),
-    LIBRARY(R.string.nm_tab_library, Icons.Outlined.Category, Icons.Filled.Category),
+    CHAT(R.string.nm_tab_chat, NmIcons.ChatBubbleOutline, NmIcons.ChatBubble),
+    FEED(R.string.nm_tab_feed, NmIcons.Feed, NmIcons.Feed),
+    IDEAS(R.string.nm_tab_ideas, NmIcons.Lightbulb, NmIcons.Lightbulb),
+    GOALS(R.string.nm_tab_goals, NmIcons.CheckBox, NmIcons.CheckBox),
+    LIBRARY(R.string.nm_tab_library, NmIcons.Category, NmIcons.Category),
 }

@@ -1,5 +1,7 @@
 package io.github.nanomuse.ui.home
 
+import io.github.nanomuse.ui.icons.NmIcons
+
 import android.widget.Toast
 import androidx.activity.compose.BackHandler
 import androidx.compose.animation.AnimatedContent
@@ -661,7 +663,7 @@ private fun TabHeader(
         onNameClick = onNameClick,
         leading = {
             MuseRoundButton(
-                icon = Icons.Filled.Menu,
+                icon = NmIcons.Menu,
                 contentDescription = stringResource(R.string.nm_open_drawer),
                 onClick = onOpenDrawer,
             )
@@ -669,14 +671,14 @@ private fun TabHeader(
         trailing = {
             if (tab == HomeTab.FEED) {
                 MuseRoundButton(
-                    icon = Icons.Outlined.Tune,
+                    icon = NmIcons.Tune,
                     contentDescription = stringResource(R.string.nm_feed_settings_title),
                     onClick = { FeedUi.settingsOpen.value = true },
                 )
             } else Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 Box {
                 MuseRoundButton(
-                    icon = Icons.Filled.MoreHoriz,
+                    icon = NmIcons.MoreHoriz,
                     contentDescription = stringResource(R.string.nm_more),
                     onClick = { menu = true },
                 )

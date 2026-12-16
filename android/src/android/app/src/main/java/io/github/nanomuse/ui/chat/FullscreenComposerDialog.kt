@@ -1,5 +1,7 @@
 package io.github.nanomuse.ui.chat
 
+import io.github.nanomuse.ui.icons.NmIcons
+
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -93,7 +95,7 @@ fun FullscreenComposerDialog(
                 ) {
                     IconButton(onClick = onCollapse) {
                         Icon(
-                            Icons.Filled.CloseFullscreen,
+                            NmIcons.CloseFullscreen,
                             contentDescription = stringResource(R.string.nm_composer_collapse),
                             tint = ChatColors.primaryText,
                             modifier = Modifier.size(20.dp),
@@ -130,7 +132,7 @@ fun FullscreenComposerDialog(
                         contentAlignment = Alignment.Center,
                     ) {
                         Icon(
-                            Icons.Filled.ArrowUpward,
+                            NmIcons.ArrowUpward,
                             contentDescription = stringResource(
                                 if (isStreaming) R.string.nm_composer_enqueue else R.string.nm_composer_send,
                             ),

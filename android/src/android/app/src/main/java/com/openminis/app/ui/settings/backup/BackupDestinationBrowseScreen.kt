@@ -1,5 +1,7 @@
 package com.openminis.app.ui.settings.backup
 
+import io.github.nanomuse.ui.icons.NmIcons
+
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -179,7 +181,7 @@ private fun PackageRow(
             }
             IconButton(onClick = onDelete) {
                 Icon(
-                    Icons.Outlined.Delete,
+                    NmIcons.Delete,
                     contentDescription = stringResource(R.string.backup_dest_delete_confirm),
                     tint = MaterialTheme.colorScheme.error,
                     modifier = Modifier.size(20.dp),
