@@ -17,8 +17,16 @@ def adb(*args, data=None):
 
 
 def hierarchy():
-    adb("shell", "uiautomator", "dump", DUMP)
-    return adb("exec-out", "cat", DUMP)
+    # uiautomator returns "null root node" while the window is still coming up after a
+    # cold start; retry rather than parsing an empty file.
+    last = b""
+    for _ in range(8):
+        adb("shell", "uiautomator", "dump", DUMP)
+        last = adb("exec-out", "cat", DUMP)
+        if last.strip().startswith(b"<"):
+            return last
+        time.sleep(2)
+    raise RuntimeError("uiautomator never returned a hierarchy: " + last[:300].decode(errors="replace"))
 
 
 def center_of(node):
