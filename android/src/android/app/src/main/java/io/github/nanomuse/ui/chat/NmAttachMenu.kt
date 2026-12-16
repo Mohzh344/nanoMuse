@@ -1,5 +1,6 @@
 package io.github.nanomuse.ui.chat
 
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -50,7 +51,15 @@ fun NmAttachMenu(
     items: List<NmAttachItem>,
 ) {
     if (!expanded) return
-    val maxWidth = minOf(280, LocalConfiguration.current.screenWidthDp - 32).dp
+    // Muse opens this from the plus button: a quick scale and fade, no spring.
+    var shown by androidx.compose.runtime.remember { androidx.compose.runtime.mutableStateOf(false) }
+    androidx.compose.runtime.LaunchedEffect(Unit) { shown = true }
+    val progress by androidx.compose.animation.core.animateFloatAsState(
+        targetValue = if (shown) 1f else 0f,
+        animationSpec = androidx.compose.animation.core.tween(120, easing = androidx.compose.animation.core.FastOutSlowInEasing),
+        label = "nm-attach-menu",
+    )
+    val maxWidth = minOf(232, LocalConfiguration.current.screenWidthDp - 40).dp
     Popup(
         alignment = Alignment.BottomStart,
         onDismissRequest = onDismiss,
@@ -58,13 +67,20 @@ fun NmAttachMenu(
     ) {
         Column(
             modifier = Modifier
+                .graphicsLayer {
+                    alpha = progress
+                    val sc = 0.9f + 0.1f * progress
+                    scaleX = sc
+                    scaleY = sc
+                    transformOrigin = androidx.compose.ui.graphics.TransformOrigin(0f, 1f)
+                }
                 .padding(start = 12.dp, bottom = 8.dp)
-                .widthIn(min = 220.dp, max = maxWidth)
-                .shadow(16.dp, RoundedCornerShape(24.dp), clip = false)
-                .clip(RoundedCornerShape(24.dp))
+                .widthIn(min = 188.dp, max = maxWidth)
+                .shadow(18.dp, RoundedCornerShape(22.dp), clip = false)
+                .clip(RoundedCornerShape(22.dp))
                 .background(MuseTones.surface)
-                .border(0.75.dp, MuseTones.hairline, RoundedCornerShape(24.dp))
-                .padding(vertical = 8.dp),
+                .border(0.75.dp, MuseTones.hairline, RoundedCornerShape(22.dp))
+                .padding(vertical = 6.dp),
             verticalArrangement = Arrangement.spacedBy(2.dp),
         ) {
             items.forEach { item ->
@@ -75,21 +91,21 @@ fun NmAttachMenu(
                             onDismiss()
                             item.onClick()
                         }
-                        .padding(horizontal = 18.dp, vertical = 14.dp),
+                        .padding(horizontal = 16.dp, vertical = 11.dp),
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
                     Icon(
                         imageVector = item.icon,
                         contentDescription = null,
                         tint = MaterialTheme.colorScheme.onSurface,
-                        modifier = Modifier.size(20.dp),
+                        modifier = Modifier.size(18.dp),
                     )
-                    Spacer(Modifier.width(14.dp))
+                    Spacer(Modifier.width(12.dp))
                     Text(
                         text = item.label,
                         fontFamily = NmType.forText(item.label),
-                        fontSize = 17.sp,
-                        lineHeight = 22.sp,
+                        fontSize = 15.5.sp,
+                        lineHeight = 20.sp,
                         color = MaterialTheme.colorScheme.onSurface,
                     )
                 }

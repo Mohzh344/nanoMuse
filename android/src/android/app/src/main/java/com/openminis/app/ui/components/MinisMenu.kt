@@ -63,7 +63,7 @@ fun MinisMenu(
     // Launcher shortcut popup's plumper corner language the user asked us to
     // mirror (the launcher itself sits near 28dp, but that reads bloated on a
     // dense 8-item list menu).
-    shape: Shape = RoundedCornerShape(20.dp),
+    shape: Shape = RoundedCornerShape(24.dp),
     // [T-android-popup-dark-bg] In dark mode bare `surface` is nearly the same
     // as the chat/list background, so these popups (session-row long-press menu,
     // top-bar tools menu, message-bubble menu) read as near-invisible light
@@ -73,7 +73,9 @@ fun MinisMenu(
     // visibility). The dark-mode `border` below adds the extra edge definition.
     // nanoMuse: pure canvas like the drawer and chat, black in dark and white in
     // light. The hairline border carries the definition.
-    containerColor: Color = ChatColors.background,
+    // nanoMuse: a soft Muse surface card, not the page colour — the three-dots
+    // conversation menu and its siblings now read like the rest of the app.
+    containerColor: Color = io.github.nanomuse.ui.home.MuseTones.surface,
     tonalElevation: Dp = 3.dp,
     // [T-android-menu-launcher-shadow] Analyzed against the Pixel Launcher
     // long-press popup (screenshot sample): its shadow is a WIDE, very
