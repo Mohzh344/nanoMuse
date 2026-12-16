@@ -202,7 +202,7 @@ fun MuseDisc(
                 modifier = Modifier
                     .matchParentSize()
                     .offset(y = 5.dp)
-                    .blur(9.dp)
+                    .blur(9.dp, edgeTreatment = androidx.compose.ui.draw.BlurredEdgeTreatment.Unbounded)
                     .background(Color.Black.copy(alpha = 0.62f), CircleShape),
             )
         } else {
