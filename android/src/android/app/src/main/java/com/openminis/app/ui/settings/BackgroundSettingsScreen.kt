@@ -87,7 +87,7 @@ fun BackgroundSettingsScreen(onBack: () -> Unit) {
     // Application instance — keeps AppNavigation parameters unchanged
     // (no plumbing churn through the nav graph). MinisApp.onCreate is
     // guaranteed to have run before any composable composes.
-    val app = context.applicationContext as MinisApp
+    val app = context.applicationContext as? MinisApp ?: return
     val backgroundRepo = app.backgroundSettingsRepository
     val taskNotificationsEnabled by backgroundRepo.taskNotificationsEnabled.collectAsState()
     val backgroundOverlayEnabled by backgroundRepo.backgroundOverlayEnabled.collectAsState()
@@ -249,11 +249,6 @@ fun BackgroundSettingsScreen(onBack: () -> Unit) {
                 icon = Icons.Outlined.BatteryFull,
                 iconColor = if (ignoringOptimizations) Color(0xFF34C759) else Color(0xFFFF9500),
                 title = stringResource(R.string.battery_opt_row_title),
-                subtitle = if (ignoringOptimizations) {
-                    stringResource(R.string.battery_opt_already_exempt)
-                } else {
-                    stringResource(R.string.battery_opt_request_subtitle)
-                },
                 onClick = {
                     if (!ignoringOptimizations && activity != null) {
                         PowerOptimizationManager.requestBatteryOptimizationExemption(activity)
@@ -269,10 +264,6 @@ fun BackgroundSettingsScreen(onBack: () -> Unit) {
                     icon = Icons.Outlined.PhoneAndroid,
                     iconColor = Color(0xFFFF9500),
                     title = stringResource(R.string.rom_autostart_row_title),
-                    subtitle = stringResource(
-                        R.string.rom_autostart_row_subtitle,
-                        vendor.displayName,
-                    ),
                     onClick = {
                         if (activity != null) {
                             val ok = PowerOptimizationManager.openOemAutostartSettings(activity)
@@ -302,12 +293,8 @@ private fun BgSectionTitle(text: String) {
 
 @Composable
 private fun BgFooter(text: String) {
-    Text(
-        text = text,
-        fontSize = 12.sp,
-        color = MaterialTheme.colorScheme.onSurfaceVariant,
-        modifier = Modifier.padding(start = 4.dp, end = 4.dp, top = 6.dp),
-    )
+    // nanoMuse: a row is its label plus its state — no explanatory paragraph under it.
+    @Suppress("UNUSED_EXPRESSION") text
 }
 
 @Composable

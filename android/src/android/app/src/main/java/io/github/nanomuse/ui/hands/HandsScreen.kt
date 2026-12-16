@@ -94,13 +94,6 @@ fun HandsScreen(
     val visionEntries = remember(config) { Hands.visionEntries(context) }
 
     SettingsScaffold(title = stringResource(R.string.nm_hands_title), onBack = onBack) {
-        Text(
-            text = stringResource(R.string.nm_hands_intro),
-            fontSize = 14.sp,
-            lineHeight = 20.sp,
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
-            modifier = Modifier.padding(horizontal = 16.dp).padding(top = 12.dp),
-        )
 
         SettingsSection(footer = stringResource(R.string.nm_hands_switch_footer)) {
             SettingsSwitchRow(
@@ -120,9 +113,6 @@ fun HandsScreen(
             val supportsBackground = readiness.backgroundAndroidOk && readiness.secondaryDisplays
             SettingsSwitchRow(
                 title = stringResource(R.string.nm_hands_background_screen),
-                subtitle = stringResource(
-                    if (supportsBackground) R.string.nm_hands_background_detail else R.string.nm_hands_background_unsupported,
-                ),
                 checked = readiness.backgroundScreen,
                 enabled = !active && (supportsBackground || readiness.backgroundScreen),
                 onCheckedChange = {
@@ -171,7 +161,6 @@ fun HandsScreen(
                     val selected = overlayMode == mode
                     SettingsRow(
                         title = stringResource(titleRes),
-                        subtitle = stringResource(subRes),
                         onClick = if (active) null else ({
                             Hands.setBackgroundOverlayMode(context, mode)
                             tick++

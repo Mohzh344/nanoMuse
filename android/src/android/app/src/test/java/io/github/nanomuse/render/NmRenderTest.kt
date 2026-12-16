@@ -128,6 +128,26 @@ class NmRenderTest {
     }
 
     @Composable
+    private fun ComputersPage() {
+        io.github.nanomuse.ui.reach.ComputersScreen(onBack = {})
+    }
+
+    @Composable
+    private fun BackgroundPage() {
+        com.openminis.app.ui.settings.BackgroundSettingsScreen(onBack = {})
+    }
+
+    @Composable
+    private fun CodingPage() {
+        io.github.nanomuse.ui.coding.CodingScreen(onBack = {}, onOpenDevices = {})
+    }
+
+    @Composable
+    private fun HandsPage() {
+        io.github.nanomuse.ui.hands.HandsScreen(onBack = {}, onOpenProviders = {}, onOpenShizuku = {})
+    }
+
+    @Composable
     private fun SettingsRows(strings: android.content.Context) {
         Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(12.dp)) {
             MuseSectionLabel(strings.getString(R.string.nm_appearance_section_bubble))
@@ -313,6 +333,30 @@ class NmRenderTest {
 
     @Test
     fun settingsArabic() = shot("settings-ar", "ar", rtl = true) { SettingsPage(localized("ar")) }
+
+    @Test
+    fun computersEnglish() = shot("computers-en", "en", rtl = false) { ComputersPage() }
+
+    @Test
+    fun computersArabic() = shot("computers-ar", "ar", rtl = true) { ComputersPage() }
+
+    @Test
+    fun backgroundEnglish() = shot("background-en", "en", rtl = false) { BackgroundPage() }
+
+    @Test
+    fun backgroundArabic() = shot("background-ar", "ar", rtl = true) { BackgroundPage() }
+
+    @Test
+    fun codingEnglish() = shot("coding-en", "en", rtl = false) { CodingPage() }
+
+    @Test
+    fun codingArabic() = shot("coding-ar", "ar", rtl = true) { CodingPage() }
+
+    @Test
+    fun handsEnglish() = shot("hands-en", "en", rtl = false) { HandsPage() }
+
+    @Test
+    fun handsArabic() = shot("hands-ar", "ar", rtl = true) { HandsPage() }
 
     @Test
     fun settingsRowsEnglish() = shot("settings-rows-en", "en", rtl = false) { SettingsRows(localized("en")) }

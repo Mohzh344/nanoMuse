@@ -184,12 +184,6 @@ fun CodingScreen(onBack: () -> Unit, onOpenDevices: () -> Unit) {
                         Icon(Icons.Outlined.Terminal, contentDescription = null, tint = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.size(28.dp))
                         Spacer(Modifier.height(10.dp))
                         Text(stringResource(R.string.nm_coding_title), style = MaterialTheme.typography.titleMedium)
-                        Text(
-                            text = stringResource(R.string.nm_coding_intro),
-                            style = MaterialTheme.typography.bodySmall,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant,
-                            modifier = Modifier.padding(top = 6.dp),
-                        )
                         Spacer(Modifier.height(10.dp))
                         Text(
                             text = stringResource(if (connected) R.string.nm_coding_no_computer else R.string.nm_devices_off),
@@ -297,12 +291,6 @@ fun CodingScreen(onBack: () -> Unit, onOpenDevices: () -> Unit) {
                     }
                 }
                 MuseGap()
-                Text(
-                    text = stringResource(R.string.nm_coding_intro),
-                    style = MaterialTheme.typography.bodySmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    modifier = Modifier.padding(horizontal = 32.dp),
-                )
             }
             Spacer(Modifier.height(24.dp))
         }

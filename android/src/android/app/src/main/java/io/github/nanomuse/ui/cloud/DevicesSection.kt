@@ -95,12 +95,6 @@ fun DevicesSection(
 
     MuseSectionLabel(stringResource(R.string.nm_devices_title))
     MuseCard {
-        Text(
-            text = stringResource(R.string.nm_devices_intro),
-            style = MaterialTheme.typography.bodySmall,
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
-            modifier = Modifier.padding(16.dp),
-        )
         MuseRowDivider(inset = 16.dp)
         MuseRow(
             title = stringResource(R.string.nm_devices_join),

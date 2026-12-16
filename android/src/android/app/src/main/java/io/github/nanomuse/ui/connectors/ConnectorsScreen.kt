@@ -169,7 +169,6 @@ fun ConnectorsScreen(onBack: () -> Unit, onOpenMcp: () -> Unit) {
                     }
                 }
             }
-            MuseCaption(stringResource(R.string.nm_connectors_intro), Modifier.padding(top = 4.dp))
             val connected = connectors.count { Connectors.state(context, it, servers) == Connectors.State.Connected }
             if (connected > 0) {
                 MuseCard {

@@ -98,13 +98,6 @@ fun ModelsScreen(
     }
 
     SettingsScaffold(title = stringResource(R.string.nm_models_title), onBack = onBack) {
-        Text(
-            text = stringResource(R.string.nm_models_intro),
-            fontSize = 14.sp,
-            lineHeight = 20.sp,
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
-            modifier = Modifier.padding(horizontal = 16.dp).padding(top = 12.dp),
-        )
         // Signed in: the one switch for the Cloud as a model source. It is upstream's
         // `isEnabled` on the Cloud provider instance, so the automatic order, the pickers, the
         // hands and the side calls all read the same flag; the sign-in stays (sync, the hub).

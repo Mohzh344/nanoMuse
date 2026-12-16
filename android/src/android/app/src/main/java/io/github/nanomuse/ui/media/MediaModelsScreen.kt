@@ -121,13 +121,6 @@ fun MediaModelsScreen(
     val face by AvatarStore.current.collectAsState()
 
     SettingsScaffold(title = stringResource(R.string.nm_media_title), onBack = onBack) {
-        Text(
-            text = stringResource(R.string.nm_media_intro),
-            fontSize = 14.sp,
-            lineHeight = 20.sp,
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
-            modifier = Modifier.padding(horizontal = 16.dp).padding(top = 12.dp),
-        )
 
         // ── chat ──
         SettingsSection(header = stringResource(R.string.nm_media_section_chat), footer = stringResource(R.string.nm_media_chat_footer)) {
