@@ -321,6 +321,16 @@ private fun BulletListView(
 ) {
     Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
         for (item in block.items) {
+            // nanoMuse: a list item's marker belongs to the item's own direction.
+            // An Arabic bullet in an English UI keeps its bullet on the right and
+            // its text right-aligned, instead of a lone "•" stranded at the far
+            // left of the bubble.
+            val itemRtl = com.openminis.app.ui.theme.NmFonts.hasArabic(item.content)
+            androidx.compose.runtime.CompositionLocalProvider(
+                androidx.compose.ui.platform.LocalLayoutDirection provides
+                    if (itemRtl) androidx.compose.ui.unit.LayoutDirection.Rtl
+                    else androidx.compose.ui.platform.LocalLayoutDirection.current,
+            ) {
             Row(modifier = Modifier.fillMaxWidth()) {
                 if (item.checked != null) {
                     // Task list item
@@ -348,6 +358,7 @@ private fun BulletListView(
                     modifier = Modifier.weight(1f),
                 )
             }
+            }
         }
     }
 }
@@ -362,6 +373,13 @@ private fun NumberedListView(
 ) {
     Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
         for ((index, item) in block.items.withIndex()) {
+            // Same rule as the bullet list: the number follows the item's script.
+            val itemRtl = com.openminis.app.ui.theme.NmFonts.hasArabic(item.content)
+            androidx.compose.runtime.CompositionLocalProvider(
+                androidx.compose.ui.platform.LocalLayoutDirection provides
+                    if (itemRtl) androidx.compose.ui.unit.LayoutDirection.Rtl
+                    else androidx.compose.ui.platform.LocalLayoutDirection.current,
+            ) {
             Row(modifier = Modifier.fillMaxWidth()) {
                 Text(
                     text = "${block.startNumber + index}.",
@@ -375,6 +393,7 @@ private fun NumberedListView(
                     style = baseStyle,
                     modifier = Modifier.weight(1f),
                 )
+            }
             }
         }
     }
