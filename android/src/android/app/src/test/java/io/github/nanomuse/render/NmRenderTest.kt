@@ -67,7 +67,11 @@ class NmRenderTest {
     @get:Rule
     val compose = createComposeRule()
 
-    private val outDir = File("build/reports/render").apply { mkdirs() }
+    // Absolute on purpose: a relative File resolves through
+    // System.getProperty("user.dir"), and inside the Robolectric sandbox that
+    // property can be absent, which surfaces as a bare NullPointerException in
+    // java.io.File before any pixel is drawn.
+    private val outDir = File(System.getenv("NM_RENDER_OUT") ?: "/tmp/nm-render").apply { mkdirs() }
 
     private fun localized(language: String) =
         RuntimeEnvironment.getApplication().let { base ->
