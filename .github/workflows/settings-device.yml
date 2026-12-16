@@ -37,10 +37,20 @@ jobs:
       - name: Launch app and capture the live settings route
         run: |
           sudo chmod a+rw /dev/kvm
-          echo no | avdmanager create avd -n visual -k 'system-images;android-35;google_apis;x86_64' --force
+          export ANDROID_USER_HOME="$RUNNER_TEMP/settings-android"
+          export ANDROID_EMULATOR_HOME="$ANDROID_USER_HOME"
+          export ANDROID_AVD_HOME="$ANDROID_USER_HOME/avd"
+          mkdir -p "$ANDROID_AVD_HOME"
+          printf 'no\n' | avdmanager create avd -n visual -k 'system-images;android-35;google_apis;x86_64' -p "$ANDROID_AVD_HOME/visual.avd" --force
+          ls -la "$ANDROID_AVD_HOME"
+          test -f "$ANDROID_AVD_HOME/visual.avd/config.ini"
+          if [[ ! -f "$ANDROID_AVD_HOME/visual.ini" ]]; then
+            printf 'avd.ini.encoding=UTF-8\npath=%s\n' "$ANDROID_AVD_HOME/visual.avd" > "$ANDROID_AVD_HOME/visual.ini"
+          fi
           EMULATOR="$ANDROID_HOME/emulator/emulator"
           test -x "$EMULATOR"
           "$EMULATOR" -accel-check
+          "$EMULATOR" -list-avds | grep -x visual
           adb start-server
           "$EMULATOR" -avd visual -no-window -no-audio -no-snapshot -gpu swiftshader_indirect -no-boot-anim > /tmp/settings-emulator.log 2>&1 &
           export EMULATOR_PID=$!
