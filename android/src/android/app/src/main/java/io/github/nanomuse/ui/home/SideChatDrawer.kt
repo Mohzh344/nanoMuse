@@ -616,6 +616,9 @@ fun NmDrawerRow(
                 fontFamily = io.github.nanomuse.ui.muse.NmType.forText(value),
                 fontSize = 14.sp,
                 color = muted,
+                maxLines = 1,
+                softWrap = false,
+                modifier = Modifier.padding(start = 12.dp),
             )
         }
     }

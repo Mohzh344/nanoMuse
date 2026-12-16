@@ -92,11 +92,13 @@ class NmRenderTest {
             base.createConfigurationContext(config)
         }
 
-    private fun shot(name: String, rtl: Boolean, content: @Composable () -> Unit) {
+    private fun shot(name: String, lang: String, rtl: Boolean, content: @Composable () -> Unit) {
+        val localizedContext = localized(lang)
         compose.setContent {
             MinisTheme(darkTheme = true) {
                 CompositionLocalProvider(
                     LocalLayoutDirection provides if (rtl) LayoutDirection.Rtl else LayoutDirection.Ltr,
+                    androidx.compose.ui.platform.LocalContext provides localizedContext,
                 ) {
                     Box(Modifier.fillMaxSize().background(MuseTones.canvas)) { content() }
                 }
@@ -283,32 +285,32 @@ class NmRenderTest {
     }
 
     @Test
-    fun drawerEnglish() = shot("drawer-en", rtl = false) { DrawerPage(localized("en")) }
+    fun drawerEnglish() = shot("drawer-en", "en", rtl = false) { DrawerPage(localized("en")) }
 
     @Test
-    fun drawerArabic() = shot("drawer-ar", rtl = true) { DrawerPage(localized("ar")) }
+    fun drawerArabic() = shot("drawer-ar", "ar", rtl = true) { DrawerPage(localized("ar")) }
 
     @Test
-    fun menuEnglish() = shot("menu-en", rtl = false) { MenuCard(localized("en")) }
+    fun menuEnglish() = shot("menu-en", "en", rtl = false) { MenuCard(localized("en")) }
 
     @Test
-    fun menuArabic() = shot("menu-ar", rtl = true) { MenuCard(localized("ar")) }
+    fun menuArabic() = shot("menu-ar", "ar", rtl = true) { MenuCard(localized("ar")) }
 
     @Test
-    fun connectorsEnglish() = shot("connectors-en", rtl = false) { ConnectorList(localized("en")) }
+    fun connectorsEnglish() = shot("connectors-en", "en", rtl = false) { ConnectorList(localized("en")) }
 
     @Test
-    fun connectorsArabic() = shot("connectors-ar", rtl = true) { ConnectorList(localized("ar")) }
+    fun connectorsArabic() = shot("connectors-ar", "ar", rtl = true) { ConnectorList(localized("ar")) }
 
     @Test
-    fun settingsEnglish() = shot("settings-en", rtl = false) { SettingsPage(localized("en")) }
+    fun settingsEnglish() = shot("settings-en", "en", rtl = false) { SettingsPage(localized("en")) }
 
     @Test
-    fun settingsArabic() = shot("settings-ar", rtl = true) { SettingsPage(localized("ar")) }
+    fun settingsArabic() = shot("settings-ar", "ar", rtl = true) { SettingsPage(localized("ar")) }
 
     @Test
-    fun chatMixedEnglishUi() = shot("chat-mixed-ltr", rtl = false) { ChatBubbles() }
+    fun chatMixedEnglishUi() = shot("chat-mixed-ltr", "en", rtl = false) { ChatBubbles() }
 
     @Test
-    fun chatMixedArabicUi() = shot("chat-mixed-rtl", rtl = true) { ChatBubbles() }
+    fun chatMixedArabicUi() = shot("chat-mixed-rtl", "ar", rtl = true) { ChatBubbles() }
 }
