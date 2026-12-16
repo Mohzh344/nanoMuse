@@ -340,8 +340,27 @@ internal fun ConnectorRow(connector: Connector, state: Connectors.State, onClick
  */
 @Composable
 private fun LetterMark(connector: Connector, size: androidx.compose.ui.unit.Dp) {
-    val tint = remember(connector.color) { runCatching { Color(android.graphics.Color.parseColor(connector.color)) }.getOrDefault(Color(0xFF6B6B6B)) }
-    val ink = if (tint.luminance() > 0.55f) Color(0xFF0A0A0A) else Color.White
+    val brand = remember(connector.color) { runCatching { Color(android.graphics.Color.parseColor(connector.color)) }.getOrDefault(Color(0xFF6B6B6B)) }
+    // nanoMuse: the mark has to read on the tile. White on a mid-orange (HubSpot)
+    // or a lime is not enough contrast, so a light brand tile is deepened until
+    // white ink clears the bar; a dark one keeps white ink as-is.
+    fun contrast(a: Color, b: Color): Float {
+        fun lin(c: Float): Float = if (c <= 0.03928f) c / 12.92f else Math.pow(((c + 0.055) / 1.055).toDouble(), 2.4).toFloat()
+        val la = 0.2126f * lin(a.red) + 0.7152f * lin(a.green) + 0.0722f * lin(a.blue)
+        val lb = 0.2126f * lin(b.red) + 0.7152f * lin(b.green) + 0.0722f * lin(b.blue)
+        val hi = maxOf(la, lb); val lo = minOf(la, lb)
+        return (hi + 0.05f) / (lo + 0.05f)
+    }
+    var tint = brand
+    var ink = Color.White
+    if (contrast(Color.White, brand) < 3.2f) {
+        // deepen the tile toward its own hue until the white mark reads
+        var k = 0.82f
+        while (k > 0.3f && contrast(Color.White, Color(brand.red * k, brand.green * k, brand.blue * k, 1f)) < 3.2f) k -= 0.08f
+        tint = Color(brand.red * k, brand.green * k, brand.blue * k, 1f)
+        ink = Color.White
+    }
+    if (contrast(ink, tint) < 3.2f) ink = Color(0xFF0A0A0A)
     val mark = ConnectorIcons.forId(connector.id)
     Box(
         modifier = Modifier.size(size).clip(RoundedCornerShape(size / 3.4f)).background(tint),
@@ -352,7 +371,7 @@ private fun LetterMark(connector: Connector, size: androidx.compose.ui.unit.Dp) 
                 painter = androidx.compose.ui.res.painterResource(mark),
                 contentDescription = null,
                 tint = ink,
-                modifier = Modifier.size(size * 0.58f),
+                modifier = Modifier.size(size * 0.62f),
             )
         } else {
             Text(
