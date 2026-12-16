@@ -42,6 +42,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.window.Popup
 import androidx.compose.ui.window.PopupProperties
 import com.openminis.app.R
@@ -82,6 +83,27 @@ fun NmMessageActions(
 ) {
     if (!expanded) return
     val context = LocalContext.current
+    // Muse opens and closes this card from the bubble edge: a quick scale and
+    // fade, no spring. Closing waits for the fade so the popup is not torn away.
+    var shown by remember { mutableStateOf(false) }
+    var closing by remember { mutableStateOf(false) }
+    LaunchedEffect(Unit) { shown = true }
+    LaunchedEffect(closing) {
+        if (closing) {
+            kotlinx.coroutines.delay(110)
+            onDismiss()
+        }
+    }
+    val progress by androidx.compose.animation.core.animateFloatAsState(
+        targetValue = if (shown && !closing) 1f else 0f,
+        animationSpec = androidx.compose.animation.core.tween(
+            durationMillis = 140,
+            easing = androidx.compose.animation.core.FastOutSlowInEasing,
+        ),
+        label = "nm-message-menu",
+    )
+    val close: () -> Unit = { closing = true }
+    val rtl = androidx.compose.ui.platform.LocalLayoutDirection.current == androidx.compose.ui.unit.LayoutDirection.Rtl
     val provider = remember(pressPoint) {
         object : androidx.compose.ui.window.PopupPositionProvider {
             override fun calculatePosition(
@@ -110,13 +132,22 @@ fun NmMessageActions(
     }
     Popup(
         popupPositionProvider = provider,
-        onDismissRequest = onDismiss,
+        onDismissRequest = close,
         properties = PopupProperties(focusable = true),
     ) {
+        androidx.compose.foundation.layout.Box(
+            modifier = Modifier.graphicsLayer {
+                alpha = progress
+                val s = 0.94f + 0.06f * progress
+                scaleX = s
+                scaleY = s
+                transformOrigin = androidx.compose.ui.graphics.TransformOrigin(if (rtl) 1f else 0f, 1f)
+            },
+        ) {
         NmMessageActionsCard(
             messageId = messageId,
             text = text,
-            onDismiss = onDismiss,
+            onDismiss = close,
             onReply = onReply,
             onSelect = onSelect,
             onShare = {
@@ -132,9 +163,10 @@ fun NmMessageActions(
             onCopy = {
                 val cm = context.getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager
                 cm.setPrimaryClip(ClipData.newPlainText("message", text))
-                onDismiss()
+                close()
             },
         )
+        }
     }
 }
 
@@ -174,7 +206,14 @@ fun NmMessageActionsCard(
                         modifier = Modifier
                             .size(40.dp)
                             .clip(CircleShape)
-                            .background(if (chosen == emoji) MuseTones.fill else Color.Transparent)
+                            // Muse's pick is a quiet wash behind the glyph, not a filled disc.
+                            .background(
+                                if (chosen == emoji) {
+                                    MaterialTheme.colorScheme.onSurface.copy(alpha = 0.10f)
+                                } else {
+                                    Color.Transparent
+                                },
+                            )
                             .clickable {
                                 NmReactions.toggle(context, messageId, emoji)
                                 tick++

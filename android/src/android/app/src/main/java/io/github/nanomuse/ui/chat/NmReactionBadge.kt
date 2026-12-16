@@ -1,6 +1,7 @@
 package io.github.nanomuse.ui.chat
 
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.padding
@@ -13,6 +14,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.foundation.layout.offset
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -31,11 +33,16 @@ import io.github.nanomuse.ui.home.MuseTones
 fun NmReactionBadge(messageId: String, refresh: Int = 0) {
     val context = LocalContext.current
     val emoji = remember(messageId, refresh) { NmReactions.of(context, messageId) } ?: return
+    // nanoMuse: Muse's reaction chip — a small capsule that sits on the bubble's
+    // bottom edge rather than under it, on the card tone so it reads as a badge
+    // and not as a glyph floating on the page.
     Row(
         modifier = Modifier
-            .padding(top = 4.dp)
+            .offset(y = (-10).dp)
+            .padding(start = 12.dp)
             .clip(RoundedCornerShape(999.dp))
-            .background(MuseTones.surface)
+            .background(MuseTones.disc)
+            .border(0.75.dp, MuseTones.hairline, RoundedCornerShape(999.dp))
             .padding(horizontal = 8.dp, vertical = 3.dp),
         horizontalArrangement = Arrangement.Center,
     ) {

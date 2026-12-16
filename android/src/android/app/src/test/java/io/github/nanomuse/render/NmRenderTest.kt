@@ -128,6 +128,29 @@ class NmRenderTest {
     }
 
     @Composable
+    private fun ReactedBubbles() {
+        Column(Modifier.fillMaxWidth().padding(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.Start) {
+                Column {
+                    Box(
+                        Modifier
+                            .widthIn(max = 320.dp)
+                            .background(ChatColors.assistantBubble, androidx.compose.foundation.shape.RoundedCornerShape(22.dp))
+                            .padding(horizontal = 16.dp, vertical = 12.dp),
+                    ) {
+                        Text(
+                            text = "That's the one, 2 files left",
+                            style = MaterialTheme.typography.bodyMedium,
+                            color = ChatColors.primaryText,
+                        )
+                    }
+                    io.github.nanomuse.ui.chat.NmReactionBadge("render-reacted")
+                }
+            }
+        }
+    }
+
+    @Composable
     private fun ComputersPage() {
         io.github.nanomuse.ui.reach.ComputersScreen(onBack = {})
     }
@@ -333,6 +356,18 @@ class NmRenderTest {
 
     @Test
     fun settingsArabic() = shot("settings-ar", "ar", rtl = true) { SettingsPage(localized("ar")) }
+
+    @Test
+    fun reactedEnglish() {
+        io.github.nanomuse.ui.chat.NmReactions.toggle(localized("en"), "render-reacted", "\u2764\uFE0F")
+        shot("reacted-en", "en", rtl = false) { ReactedBubbles() }
+    }
+
+    @Test
+    fun reactedArabic() {
+        io.github.nanomuse.ui.chat.NmReactions.toggle(localized("ar"), "render-reacted", "\u2764\uFE0F")
+        shot("reacted-ar", "ar", rtl = true) { ReactedBubbles() }
+    }
 
     @Test
     fun computersEnglish() = shot("computers-en", "en", rtl = false) { ComputersPage() }
