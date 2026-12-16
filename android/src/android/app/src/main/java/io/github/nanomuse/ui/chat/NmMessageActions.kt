@@ -82,10 +82,6 @@ fun NmMessageActions(
 ) {
     if (!expanded) return
     val context = LocalContext.current
-    var moreEmoji by remember { mutableStateOf(false) }
-    var tick by remember { mutableStateOf(0) }
-    val chosen = remember(messageId, tick) { NmReactions.of(context, messageId) }
-
     val provider = remember(pressPoint) {
         object : androidx.compose.ui.window.PopupPositionProvider {
             override fun calculatePosition(
@@ -117,6 +113,50 @@ fun NmMessageActions(
         onDismissRequest = onDismiss,
         properties = PopupProperties(focusable = true),
     ) {
+        NmMessageActionsCard(
+            messageId = messageId,
+            text = text,
+            onDismiss = onDismiss,
+            onReply = onReply,
+            onSelect = onSelect,
+            onShare = {
+                val send = Intent(Intent.ACTION_SEND).apply {
+                    type = "text/plain"
+                    putExtra(Intent.EXTRA_TEXT, text)
+                }
+                runCatching {
+                    context.startActivity(Intent.createChooser(send, null).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
+                }
+                onDismiss()
+            },
+            onCopy = {
+                val cm = context.getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager
+                cm.setPrimaryClip(ClipData.newPlainText("message", text))
+                onDismiss()
+            },
+        )
+    }
+}
+
+/**
+ * The menu itself, without the popup: reactions over the action rows. Extracted
+ * so the shape can be rendered and inspected off-device.
+ */
+@Composable
+fun NmMessageActionsCard(
+    messageId: String,
+    text: String,
+    onDismiss: () -> Unit,
+    onReply: () -> Unit,
+    onSelect: (() -> Unit)?,
+    onShare: () -> Unit,
+    onCopy: () -> Unit,
+) {
+    val context = LocalContext.current
+    var moreEmoji by remember { mutableStateOf(false) }
+    var tick by remember { mutableStateOf(0) }
+    val chosen = remember(messageId, tick) { NmReactions.of(context, messageId) }
+    run {
         Column(Modifier.padding(12.dp)) {
             // ── Reactions ──────────────────────────────────────────────────
             Row(
@@ -166,29 +206,12 @@ fun NmMessageActions(
                     .border(0.75.dp, MuseTones.hairline, RoundedCornerShape(24.dp))
                     .padding(vertical = 6.dp),
             ) {
-                NmAction(Icons.AutoMirrored.Outlined.Reply, stringResource(R.string.nm_msg_reply)) {
-                    onReply(); onDismiss()
-                }
-                NmAction(Icons.Outlined.ContentCopy, stringResource(R.string.nm_msg_copy)) {
-                    val cm = context.getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager
-                    cm.setPrimaryClip(ClipData.newPlainText("message", text))
-                    onDismiss()
-                }
+                NmAction(Icons.AutoMirrored.Outlined.Reply, stringResource(R.string.nm_msg_reply)) { onReply() }
+                NmAction(Icons.Outlined.ContentCopy, stringResource(R.string.nm_msg_copy)) { onCopy() }
                 if (onSelect != null) {
-                    NmAction(Icons.Outlined.SelectAll, stringResource(R.string.nm_msg_select)) {
-                        onSelect(); onDismiss()
-                    }
+                    NmAction(Icons.Outlined.SelectAll, stringResource(R.string.nm_msg_select)) { onSelect() }
                 }
-                NmAction(Icons.Outlined.Share, stringResource(R.string.nm_msg_share)) {
-                    val send = Intent(Intent.ACTION_SEND).apply {
-                        type = "text/plain"
-                        putExtra(Intent.EXTRA_TEXT, text)
-                    }
-                    runCatching {
-                        context.startActivity(Intent.createChooser(send, null).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
-                    }
-                    onDismiss()
-                }
+                NmAction(Icons.Outlined.Share, stringResource(R.string.nm_msg_share)) { onShare() }
             }
         }
     }

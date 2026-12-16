@@ -159,7 +159,8 @@ fun SideChatDrawer(
         val nmMuted = ChatColors.secondaryText
         Text(
             text = agentName,
-            fontSize = 28.sp,
+            fontFamily = io.github.nanomuse.ui.muse.NmType.forText(agentName),
+            fontSize = 30.sp,
             fontWeight = FontWeight.Bold,
             color = nmInk,
             modifier = Modifier.padding(start = 20.dp, top = 22.dp, end = 20.dp, bottom = 18.dp),
@@ -322,32 +323,16 @@ fun SideChatDrawer(
         }
 
         if (sideChats.isEmpty() && visibleDeviceChats.isEmpty()) {
-            Column(
-                modifier = Modifier.weight(1f).fillMaxWidth().padding(horizontal = 32.dp),
-                verticalArrangement = Arrangement.Center,
-                horizontalAlignment = Alignment.CenterHorizontally,
-            ) {
-                Icon(
-                    Icons.Outlined.Forum,
-                    contentDescription = null,
-                    tint = nmMuted,
-                    modifier = Modifier.size(30.dp),
-                )
-                Spacer(Modifier.height(10.dp))
-                Text(
-                    text = stringResource(R.string.nm_drawer_empty_title),
-                    fontSize = 17.sp,
-                    fontWeight = FontWeight.SemiBold,
-                    color = nmInk,
-                )
-                Spacer(Modifier.height(4.dp))
-                Text(
-                    text = stringResource(R.string.nm_drawer_empty_body),
-                    fontSize = 13.sp,
-                    color = nmMuted,
-                    textAlign = TextAlign.Center,
-                )
-            }
+            // nanoMuse: his brief — no explainer block. One quiet grey line, the
+            // way Muse says "Will appear here if you start one."
+            Text(
+                text = stringResource(R.string.nm_drawer_empty_body),
+                fontSize = 14.sp,
+                lineHeight = 20.sp,
+                color = nmMuted,
+                modifier = Modifier.weight(1f).fillMaxWidth()
+                    .padding(start = 26.dp, end = 26.dp, top = 6.dp),
+            )
         } else {
             LazyColumn(modifier = Modifier.weight(1f).fillMaxWidth(), contentPadding = androidx.compose.foundation.layout.PaddingValues(vertical = 4.dp)) {
                 items(sideChats, key = { it.id }) { session ->
@@ -576,5 +561,62 @@ internal fun relativeDay(context: android.content.Context, ms: Long): String {
         android.text.format.DateUtils.isToday(ms) -> DateFormat.getTimeInstance(DateFormat.SHORT).format(Date(ms))
         diff < 7L * 24 * 3600_000L -> java.text.SimpleDateFormat("EEE", java.util.Locale.getDefault()).format(Date(ms))
         else -> DateFormat.getDateInstance(DateFormat.SHORT).format(Date(ms))
+    }
+}
+
+/**
+ * nanoMuse: one row of the drawer — a thin glyph, a label, an optional count or
+ * timestamp at the trailing edge, and a rounded highlight when it is the row you
+ * are on. Extracted so the drawer's own look can be rendered and checked without
+ * a chat repository behind it.
+ */
+@Composable
+fun NmDrawerRow(
+    label: String,
+    icon: androidx.compose.ui.graphics.vector.ImageVector,
+    selected: Boolean = false,
+    value: String? = null,
+    muted: androidx.compose.ui.graphics.Color = ChatColors.secondaryText,
+    ink: androidx.compose.ui.graphics.Color = ChatColors.primaryText,
+    onClick: () -> Unit,
+    trailing: (@Composable () -> Unit)? = null,
+) {
+    val fill = if (selected) {
+        if (ChatColors.isDark) androidx.compose.ui.graphics.Color.White.copy(alpha = 0.09f)
+        else androidx.compose.ui.graphics.Color.Black.copy(alpha = 0.06f)
+    } else androidx.compose.ui.graphics.Color.Transparent
+    Row(
+        verticalAlignment = Alignment.CenterVertically,
+        modifier = Modifier
+            .padding(horizontal = 12.dp, vertical = 1.dp)
+            .fillMaxWidth()
+            .clip(RoundedCornerShape(14.dp))
+            .background(fill)
+            .clickable(onClick = onClick)
+            .padding(horizontal = 14.dp, vertical = 15.dp),
+    ) {
+        Icon(icon, contentDescription = null, modifier = Modifier.size(24.dp), tint = ink)
+        Spacer(Modifier.size(16.dp))
+        Text(
+            text = label,
+            fontFamily = io.github.nanomuse.ui.muse.NmType.forText(label),
+            fontSize = 17.sp,
+            lineHeight = 22.sp,
+            fontWeight = FontWeight.Medium,
+            color = ink,
+            modifier = Modifier.weight(1f),
+            maxLines = 1,
+            overflow = TextOverflow.Ellipsis,
+        )
+        if (trailing != null) {
+            trailing()
+        } else if (value != null) {
+            Text(
+                text = value,
+                fontFamily = io.github.nanomuse.ui.muse.NmType.forText(value),
+                fontSize = 14.sp,
+                color = muted,
+            )
+        }
     }
 }

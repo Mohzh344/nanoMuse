@@ -12,6 +12,11 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material.icons.Icons
+import androidx.compose.ui.unit.sp
+import androidx.compose.material.icons.outlined.Forum
+import androidx.compose.material.icons.outlined.Terminal
+import androidx.compose.material.icons.outlined.Devices
+import androidx.compose.material.icons.outlined.Home
 import androidx.compose.material.icons.outlined.AutoAwesome
 import androidx.compose.material.icons.outlined.CloudQueue
 import androidx.compose.material.icons.outlined.Computer
@@ -217,6 +222,77 @@ class NmRenderTest {
             }
         }
     }
+
+    @Composable
+    private fun DrawerPage(strings: android.content.Context) {
+        Column(Modifier.fillMaxSize().background(ChatColors.background)) {
+            Text(
+                text = "Muse",
+                style = MaterialTheme.typography.headlineMedium,
+                color = ChatColors.primaryText,
+                modifier = Modifier.padding(start = 20.dp, top = 22.dp, bottom = 18.dp),
+            )
+            io.github.nanomuse.ui.home.NmDrawerRow(
+                label = strings.getString(R.string.nm_drawer_main_chat),
+                icon = Icons.Outlined.Home,
+                selected = true,
+                onClick = {},
+            )
+            io.github.nanomuse.ui.home.NmDrawerRow(
+                label = strings.getString(R.string.nm_devices_title),
+                icon = Icons.Outlined.Devices,
+                value = strings.getString(R.string.nm_hub_service_devices, 1),
+                onClick = {},
+            )
+            io.github.nanomuse.ui.home.NmDrawerRow(
+                label = strings.getString(R.string.nm_coding_title),
+                icon = Icons.Outlined.Terminal,
+                value = "1",
+                onClick = {},
+            )
+            Text(
+                text = strings.getString(R.string.nm_drawer_side_chats).uppercase(),
+                fontSize = 12.sp,
+                fontWeight = androidx.compose.ui.text.font.FontWeight.SemiBold,
+                letterSpacing = 1.sp,
+                color = ChatColors.secondaryText,
+                modifier = Modifier.padding(start = 26.dp, end = 12.dp, top = 16.dp, bottom = 4.dp),
+            )
+            io.github.nanomuse.ui.home.NmDrawerRow(
+                label = "Asking About Connected Computer",
+                icon = Icons.Outlined.Forum,
+                value = "just now",
+                onClick = {},
+            )
+        }
+    }
+
+    @Composable
+    private fun MenuCard(strings: android.content.Context) {
+        Box(Modifier.fillMaxSize().background(MuseTones.canvas), contentAlignment = Alignment.Center) {
+            io.github.nanomuse.ui.chat.NmMessageActionsCard(
+                messageId = "render-menu",
+                text = "sample",
+                onDismiss = {},
+                onReply = {},
+                onSelect = {},
+                onShare = {},
+                onCopy = {},
+            )
+        }
+    }
+
+    @Test
+    fun drawerEnglish() = shot("drawer-en", rtl = false) { DrawerPage(localized("en")) }
+
+    @Test
+    fun drawerArabic() = shot("drawer-ar", rtl = true) { DrawerPage(localized("ar")) }
+
+    @Test
+    fun menuEnglish() = shot("menu-en", rtl = false) { MenuCard(localized("en")) }
+
+    @Test
+    fun menuArabic() = shot("menu-ar", rtl = true) { MenuCard(localized("ar")) }
 
     @Test
     fun connectorsEnglish() = shot("connectors-en", rtl = false) { ConnectorList(localized("en")) }
