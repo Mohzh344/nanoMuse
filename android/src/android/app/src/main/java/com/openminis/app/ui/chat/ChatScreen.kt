@@ -6447,64 +6447,63 @@ fun ChatScreen(
                                     modifier = Modifier.size(if (nmPill) 24.dp else 20.dp),
                                 )
                             }
-                            MinisMenu(
+                            // nanoMuse: Muse's plus menu — the same floating capsule
+                            // card as the long-press menu, not a Material dropdown.
+                            io.github.nanomuse.ui.chat.NmAttachMenu(
                                 expanded = showAttachMenu,
-                                onDismissRequest = { showAttachMenu = false },
-                            ) {
-                                // nanoMuse: the "/" button has no seat in the pill,
-                                // so the slash commands open from here (typing "/"
-                                // still opens them inline).
-                                if (nmPill) {
-                                    DropdownMenuItem(
-                                        text = { Text(stringResource(R.string.nm_attach_commands)) },
-                                        leadingIcon = { Icon(NmIcons.Terminal, contentDescription = null) },
-                                        onClick = {
-                                            showAttachMenu = false
-                                            viewModel.setInputText(viewModel.showSlashMenuOverInput(inputText))
-                                            try { inputFocusRequester.requestFocus() } catch (_: IllegalStateException) {}
-                                        },
-                                    )
-                                }
-                                // iOS parity: Take Photo / Choose Photos & Videos / Add File
-                                DropdownMenuItem(
-                                    text = { Text(stringResource(R.string.chat_attach_take_photo)) },
-                                    leadingIcon = { Icon(NmIcons.CameraAlt, contentDescription = null) },
-                                    onClick = {
-                                        showAttachMenu = false
-                                        val granted = ContextCompat.checkSelfPermission(
-                                            context,
-                                            android.Manifest.permission.CAMERA,
-                                        ) == PackageManager.PERMISSION_GRANTED
-                                        if (granted) {
-                                            launchCamera()
-                                        } else {
-                                            cameraPermissionLauncher.launch(android.Manifest.permission.CAMERA)
-                                        }
-                                    },
-                                )
-                                DropdownMenuItem(
-                                    text = { Text(stringResource(R.string.chat_attach_choose_photos_videos)) },
-                                    leadingIcon = { Icon(NmIcons.PhotoLibrary, contentDescription = null) },
-                                    onClick = {
-                                        showAttachMenu = false
-                                        mediaPickerLauncher.launch(
-                                            androidx.activity.result.PickVisualMediaRequest(
-                                                ActivityResultContracts.PickVisualMedia.ImageAndVideo,
+                                onDismiss = { showAttachMenu = false },
+                                items = buildList {
+                                    if (nmPill) {
+                                        add(
+                                            io.github.nanomuse.ui.chat.NmAttachItem(
+                                                label = context.getString(R.string.nm_attach_commands),
+                                                icon = NmIcons.Terminal,
+                                                onClick = {
+                                                    viewModel.setInputText(viewModel.showSlashMenuOverInput(inputText))
+                                                    try { inputFocusRequester.requestFocus() } catch (_: IllegalStateException) {}
+                                                },
                                             ),
                                         )
-                                    },
-                                )
-                                DropdownMenuItem(
-                                    text = { Text(stringResource(R.string.chat_attach_add_file)) },
-                                    leadingIcon = { Icon(NmIcons.Description, contentDescription = null) },
-                                    onClick = {
-                                        showAttachMenu = false
-                                        // OpenMultipleDocuments takes a mime-
-                                        // type array; "*/*" stays the wildcard.
-                                        filePickerLauncher.launch(arrayOf("*/*"))
-                                    },
-                                )
-                            }
+                                    }
+                                    add(
+                                        io.github.nanomuse.ui.chat.NmAttachItem(
+                                            label = context.getString(R.string.chat_attach_take_photo),
+                                            icon = NmIcons.CameraAlt,
+                                            onClick = {
+                                                val granted = ContextCompat.checkSelfPermission(
+                                                    context,
+                                                    android.Manifest.permission.CAMERA,
+                                                ) == PackageManager.PERMISSION_GRANTED
+                                                if (granted) {
+                                                    launchCamera()
+                                                } else {
+                                                    cameraPermissionLauncher.launch(android.Manifest.permission.CAMERA)
+                                                }
+                                            },
+                                        ),
+                                    )
+                                    add(
+                                        io.github.nanomuse.ui.chat.NmAttachItem(
+                                            label = context.getString(R.string.chat_attach_choose_photos_videos),
+                                            icon = NmIcons.PhotoLibrary,
+                                            onClick = {
+                                                mediaPickerLauncher.launch(
+                                                    androidx.activity.result.PickVisualMediaRequest(
+                                                        ActivityResultContracts.PickVisualMedia.ImageAndVideo,
+                                                    ),
+                                                )
+                                            },
+                                        ),
+                                    )
+                                    add(
+                                        io.github.nanomuse.ui.chat.NmAttachItem(
+                                            label = context.getString(R.string.chat_attach_add_file),
+                                            icon = NmIcons.Description,
+                                            onClick = { filePickerLauncher.launch(arrayOf("*/*")) },
+                                        ),
+                                    )
+                                },
+                            )
                         }
 
                         if (nmPill) {
