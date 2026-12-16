@@ -1,5 +1,6 @@
 package io.github.nanomuse.render
 
+import androidx.compose.foundation.layout.Spacer
 import io.github.nanomuse.ui.icons.NmIcons
 import androidx.compose.ui.zIndex
 import dev.chrisbanes.haze.hazeSource
@@ -136,6 +137,31 @@ class NmRenderTest {
 
     /** Every connector mark on its own tile, six to a row, for a whole-set check. */
     /** A settings-style list scrolled so a row passes under the floating back disc. */
+    @Composable
+    private fun ConversationMenu(strings: android.content.Context) {
+        Box(Modifier.fillMaxSize().background(MuseTones.canvas), contentAlignment = Alignment.Center) {
+            com.openminis.app.ui.components.MinisMenuCard(minWidth = 220.dp) {
+                MenuRow(strings.getString(R.string.nm_msg_copy), NmIcons.ContentCopy)
+                MenuRow("Rename", NmIcons.Edit)
+                MenuRow(strings.getString(R.string.nm_msg_share), NmIcons.Share)
+                MenuRow("Pin", NmIcons.PushPin)
+                MenuRow("Delete", NmIcons.Delete)
+            }
+        }
+    }
+
+    @Composable
+    private fun MenuRow(label: String, icon: androidx.compose.ui.graphics.vector.ImageVector) {
+        Row(
+            modifier = Modifier.fillMaxWidth().padding(horizontal = 18.dp, vertical = 14.dp),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            Icon(icon, contentDescription = null, tint = MaterialTheme.colorScheme.onSurface, modifier = Modifier.size(20.dp))
+            Spacer(Modifier.width(14.dp))
+            Text(label, fontSize = 16.sp, color = MaterialTheme.colorScheme.onSurface)
+        }
+    }
+
     @Composable
     private fun AttachMenuCard(strings: android.content.Context) {
         Box(Modifier.fillMaxSize().background(MuseTones.canvas), contentAlignment = Alignment.Center) {
@@ -468,6 +494,12 @@ class NmRenderTest {
         io.github.nanomuse.ui.chat.NmReactions.toggle(localized("ar"), "render-reacted", "\u2764\uFE0F")
         shot("reacted-ar", "ar", rtl = true) { ReactedBubbles() }
     }
+
+    @Test
+    fun conversationMenuEnglish() = shot("conv-menu-en", "en", rtl = false) { ConversationMenu(localized("en")) }
+
+    @Test
+    fun conversationMenuArabic() = shot("conv-menu-ar", "ar", rtl = true) { ConversationMenu(localized("ar")) }
 
     @Test
     fun attachMenuEnglish() = shot("attach-menu-en", "en", rtl = false) { AttachMenuCard(localized("en")) }

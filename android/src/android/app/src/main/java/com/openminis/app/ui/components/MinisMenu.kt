@@ -171,40 +171,16 @@ fun MinisMenu(
             ) + fadeIn(animationSpec = tween(200)),
             exit = scaleOut(animationSpec = tween(120)) + fadeOut(animationSpec = tween(120)),
         ) {
-            Surface(
-                // [T-android-minis-menu-width] Size to the CONTENT's intrinsic
-                // width (the widest menu item), then clamp to [minWidth, 280dp].
-                // This restores Material3 DropdownMenu's "hug the content" sizing
-                // that the unified-Popup rewrite lost: without IntrinsicSize.Max,
-                // DropdownMenuItem's internal fillMaxWidth expanded the Column to
-                // the 280dp cap, making short menus (the top-bar tools menu) look
-                // far too wide (T252's "blows out" symptom). 280dp stays as the
-                // upper bound so a very long localised item can't span the screen.
-                modifier = modifier
-                    .width(IntrinsicSize.Max)
-                    .widthIn(min = minWidth, max = 280.dp)
-                    // Launcher-style soft halo — see the shadowElevation note.
-                    .shadow(
-                        elevation = shadowElevation,
-                        shape = shape,
-                        clip = false,
-                        ambientColor = Color.Black.copy(alpha = 0.35f),
-                        spotColor = Color.Black.copy(alpha = 0.35f),
-                    ),
+            MinisMenuCard(
+                modifier = modifier,
+                minWidth = minWidth,
                 shape = shape,
-                color = containerColor,
+                containerColor = containerColor,
                 tonalElevation = tonalElevation,
-                shadowElevation = 0.dp,
+                shadowElevation = shadowElevation,
                 border = border,
-            ) {
-                // Mirrors DropdownMenu's content layout: a vertically-scrollable
-                // Column inside the surface (scrollState preserved from the old
-                // DropdownMenu branch so long menus still scroll).
-                Column(
-                    modifier = Modifier.verticalScroll(scrollState),
-                    content = content,
-                )
-            }
+                content = content,
+            )
         }
     }
 }
@@ -252,4 +228,43 @@ object MinisMenuDefaults {
         leadingIconColor = MaterialTheme.colorScheme.error,
         trailingIconColor = MaterialTheme.colorScheme.error,
     )
+}
+
+/**
+ * The popup's card on its own, so the surface, radius and item rows can be
+ * rendered and checked off-device.
+ */
+@Composable
+fun MinisMenuCard(
+    modifier: Modifier = Modifier,
+    minWidth: Dp = 180.dp,
+    shape: Shape = RoundedCornerShape(24.dp),
+    containerColor: Color = io.github.nanomuse.ui.home.MuseTones.surface,
+    tonalElevation: Dp = 3.dp,
+    shadowElevation: Dp = 24.dp,
+    border: BorderStroke? = null,
+    content: @Composable ColumnScope.() -> Unit,
+) {
+    Surface(
+        modifier = modifier
+            .width(IntrinsicSize.Max)
+            .widthIn(min = minWidth, max = 280.dp)
+            .shadow(
+                elevation = shadowElevation,
+                shape = shape,
+                clip = false,
+                ambientColor = Color.Black.copy(alpha = 0.35f),
+                spotColor = Color.Black.copy(alpha = 0.35f),
+            ),
+        shape = shape,
+        color = containerColor,
+        tonalElevation = tonalElevation,
+        shadowElevation = 0.dp,
+        border = border,
+    ) {
+        Column(
+            modifier = Modifier.verticalScroll(rememberScrollState()),
+            content = content,
+        )
+    }
 }

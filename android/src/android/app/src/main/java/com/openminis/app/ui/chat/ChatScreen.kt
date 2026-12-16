@@ -6496,7 +6496,7 @@ fun ChatScreen(
                                     )
                                     add(
                                         io.github.nanomuse.ui.chat.NmAttachItem(
-                                            label = context.getString(R.string.chat_attach_choose_photos_videos),
+                                            label = context.getString(R.string.nm_attach_photos),
                                             icon = NmIcons.PhotoLibrary,
                                             onClick = {
                                                 mediaPickerLauncher.launch(

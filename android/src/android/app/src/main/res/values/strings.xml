@@ -1958,4 +1958,5 @@
     <string name="nm_theme_amoled_title">Theme</string>
     <string name="nm_theme_amoled_on">AMOLED</string>
     <string name="nm_theme_amoled_off">Dark</string>
+    <string name="nm_attach_photos">Photos &amp; videos</string>
 </resources>
