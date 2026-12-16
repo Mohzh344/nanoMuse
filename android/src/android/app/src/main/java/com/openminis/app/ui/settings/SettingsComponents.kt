@@ -138,20 +138,23 @@ fun SettingsScaffold(
                     if (scrollable) Spacer(Modifier.height(bottomPad))
                 },
             )
-            // Keep the status bar and title readable, then fade into the same canvas.
-            // This is drawn above the list and below the back disc, without clipping rows.
-            if (lift > 0f) {
-                Box(
-                    Modifier.fillMaxWidth().height(topPad + 20.dp)
-                        .background(
-                            androidx.compose.ui.graphics.Brush.verticalGradient(
-                                0f to canvas.copy(alpha = lift),
-                                0.57f to canvas.copy(alpha = 0.96f * lift),
-                                0.79f to canvas.copy(alpha = 0.52f * lift),
-                                1f to Color.Transparent,
+            // Mask the whole title band. A separate fade below the measured
+            // header makes rows dissolve before they reach the title itself.
+            Column(Modifier.fillMaxWidth()) {
+                Box(Modifier.fillMaxWidth().height(topPad).background(canvas))
+                if (lift > 0f) {
+                    Box(
+                        Modifier.fillMaxWidth().height(26.dp)
+                            .background(
+                                androidx.compose.ui.graphics.Brush.verticalGradient(
+                                    0f to canvas.copy(alpha = lift),
+                                    0.40f to canvas.copy(alpha = 0.74f * lift),
+                                    0.75f to canvas.copy(alpha = 0.25f * lift),
+                                    1f to Color.Transparent,
+                                ),
                             ),
-                        ),
-                )
+                    )
+                }
             }
             if (onBack != null && navigation == null) {
                 io.github.nanomuse.ui.muse.MuseBackDisc(
