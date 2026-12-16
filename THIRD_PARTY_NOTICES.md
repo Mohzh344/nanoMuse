@@ -404,3 +404,23 @@ WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 See the License for the specific language governing permissions and
 limitations under the License.
 ```
+
+## Brand marks (Settings → Connectors)
+
+The connector tiles draw each service's own mark, as a single-colour silhouette
+(`android/src/android/app/src/main/res/drawable/nm_brand_*.xml`). The path data
+comes from:
+
+- **Simple Icons** — https://simpleicons.org — released under CC0 1.0 Universal.
+- **gilbarbara/logos** — https://github.com/gilbarbara/logos — MIT licensed, used
+  only for the marks Simple Icons no longer ships.
+
+The marks themselves are trademarks of their owners and are used here only to
+identify the service being connected, not to suggest endorsement.
+
+## Typefaces
+
+- **Inter** (Rasmus Andersson) — SIL Open Font License 1.1 —
+  `res/font/nm_inter_*.ttf`.
+- **IBM Plex Sans Arabic** (IBM) — SIL Open Font License 1.1 —
+  `res/font/nm_arabic_*.ttf`.
