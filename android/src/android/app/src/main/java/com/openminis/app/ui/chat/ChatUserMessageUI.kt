@@ -428,7 +428,13 @@ internal fun UserMessageBubble(
                                 Text(
                                     text = message.content,
                                     color = textColor,
-                                    style = MaterialTheme.typography.bodyMedium.copy(fontSize = 16.5.sp),
+                                    // nanoMuse: content direction + the face for the
+                                    // message's script, so Arabic with numbers and
+                                    // Latin words keeps its order.
+                                    style = com.openminis.app.ui.theme.NmFonts.styleFor(
+                                        message.content,
+                                        MaterialTheme.typography.bodyMedium.copy(fontSize = 16.5.sp),
+                                    ).copy(textDirection = androidx.compose.ui.text.style.TextDirection.Content),
                                     modifier = bubbleModifier
                                         .background(bubbleBg, shape)
                                         .clip(shape)

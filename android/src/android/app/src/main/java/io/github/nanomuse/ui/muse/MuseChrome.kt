@@ -72,6 +72,11 @@ fun MuseTopAppBar(
     Box(
         modifier = modifier
             .fillMaxWidth()
+            // nanoMuse: the bar paints Muse's canvas instead of letting the
+            // scrolling page show through it. His reference has a clean bar with
+            // the content cut at its edge, not content fading out under a
+            // translucent strip.
+            .background(MuseTones.canvas)
             .windowInsetsPadding(windowInsets)
             .height(expandedHeight),
     ) {
@@ -122,7 +127,10 @@ fun MuseTopAppBar(
 fun MuseDisc(modifier: Modifier = Modifier, content: @Composable () -> Unit) {
     Box(
         modifier = modifier
-            .size(40.dp)
+            // 44dp: Muse's floating back control is a touch larger than a
+            // Material icon button, and 44dp is also the platform's minimum
+            // comfortable target.
+            .size(44.dp)
             .shadow(2.dp, CircleShape, clip = false, ambientColor = Color.Black.copy(alpha = 0.16f), spotColor = Color.Black.copy(alpha = 0.16f))
             .clip(CircleShape)
             .background(MuseTones.surface),
@@ -139,7 +147,8 @@ fun MuseDisc(modifier: Modifier = Modifier, content: @Composable () -> Unit) {
 fun MuseCard(modifier: Modifier = Modifier, inset: Dp = 16.dp, content: @Composable ColumnScope.() -> Unit) {
     Surface(
         color = MuseTones.surface,
-        shape = RoundedCornerShape(16.dp),
+        // 28dp: Muse's cards are generous capsules, not 16dp iOS cards.
+        shape = RoundedCornerShape(28.dp),
         modifier = modifier
             .fillMaxWidth()
             .padding(horizontal = inset),
@@ -163,8 +172,10 @@ fun MuseRow(
         modifier = Modifier
             .fillMaxWidth()
             .clickable(onClick = onClick)
-            .heightIn(min = 54.dp)
-            .padding(horizontal = 16.dp, vertical = 8.dp),
+            // Tall, generously padded rows: his reference rows are ~62dp with
+            // the label sitting well clear of the card edge.
+            .heightIn(min = 62.dp)
+            .padding(horizontal = 20.dp, vertical = 14.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         if (icon != null) {
@@ -172,14 +183,17 @@ fun MuseRow(
                 imageVector = icon,
                 contentDescription = null,
                 tint = MaterialTheme.colorScheme.onSurface,
-                modifier = Modifier.size(22.dp),
+                modifier = Modifier.size(24.dp),
             )
-            Spacer(Modifier.width(14.dp))
+            Spacer(Modifier.width(16.dp))
         }
         Text(
             text = title,
-            fontSize = 16.sp,
-            lineHeight = 21.sp,
+            // The face follows the string: Arabic in IBM Plex Sans Arabic,
+            // everything else in Inter.
+            fontFamily = io.github.nanomuse.ui.muse.NmType.forText(title),
+            fontSize = 17.sp,
+            lineHeight = 22.sp,
             color = titleColor,
             maxLines = 1,
             overflow = TextOverflow.Ellipsis,
@@ -210,7 +224,7 @@ fun MuseRow(
 
 /** The hairline between two [MuseRow]s, inset past the glyph. */
 @Composable
-fun MuseRowDivider(inset: Dp = 52.dp) {
+fun MuseRowDivider(inset: Dp = 60.dp) {
     HorizontalDivider(
         modifier = Modifier.padding(start = inset),
         thickness = 0.6.dp,
@@ -223,10 +237,11 @@ fun MuseRowDivider(inset: Dp = 52.dp) {
 fun MuseCaption(text: String, modifier: Modifier = Modifier) {
     Text(
         text = text,
+        fontFamily = NmType.forText(text),
         fontSize = 13.sp,
         lineHeight = 18.sp,
         color = MaterialTheme.colorScheme.onSurfaceVariant,
-        modifier = modifier.padding(horizontal = 32.dp, vertical = 8.dp),
+        modifier = modifier.padding(horizontal = 36.dp, vertical = 8.dp),
     )
 }
 
@@ -235,10 +250,12 @@ fun MuseCaption(text: String, modifier: Modifier = Modifier) {
 fun MuseSectionLabel(text: String, modifier: Modifier = Modifier) {
     Text(
         text = text,
-        fontSize = 13.sp,
-        lineHeight = 18.sp,
+        fontFamily = NmType.forText(text),
+        fontSize = 14.sp,
+        lineHeight = 19.sp,
+        fontWeight = FontWeight.Medium,
         color = MaterialTheme.colorScheme.onSurfaceVariant,
-        modifier = modifier.padding(start = 32.dp, end = 32.dp, top = 18.dp, bottom = 8.dp),
+        modifier = modifier.padding(start = 36.dp, end = 36.dp, top = 20.dp, bottom = 8.dp),
     )
 }
 

@@ -1938,4 +1938,11 @@
     <!-- [T-android-compact-progress] Live status while a compaction runs. -->
     <string name="compact_progress">Compacting… %1$d s elapsed</string>
     <string name="compact_progress_split">Compacting… %1$d s · summarizing in segments (%2$d/%3$d)</string>
+    <!-- nanoMuse: the user's own bubble colour (Appearance -> Message bubble) -->
+    <string name="nm_bubble_color_title">Bubble colour</string>
+    <string name="nm_bubble_color_sub">The colour of the messages you send. The text flips to black or white to stay readable.</string>
+    <string name="nm_bubble_color_preview">This is how your message looks</string>
+    <string name="nm_bubble_color_custom">Another colour</string>
+    <string name="nm_bubble_color_default">Back to the default</string>
+    <string name="nm_appearance_section_bubble">Chat</string>
 </resources>

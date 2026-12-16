@@ -9,6 +9,7 @@ import androidx.compose.material3.darkColorScheme
 import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.remember
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight // nanoMuse
@@ -52,21 +53,24 @@ private val TealSurfaceVariant = Color(0xFFE5E5EA)
 private val TealOnSurfaceVariant = Color(0xFF3C3C43)
 private val TealOutline = Color(0xFF6E6E73)
 
-private val TealDarkPrimary = Color(0xFF58A6FF)
-private val TealDarkOnPrimary = Color(0xFF00224D)
+private val TealDarkPrimary = Color(0xFF4C8DFF)
+private val TealDarkOnPrimary = Color(0xFF0B1B33)
 private val TealDarkPrimaryContainer = Color(0xFF1A2B4A)
 private val TealDarkOnPrimaryContainer = Color(0xFFE5F0FF)
 private val TealDarkSecondary = Color(0xFFB8C6DA)
 private val TealDarkOnSecondary = Color(0xFF22304A)
 private val TealDarkSecondaryContainer = Color(0xFF334159)
 private val TealDarkOnSecondaryContainer = Color(0xFFDCE6F5)
-private val TealDarkBackground = Color(0xFF000000)
-private val TealDarkOnBackground = Color(0xFFE5E5EA)
-private val TealDarkSurface = Color(0xFF000000)
-private val TealDarkOnSurface = Color(0xFFE5E5EA)
-private val TealDarkSurfaceVariant = Color(0xFF3C3C43)
-private val TealDarkOnSurfaceVariant = Color(0xFFC7C7CC)
-private val TealDarkOutline = Color(0xFF8E8E93)
+// nanoMuse: Muse's dark page and cards, sampled from his reference screenshots
+// (page #1F1F1F, card #353638, secondary text #8B8C8E). The previous pair was
+// pure black with #1C1C1E cards, which read as "OLED black", not as Muse.
+private val TealDarkBackground = Color(0xFF1F1F1F)
+private val TealDarkOnBackground = Color(0xFFFFFFFF)
+private val TealDarkSurface = Color(0xFF1F1F1F)
+private val TealDarkOnSurface = Color(0xFFFFFFFF)
+private val TealDarkSurfaceVariant = Color(0xFF353638)
+private val TealDarkOnSurfaceVariant = Color(0xFFA9AAAD)
+private val TealDarkOutline = Color(0xFF4A4B4E)
 
 // Neutral grouped-card surfaces (iOS-style system-grouped background).
 // Override Material3's tonal `surfaceContainer*` so cards don't pick up the
@@ -78,10 +82,11 @@ private val NeutralGroupedCard = Color(0xFFFFFFFF)
 private val NeutralGroupedCardElevated = Color(0xFFF7F7FA)
 private val NeutralOutline = Color(0xFFD1D1D6)
 
-private val NeutralDarkGroupedBg = Color(0xFF000000)
-private val NeutralDarkGroupedCard = Color(0xFF1C1C1E)
-private val NeutralDarkGroupedCardElevated = Color(0xFF2C2C2E)
-private val NeutralDarkOutline = Color(0xFF38383A)
+// nanoMuse: Muse's canvas/card pair on the dark theme (see the note above).
+private val NeutralDarkGroupedBg = Color(0xFF1F1F1F)
+private val NeutralDarkGroupedCard = Color(0xFF353638)
+private val NeutralDarkGroupedCardElevated = Color(0xFF3D3E40)
+private val NeutralDarkOutline = Color(0xFF4A4B4E)
 
 private val LightColorScheme = lightColorScheme(
     primary = TealPrimary,
@@ -144,11 +149,11 @@ fun minisFabColor(): Color = LocalChatPalette.current.fabAccent
 // App-wide shape system — larger corners for a modern, friendly feel
 // DropdownMenu uses extraSmall, Dialog uses extraLarge, BottomSheet uses extraLarge
 private val MinisShapes = Shapes(
-    extraSmall = RoundedCornerShape(12.dp),   // DropdownMenu, Tooltip, OutlinedTextField default
-    small = RoundedCornerShape(12.dp),        // Chip, TextField
-    medium = RoundedCornerShape(20.dp),       // Card, Snackbar
-    large = RoundedCornerShape(24.dp),        // NavigationDrawer
-    extraLarge = RoundedCornerShape(28.dp),   // Dialog, BottomSheet
+    extraSmall = RoundedCornerShape(14.dp),   // DropdownMenu, Tooltip, OutlinedTextField default
+    small = RoundedCornerShape(16.dp),        // Chip, TextField
+    medium = RoundedCornerShape(24.dp),       // Card, Snackbar
+    large = RoundedCornerShape(28.dp),        // NavigationDrawer
+    extraLarge = RoundedCornerShape(32.dp),   // Dialog, BottomSheet
 )
 
 @Composable
@@ -159,14 +164,35 @@ fun MinisTheme(
 ) {
     val colorScheme = if (darkTheme) DarkColorScheme else LightColorScheme
     val typography = scaledTypography(fontScale)
-    val chatPalette = if (darkTheme) DarkChatPalette else LightChatPalette
+    val basePalette = if (darkTheme) DarkChatPalette else LightChatPalette
+    // nanoMuse: his own colour for the message he sent, if he picked one. The
+    // ink flips to black or white by the fill's luminance so the text stays
+    // readable on any hue he chooses (see UserBubbleColor).
+    UserBubbleColor.init(androidx.compose.ui.platform.LocalContext.current)
+    val custom = UserBubbleColor.override.value
+    val chatPalette = if (custom == null) basePalette else basePalette.copy(
+        userBubble = custom,
+        onUserBubble = UserBubbleColor.inkOn(custom),
+        sendButton = custom,
+    )
 
     MaterialTheme(
         colorScheme = colorScheme,
         shapes = MinisShapes,
         typography = typography,
     ) {
-        CompositionLocalProvider(LocalChatPalette provides chatPalette, content = content)
+        CompositionLocalProvider(
+            LocalChatPalette provides chatPalette,
+            // Anything that does not pass an explicit style still gets the
+            // content-direction rule, so a bare Text cannot fall back to the
+            // locale's direction.
+            androidx.compose.material3.LocalTextStyle provides
+                androidx.compose.material3.LocalTextStyle.current.copy(
+                    fontFamily = NmFonts.Inter,
+                    textDirection = androidx.compose.ui.text.style.TextDirection.Content,
+                ),
+            content = content,
+        )
     }
 }
 
@@ -181,8 +207,24 @@ private fun TextStyle.scale(factor: Float): TextStyle =
 // never come from two fonts.
 private fun museTypography(): Typography {
     val base = Typography()
+    // nanoMuse: two changes over Muse's own scale.
+    //  - the face is Inter (bundled, see NmFonts) instead of the device default,
+    //    so the app looks the same on a Samsung as on a Pixel and the Latin in a
+    //    mixed Arabic sentence keeps its rhythm;
+    //  - every style carries TextDirection.Content. That is the bidi fix at the
+    //    source: a paragraph's base direction now follows its first strong
+    //    character instead of the UI locale, so an Arabic sentence in an
+    //    English-language app is laid out RTL and its numbers, brackets and
+    //    Latin words keep their places instead of being reordered by LTR rules.
     fun TextStyle.muse(size: Int, line: Int, weight: FontWeight = FontWeight.Normal) =
-        copy(fontSize = size.sp, lineHeight = line.sp, letterSpacing = 0.sp, fontWeight = weight)
+        copy(
+            fontSize = size.sp,
+            lineHeight = line.sp,
+            letterSpacing = 0.sp,
+            fontWeight = weight,
+            fontFamily = NmFonts.Inter,
+            textDirection = androidx.compose.ui.text.style.TextDirection.Content,
+        )
     return Typography(
         displayLarge = base.displayLarge.muse(56, 64, FontWeight.SemiBold),
         displayMedium = base.displayMedium.muse(44, 52, FontWeight.SemiBold),

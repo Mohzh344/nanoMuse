@@ -218,12 +218,12 @@ fun SettingsSection(
             // tracking (was Material's small caps).
             Text(
                 text = header,
-                style = MaterialTheme.typography.bodySmall,
+                fontFamily = io.github.nanomuse.ui.muse.NmType.forText(header),
+                fontSize = 14.sp,
+                lineHeight = 19.sp,
+                fontWeight = FontWeight.Medium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
-                // [T-android-settings-ui-md3] #5 header→card gap = 8dp (was 6dp,
-                // off-grid). Horizontal stays 32dp to align the header text with
-                // the inset card's content.
-                modifier = Modifier.padding(start = 32.dp, end = 32.dp, bottom = 8.dp),
+                modifier = Modifier.padding(start = 36.dp, end = 36.dp, bottom = 8.dp),
             )
         }
         // [T-android-settings-section-symmetry] The card carries NO vertical
@@ -241,14 +241,18 @@ fun SettingsSection(
             modifier = Modifier
                 .fillMaxWidth()
                 .padding(horizontal = 16.dp)
-                // nanoMuse: Muse's card — 16dp corners, white on the grey canvas.
-                .clip(RoundedCornerShape(16.dp))
+                // nanoMuse: Muse's card — 28dp capsules on the canvas, the
+                // radius his Settings reference shows.
+                .clip(RoundedCornerShape(28.dp))
                 .background(io.github.nanomuse.ui.home.MuseTones.surface),
             content = content,
         )
-        if (footer != null) {
+        // nanoMuse: his brief — the permanent explanatory cards under every
+        // section are gone. The parameter stays so the ~40 call sites that still
+        // pass a footer keep compiling; the text is simply not drawn.
+        if (false && footer != null) {
             Text(
-                text = footer,
+                text = footer ?: "",
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                 // [T-android-settings-ui-md3] #6 explanatory footer: 8dp below the
@@ -294,9 +298,10 @@ fun SettingsRow(
                 // tall row can still grow; the symmetric 12dp vertical padding (was
                 // effectively asymmetric once the 0.5dp divider was added/removed)
                 // is what made a no-subtitle last row read ~50px shorter.
-                .heightIn(min = minHeight)
+                // nanoMuse: taller than Material's 56dp — Muse's rows are ~62dp.
+                .heightIn(min = if (minHeight < 62.dp) 62.dp else minHeight)
                 .then(if (onClick != null) Modifier.clickable(onClick = onClick) else Modifier)
-                .padding(horizontal = 16.dp, vertical = 12.dp), // nanoMuse: 16dp like Muse
+                .padding(horizontal = 20.dp, vertical = 14.dp), // nanoMuse: Muse's generous padding
             // #10 keep the trailing control (Switch/value) vertically centered
             // against the title — already centered, kept explicit.
             verticalAlignment = Alignment.CenterVertically,
@@ -310,9 +315,9 @@ fun SettingsRow(
                     imageVector = icon,
                     contentDescription = null,
                     tint = MaterialTheme.colorScheme.onSurface,
-                    modifier = Modifier.size(22.dp),
+                    modifier = Modifier.size(24.dp),
                 )
-                Spacer(Modifier.width(14.dp))
+                Spacer(Modifier.width(16.dp))
             }
 
             Column(
@@ -321,7 +326,9 @@ fun SettingsRow(
             ) {
                 Text(
                     text = title,
-                    style = MaterialTheme.typography.bodyLarge,
+                    fontFamily = io.github.nanomuse.ui.muse.NmType.forText(title),
+                    fontSize = 17.sp,
+                    lineHeight = 22.sp,
                     color = titleColor,
                     maxLines = 2,
                     overflow = TextOverflow.Ellipsis,
@@ -354,11 +361,11 @@ fun SettingsRow(
         }
 
         if (showDivider) {
-            val insetStart = if (icon != null) 52.dp else 16.dp // nanoMuse: bare glyph inset
+            val insetStart = if (icon != null) 60.dp else 20.dp // nanoMuse: hairline starts past the glyph
             Box(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .padding(start = insetStart, end = 16.dp)
+                    .padding(start = insetStart, end = 20.dp)
                     .height(0.5.dp)
                     .background(MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.5f)),
             )

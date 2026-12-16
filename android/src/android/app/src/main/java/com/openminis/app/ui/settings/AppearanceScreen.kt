@@ -256,6 +256,10 @@ private val languageOptions = listOf(
     // purpose \u2014 the resources live in values-pt-rBR and the wording is
     // Brazilian, so the tag should say so rather than claim generic "pt".
     LanguageOption("pt-BR", "\uD83C\uDDE7\uD83C\uDDF7", "Portugu\u00EAs (Brasil)"),
+    // ar: flag \uD83C\uDDF2\uD83C\uDDE6 (MA), self-name \u0627\u0644\u0639\u0631\u0628\u064A\u0629. values-ar is a
+    // full translation and the locale flips the whole app to RTL, so this row
+    // is the one that also changes the layout direction at runtime.
+    LanguageOption("ar", "\uD83C\uDDF2\uD83C\uDDE6", "\u0627\u0644\u0639\u0631\u0628\u064A\u0629"),
 )
 
 fun getAppearancePrefs(context: Context): SharedPreferences =
@@ -399,6 +403,29 @@ fun AppearanceScreen(
 
         // nanoMuse: reversible chat-only colors, with light and dark variants.
         io.github.nanomuse.ui.chat.ChatBackgroundSettings()
+
+        // nanoMuse: his own colour for the bubble around the messages he sends.
+        var showBubbleColor by remember { mutableStateOf(false) }
+        SettingsSection(header = stringResource(R.string.nm_appearance_section_bubble)) {
+            SettingsRow(
+                title = stringResource(R.string.nm_bubble_color_title),
+                icon = Icons.Outlined.Palette,
+                onClick = { showBubbleColor = true },
+                showDivider = false,
+                trailing = {
+                    val c = com.openminis.app.ui.theme.UserBubbleColor.override.value
+                        ?: MaterialTheme.colorScheme.primary
+                    androidx.compose.foundation.layout.Box(
+                        modifier = Modifier
+                            .size(22.dp)
+                            .background(c, androidx.compose.foundation.shape.CircleShape),
+                    )
+                },
+            )
+        }
+        if (showBubbleColor) {
+            com.openminis.app.ui.theme.UserBubbleColorSheet(onDismiss = { showBubbleColor = false })
+        }
 
         // -- Theme --
         // Each row carries its own leading icon + tile colour, mirroring the

@@ -91,10 +91,16 @@ fun MarkdownText(
     style: TextStyle = MaterialTheme.typography.bodyMedium,
 ) {
     val parsed = remember(markdown) { MarkdownParser.parseWithMath(markdown) }
+    // nanoMuse: the face follows the message's script (Inter for Latin, IBM
+    // Plex Sans Arabic for Arabic) and the paragraph direction follows its
+    // first strong character, so an Arabic message in an English UI is laid
+    // out RTL instead of being reordered by LTR rules.
+    val blockStyle = com.openminis.app.ui.theme.NmFonts.styleFor(markdown, style)
+        .copy(textDirection = androidx.compose.ui.text.style.TextDirection.Content)
 
     Column(modifier = modifier, verticalArrangement = Arrangement.spacedBy(4.dp)) {
         for (block in parsed.blocks) {
-            BlockContent(block, color, style, parsed.mathSpans)
+            BlockContent(block, color, blockStyle, parsed.mathSpans)
         }
     }
 }
@@ -145,7 +151,11 @@ private fun HeadingBlock(heading: MarkdownParser.Block.Heading, color: Color) {
     InlineContent(
         text = heading.content,
         color = color,
-        style = TextStyle(fontSize = fontSize, fontWeight = fontWeight),
+        style = TextStyle(
+            fontSize = fontSize,
+            fontWeight = fontWeight,
+            textDirection = androidx.compose.ui.text.style.TextDirection.Content,
+        ),
     )
 }
 
