@@ -413,8 +413,14 @@ fun AppearanceScreen(
             SettingsRow(
                 title = stringResource(R.string.nm_theme_amoled_title),
                 icon = NmIcons.BrightnessAuto,
-                value = stringResource(if (amoledOn) R.string.nm_theme_amoled_on else R.string.nm_theme_amoled_off),
                 showDivider = false,
+                trailing = {
+                    androidx.compose.material3.Text(
+                        text = stringResource(if (amoledOn) R.string.nm_theme_amoled_on else R.string.nm_theme_amoled_off),
+                        style = MaterialTheme.typography.bodyMedium,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    )
+                },
                 onClick = {
                     val next = !amoledOn
                     com.openminis.app.ui.theme.NmAmoled.set(context, next)
