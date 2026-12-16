@@ -188,7 +188,7 @@ class NmRenderTest {
             // let the list measure first, otherwise maxValue is still 0
             androidx.compose.runtime.withFrameNanos { }
             androidx.compose.runtime.withFrameNanos { }
-            scroll.scrollTo(320)
+            scroll.scrollTo(392)
         }
         // Mirrors SettingsScaffold after the "surface to the top" change: the
         // content is clipped at y=0 and the 64dp clearance sits inside the scroll,
