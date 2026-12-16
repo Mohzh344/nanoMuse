@@ -336,7 +336,6 @@ internal fun ConnectorRow(connector: Connector, state: Connectors.State, onClick
             color = if (state == Connectors.State.Connected) MuseTones.action
             else MaterialTheme.colorScheme.onSurfaceVariant,
             textAlign = androidx.compose.ui.text.style.TextAlign.End,
-            modifier = Modifier.fillMaxWidth(),
         )
         }
     }
