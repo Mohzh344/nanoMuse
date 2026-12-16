@@ -269,6 +269,32 @@ class NmRenderTest {
         }
     }
 
+    @Test
+    fun phoneRowsEnglish() = shot("phone-rows-en", "en", rtl = false) { PhoneRows(localized("en")) }
+
+    @Test
+    fun phoneRowsArabic() = shot("phone-rows-ar", "ar", rtl = true) { PhoneRows(localized("ar")) }
+
+    /** The phone card of Settings, so its last two rows are visible for inspection. */
+    @Composable
+    private fun PhoneRows(strings: android.content.Context) {
+        Column(Modifier.fillMaxSize().padding(12.dp)) {
+            io.github.nanomuse.ui.muse.MuseCard {
+                Row1(strings, R.string.settings_section_permissions, NmIcons.Shield)
+                io.github.nanomuse.ui.muse.MuseRowDivider()
+                Row1(strings, R.string.bg_section_header, NmIcons.BatteryFull)
+                io.github.nanomuse.ui.muse.MuseRowDivider()
+                Row1(strings, R.string.settings_section_storage, NmIcons.Inventory2)
+                io.github.nanomuse.ui.muse.MuseRowDivider()
+                Row1(strings, R.string.settings_shared_folders, NmIcons.Folder)
+                io.github.nanomuse.ui.muse.MuseRowDivider()
+                Row1(strings, R.string.settings_mount_external_folders, NmIcons.FolderShared)
+                io.github.nanomuse.ui.muse.MuseRowDivider()
+                Row1(strings, R.string.settings_backup_restore, NmIcons.Backup)
+            }
+        }
+    }
+
     @Composable
     private fun Row1(strings: android.content.Context, title: Int, icon: androidx.compose.ui.graphics.vector.ImageVector) {
         io.github.nanomuse.ui.muse.MuseRow(strings.getString(title), {}, icon)
