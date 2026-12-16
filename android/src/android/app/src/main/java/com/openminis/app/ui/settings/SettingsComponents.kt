@@ -466,18 +466,9 @@ fun SettingsChoiceRow(
                 .padding(horizontal = 16.dp, vertical = 12.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
-            if (leading != null) {
-                leading()
-                Spacer(Modifier.width(12.dp))
-            }
-            Text(
-                title,
-                style = MaterialTheme.typography.bodyLarge,
-                color = MaterialTheme.colorScheme.onSurface,
-                modifier = Modifier.weight(1f),
-            )
-            // nanoMuse: Muse's radio — a hollow ring, or an ink disc with a
-            // white check when selected (was a bare blue check mark).
+            // nanoMuse: the choice control sits at the leading edge — the right
+            // edge in Arabic — with the label after it, so nothing overlaps the
+            // start of the name in either direction.
             Box(
                 modifier = Modifier
                     .size(22.dp)
@@ -496,6 +487,17 @@ fun SettingsChoiceRow(
                     )
                 }
             }
+            Spacer(Modifier.width(14.dp))
+            if (leading != null) {
+                leading()
+                Spacer(Modifier.width(12.dp))
+            }
+            Text(
+                title,
+                style = MaterialTheme.typography.bodyLarge,
+                color = MaterialTheme.colorScheme.onSurface,
+                modifier = Modifier.weight(1f),
+            )
         }
         if (showDivider) {
             Box(
