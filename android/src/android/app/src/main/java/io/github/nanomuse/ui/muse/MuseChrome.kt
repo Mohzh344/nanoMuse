@@ -1,5 +1,7 @@
 package io.github.nanomuse.ui.muse
 
+import dev.chrisbanes.haze.hazeEffect
+import dev.chrisbanes.haze.HazeStyle
 import dev.chrisbanes.haze.blur.HazeBlurStyle
 import dev.chrisbanes.haze.blur.HazeInput
 import dev.chrisbanes.haze.blur.hazeBlur
@@ -193,12 +195,14 @@ fun MuseDisc(
             // behind it, then a translucent face and a hairline sit on top.
             .then(
                 if (hazeState != null) {
-                    Modifier.hazeBlur(
-                        input = HazeInput.Backdrop(hazeState),
-                        style = androidx.compose.runtime.remember {
-                            HazeBlurStyle { blurRadius(18.dp) }
-                        },
-                    )
+                    Modifier.hazeEffect(state = hazeState) {
+                        style = HazeStyle(
+                            backgroundColor = MuseTones.surface.copy(alpha = 0.55f),
+                            blurRadius = 18.dp,
+                            noiseFactor = 0.06f,
+                            tints = emptyList(),
+                        )
+                    }
                 } else {
                     Modifier
                 },
