@@ -18,6 +18,7 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material.icons.Icons
@@ -189,32 +190,73 @@ class NmRenderTest {
             androidx.compose.runtime.withFrameNanos { }
             scroll.scrollTo(320)
         }
+        // Mirrors SettingsScaffold after the "surface to the top" change: the
+        // content is clipped at y=0 and the 64dp clearance sits inside the scroll,
+        // so a row can genuinely sit half under the disc.
         Box(Modifier.fillMaxSize()) {
             Column(
                 Modifier
                     .fillMaxSize()
-                    .padding(top = 64.dp)
                     .verticalScroll(scroll)
                     .hazeSource(haze),
             ) {
-                MuseCard {
-                    MuseRow(strings.getString(R.string.nm_models_title), {}, NmIcons.Psychology)
-                    MuseRowDivider()
-                    MuseRow(strings.getString(R.string.settings_soul), {}, NmIcons.AutoAwesome)
-                    MuseRowDivider()
-                    MuseRow(strings.getString(R.string.nm_avatar_title), {}, NmIcons.Face)
-                    MuseRowDivider()
-                    MuseRow(strings.getString(R.string.settings_memory), {}, NmIcons.Psychology)
-                    MuseRowDivider()
-                    MuseRow(strings.getString(R.string.nm_sysfiles_title), {}, NmIcons.Description)
-                    MuseRowDivider()
-                    MuseRow(strings.getString(R.string.settings_skills), {}, NmIcons.Extension)
-                    // enough rows that the list actually overflows and can scroll
-                    repeat(10) {
-                        MuseRowDivider()
-                        MuseRow(strings.getString(R.string.settings_soul), {}, NmIcons.AutoAwesome)
-                    }
+                Spacer(Modifier.height(64.dp))
+                io.github.nanomuse.ui.muse.MuseCard {
+                    Row1(strings, R.string.nm_models_title, NmIcons.Psychology)
+                    io.github.nanomuse.ui.muse.MuseRowDivider()
+                    Row1(strings, R.string.settings_soul, NmIcons.AutoAwesome)
+                    io.github.nanomuse.ui.muse.MuseRowDivider()
+                    Row1(strings, R.string.nm_avatar_title, NmIcons.Face)
+                    io.github.nanomuse.ui.muse.MuseRowDivider()
+                    Row1(strings, R.string.settings_memory, NmIcons.Psychology)
+                    io.github.nanomuse.ui.muse.MuseRowDivider()
+                    Row1(strings, R.string.nm_sysfiles_title, NmIcons.Description)
+                    io.github.nanomuse.ui.muse.MuseRowDivider()
+                    Row1(strings, R.string.settings_skills, NmIcons.Extension)
+                    io.github.nanomuse.ui.muse.MuseRowDivider()
+                    Row1(strings, R.string.nm_connectors_title, NmIcons.Link)
+                    io.github.nanomuse.ui.muse.MuseRowDivider()
+                    Row1(strings, R.string.nm_hands_title, NmIcons.TouchApp)
+                    io.github.nanomuse.ui.muse.MuseRowDivider()
+                    Row1(strings, R.string.nm_pc_title, NmIcons.Computer)
+                    io.github.nanomuse.ui.muse.MuseRowDivider()
+                    Row1(strings, R.string.nm_coding_title, NmIcons.Terminal)
+                    io.github.nanomuse.ui.muse.MuseRowDivider()
+                    Row1(strings, R.string.settings_env_vars, NmIcons.Terminal)
                 }
+                io.github.nanomuse.ui.muse.MuseGap()
+                io.github.nanomuse.ui.muse.MuseCard {
+                    Row1(strings, R.string.settings_section_permissions, NmIcons.Shield)
+                    io.github.nanomuse.ui.muse.MuseRowDivider()
+                    Row1(strings, R.string.bg_section_header, NmIcons.BatteryFull)
+                    io.github.nanomuse.ui.muse.MuseRowDivider()
+                    Row1(strings, R.string.settings_section_storage, NmIcons.Inventory2)
+                    io.github.nanomuse.ui.muse.MuseRowDivider()
+                    Row1(strings, R.string.settings_shared_folders, NmIcons.Folder)
+                    io.github.nanomuse.ui.muse.MuseRowDivider()
+                    Row1(strings, R.string.settings_mount_external_folders, NmIcons.FolderShared)
+                    io.github.nanomuse.ui.muse.MuseRowDivider()
+                    Row1(strings, R.string.settings_backup_restore, NmIcons.Backup)
+                }
+                io.github.nanomuse.ui.muse.MuseGap()
+                io.github.nanomuse.ui.muse.MuseCard {
+                    Row1(strings, R.string.settings_section_appearance, NmIcons.Palette)
+                    io.github.nanomuse.ui.muse.MuseRowDivider()
+                    Row1(strings, R.string.nm_data_title, NmIcons.Storage)
+                    io.github.nanomuse.ui.muse.MuseRowDivider()
+                    Row1(strings, R.string.nm_access_settings_title, NmIcons.Shield)
+                    io.github.nanomuse.ui.muse.MuseRowDivider()
+                    Row1(strings, R.string.nm_network_title, NmIcons.Language)
+                    io.github.nanomuse.ui.muse.MuseRowDivider()
+                    Row1(strings, R.string.settings_section_logs, NmIcons.Description)
+                }
+                io.github.nanomuse.ui.muse.MuseGap()
+                io.github.nanomuse.ui.muse.MuseCard {
+                    Row1(strings, R.string.nm_announcements_title, NmIcons.Info)
+                    io.github.nanomuse.ui.muse.MuseRowDivider()
+                    Row1(strings, R.string.settings_about_minis, NmIcons.Info)
+                }
+                Spacer(Modifier.height(24.dp))
             }
             io.github.nanomuse.ui.muse.MuseBackDisc(
                 onClick = {},
@@ -225,6 +267,11 @@ class NmRenderTest {
                     .zIndex(2f),
             )
         }
+    }
+
+    @Composable
+    private fun Row1(strings: android.content.Context, title: Int, icon: androidx.compose.ui.graphics.vector.ImageVector) {
+        io.github.nanomuse.ui.muse.MuseRow(strings.getString(title), {}, icon)
     }
 
     @Composable

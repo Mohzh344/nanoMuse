@@ -136,35 +136,37 @@ fun SettingsScaffold(
         // keyboard" rect to scroll a focused TextField into. Without it,
         // adjustResize + edge-to-edge leaves the scrollable column at
         // full height behind the IME and bringIntoView is a no-op.
-        val baseMod = Modifier
-            .fillMaxSize()
-            .padding(padding)
-            .imePadding()
-        Box(Modifier.fillMaxSize().padding(padding)) {
+        val topPad = padding.calculateTopPadding()
+        val bottomPad = padding.calculateBottomPadding()
+        Box(Modifier.fillMaxSize()) {
             Column(
                 modifier = if (scrollable) {
                     Modifier
                         .fillMaxSize()
                         .imePadding()
-                        // Clear the floating disc so the first row starts clean; rows
-                        // only pass behind it once the list scrolls.
-                        .padding(top = 64.dp)
+                        // nanoMuse: the surface runs to the top of the screen and the
+                        // clearance lives INSIDE the scroll content, so rows slide under
+                        // the floating disc instead of being clipped at a hard line.
                         .verticalScroll(pageScroll)
                         .hazeSource(hazeState)
                 } else {
-                    Modifier.fillMaxSize().imePadding()
+                    Modifier.fillMaxSize().padding(padding).imePadding()
                 },
-                content = content,
+                content = {
+                    if (scrollable) Spacer(Modifier.height(topPad + 64.dp))
+                    content()
+                    if (scrollable) Spacer(Modifier.height(bottomPad))
+                },
             )
-            // nanoMuse: the back control floats above the page, offset from the top
-            // edge, so rows scroll behind it and the haze blurs them.
+            // nanoMuse: the back control floats in the bar band, above the page, so
+            // rows scroll behind it and the haze blurs them.
             if (onBack != null && navigation == null) {
                 io.github.nanomuse.ui.muse.MuseBackDisc(
                     onClick = onBack,
                     hazeState = hazeState,
                     modifier = Modifier
                         .align(androidx.compose.ui.Alignment.TopStart)
-                        .padding(start = 16.dp, top = 14.dp)
+                        .padding(start = 16.dp, top = (topPad - 50.dp).coerceAtLeast(0.dp))
                         .zIndex(2f),
                 )
             }
