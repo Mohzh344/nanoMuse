@@ -21,6 +21,28 @@ def hierarchy():
     return adb("exec-out", "cat", DUMP)
 
 
+def center_of(node):
+    x0, y0, x1, y1 = map(int, re.findall(r"\d+", node.get("bounds")))
+    return (x0 + x1) // 2, (y0 + y1) // 2
+
+
+def open_settings(title, lang):
+    # On a clean install the welcome view can consume the initial deep link.
+    # Follow its actual Settings button rather than bypassing first-run routing.
+    for _ in range(12):
+        xml = hierarchy()
+        nodes = list(ET.fromstring(xml).iter("node"))
+        for node in nodes:
+            if node.get("content-desc") == title and node.get("package") == PKG:
+                x, y = center_of(node)
+                adb("shell", "input", "tap", str(x), str(y))
+                return
+        (OUT / f"settings-{lang}-entry.xml").write_bytes(xml)
+        time.sleep(2)
+    (OUT / f"settings-{lang}-entry-failed.png").write_bytes(adb("exec-out", "screencap", "-p"))
+    raise RuntimeError(f"No Settings button on the live welcome screen: {lang}")
+
+
 def confirm(title, back, lang, state):
     for _ in range(8):
         xml = hierarchy()
@@ -29,11 +51,11 @@ def confirm(title, back, lang, state):
         matches = [n for n in nodes if n.get("text") == title and n.get("package") == PKG]
         discs = [n for n in nodes if n.get("content-desc") == back and n.get("package") == PKG]
         if matches and discs:
-            x0, y0, x1, y1 = map(int, re.findall(r"\d+", discs[0].get("bounds")))
-            center = ((x0 + x1) // 2, (y0 + y1) // 2)
+            center = center_of(discs[0])
             assert center[1] < 250 and (center[0] > 540) == (lang == "ar"), center
             return center
         time.sleep(2)
+    (OUT / f"settings-{lang}-{state}-failed.png").write_bytes(adb("exec-out", "screencap", "-p"))
     raise RuntimeError(f"Missing real Settings title or back control: {lang} {state}")
 
 
@@ -50,7 +72,9 @@ for lang in ("en", "ar"):
 <map><int name="theme_mode" value="2"/><string name="app_language">{lang}</string></map>'''
     adb("shell", "run-as", PKG, "tee", "shared_prefs/appearance_prefs.xml", data=prefs.encode())
     adb("shell", "cmd", "locale", "set-app-locales", PKG, "--user", "0", "--locales", lang)
-    adb("shell", "am", "start", "-W", "-a", "android.intent.action.VIEW", "-d", "nanomuse://settings", PKG)
+    launch = adb("shell", "am", "start", "-W", "-n", f"{PKG}/com.openminis.app.MainActivity")
+    print(launch.decode(errors="replace"), flush=True)
+    open_settings(title, lang)
     top = confirm(title, back, lang, "top")
     (OUT / f"settings-{lang}-top.png").write_bytes(adb("exec-out", "screencap", "-p"))
     adb("shell", "input", "swipe", "540", "1520", "540", "900", "650")
