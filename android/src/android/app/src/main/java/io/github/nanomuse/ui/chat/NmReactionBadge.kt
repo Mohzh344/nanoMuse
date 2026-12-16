@@ -12,9 +12,11 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.foundation.layout.defaultMinSize
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.offset
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
@@ -39,15 +41,17 @@ fun NmReactionBadge(messageId: String, refresh: Int = 0) {
     // and not as a glyph floating on the page.
     Row(
         modifier = Modifier
-            .offset(y = (-16).dp)
-            .padding(start = 14.dp)
-            .defaultMinSize(minWidth = 34.dp, minHeight = 24.dp)
+            // Half the chip sits on the bubble's bottom edge, the way Muse hangs it.
+            .offset(y = (-14).dp)
+            .padding(start = 16.dp)
+            .height(24.dp)
             .clip(RoundedCornerShape(999.dp))
             .background(MuseTones.disc)
             .border(0.75.dp, MuseTones.hairline, RoundedCornerShape(999.dp))
-            .padding(horizontal = 9.dp, vertical = 2.dp),
+            .padding(horizontal = 8.dp),
         horizontalArrangement = Arrangement.Center,
+        verticalAlignment = Alignment.CenterVertically,
     ) {
-        Text(emoji, fontSize = 13.sp)
+        Text(emoji, fontSize = 13.sp, lineHeight = 13.sp)
     }
 }
