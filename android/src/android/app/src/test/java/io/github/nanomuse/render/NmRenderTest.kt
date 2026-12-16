@@ -158,6 +158,16 @@ class NmRenderTest {
         }
     }
 
+    /** The bidi case from his screenshot: Arabic prose carrying numbers, brackets and Latin words. */
+    private val mixed = """
+        النظام: Linux على نواة Ubuntu 24.04 (معالج aarch64)
+        مدة التشغيل: يومان و55 دقيقة دون انقطاع
+        القرص: 193GB إجمالي — مستخدم 35GB (19%) — 158GB متبقٍ
+        كل ما يمكنني فعله على الحاسوب:
+        1. تشغيل أوامر shell — كما فعلت الآن
+        2. نقل الملفات — رفع ملفات إليه أو سحب منها إلى هذه المحادثة
+    """.trimIndent()
+
     @Composable
     private fun ChatBubbles() {
         // Mirrors how ChatScreen lays a turn out: the assistant's bubble on the
