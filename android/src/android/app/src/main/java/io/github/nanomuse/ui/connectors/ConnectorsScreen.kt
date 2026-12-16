@@ -366,7 +366,7 @@ private fun LetterMark(connector: Connector, size: androidx.compose.ui.unit.Dp) 
                 painter = androidx.compose.ui.res.painterResource(mark),
                 contentDescription = null,
                 tint = ink,
-                modifier = Modifier.size(size * 0.62f),
+                modifier = Modifier.size(size * 0.66f),
             )
         } else {
             Text(
