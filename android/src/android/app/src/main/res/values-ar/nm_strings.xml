@@ -6,8 +6,8 @@
     <string name="nm_about_license">الرخصة</string>
     <string name="nm_about_upstream">مبني على OpenMinis 1.13</string>
     <string name="nm_about_upstream_detail">GPL-3.0 · مُعدّل منذ 24-09-2026 · المصدر على GitHub</string>
-    <string name="nm_about_trademark">غير تابع لـ Meta</string>
-    <string name="nm_about_trademark_detail">Muse هي علامة تجارية لشركة Meta Platforms, Inc. أما nanoMuse فهو مشروع برمجيات حرة مستقل.</string>
+    <string name="nm_about_trademark">مشروع مستقل</string>
+    <string name="nm_about_trademark_detail">nanoMuse مشروع برمجيات حرة مستقل.</string>
 
     <!-- Chat header -->
     <string name="nm_avatar_content_description">وكيلك. انقر لتغيير اسمه أو أيقونته أو نمطه.</string>
@@ -423,7 +423,7 @@
     <string name="nm_version_failed">تعذر التحقق، انقر للمحاولة مرة أخرى</string>
     <string name="nm_appearance_section_home">الرئيسية</string>
     <string name="nm_appearance_header_model_title">إظهار النموذج تحت الاسم</string>
-    <string name="nm_appearance_header_model_footer">تعرض Muse الاسم فقط. قم بتفعيل هذا الخيار لرؤية مجموعة النموذج والمزود والنموذج تحته؛ انقر عليها للتبديل. عندما يكون معطلاً، يكون النموذج موجوداً تحت ••• ← النموذج وفي الإعدادات.</string>
+    <string name="nm_appearance_header_model_footer">يعرض الشريط العلوي الاسم فقط افتراضيًا. فعّل هذا الخيار لعرض مجموعة النماذج والمزوّد والنموذج أسفل الاسم، واضغط عليها للتبديل. عند إيقاف الخيار، تجد النموذج في قائمة المزيد وفي الإعدادات.</string>
     <string name="nm_appearance_section_chat">المحادثة</string>
     <string name="nm_appearance_steps_title">إظهار خطوات الوكيل</string>
     <string name="nm_appearance_steps_footer">عندما يكون معطلاً، تحتفظ الدردشة بالردود فقط، ويظهر السطر أسفل الوجه ما يفعله الوكيل حالياً. عندما يكون مفعلاً، تظهر كل خطوة في الدردشة: كل أداة يستخدمها، وتفكيره، وشريط فوق مربع الإدخال يفتح تفاصيل الخطوة.</string>
@@ -443,7 +443,7 @@
     <string name="nm_avatar_size_large">كبير</string>
     <string name="nm_avatar_size_extra_large">كبير جداً</string>
     <string name="nm_avatar_size_hidden">مخفي</string>
-    <string name="nm_avatar_style_muse">لعبة ثلاثية الأبعاد (Muse)</string>
+    <string name="nm_avatar_style_muse">لعبة ثلاثية الأبعاد</string>
     <!-- The agent's page -->
     <string name="nm_profile_online">متصل</string>
     <string name="nm_profile_edit">تعديل</string>
@@ -1168,9 +1168,9 @@
     <string name="nm_models_hands_title">تشغيل الشاشة</string>
     <string name="nm_models_hands_sub">ينظر إلى الشاشة ويتصرف نيابة عنك. يتطلب نموذجا قادرا على رؤية الصور.</string>
     <string name="nm_models_image_title">إنشاء الصور</string>
-    <string name="nm_models_image_sub">صور لشخصية Muse الخاصة بك والصور التي تطلبها.</string>
+    <string name="nm_models_image_sub">صور لوكيلك والصور التي تطلبها.</string>
     <string name="nm_models_video_title">إنشاء مقاطع فيديو</string>
-    <string name="nm_models_video_sub">مقاطع قصيرة لشخصية Muse الخاصة بك.</string>
+    <string name="nm_models_video_sub">مقاطع قصيرة لوكيلك.</string>
     <string name="nm_models_chat_applies">ينطبق على المحادثة الرئيسية والمحادثات الجديدة؛ بينما تحتفظ المحادثة الجانبية بنموذجها.</string>
     <string name="nm_models_media_more">المزيد من خيارات الصور ومقاطع الفيديو</string>
     <string name="nm_models_media_more_sub">اكتب اسم نموذج، أو تعرف على ما يتوقف بدون كل نموذج، أو تحقق مرة أخرى من نماذج الفيديو التي يمكن للمفتاح استخدامها.</string>

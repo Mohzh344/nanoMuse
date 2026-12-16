@@ -150,7 +150,12 @@ jobs:
             exit 1
           fi
           SRC="${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/tree/${GITHUB_SHA}"
-          printf '%s\n\n%s\n\n%s\n'             "Signed Android arm64-v8a release APK. Version $VERSION, build $CODE."             "Exact corresponding source: [$GITHUB_SHA]($SRC). GNU GPL version 3 or later; see the LICENSE and NOTICE in that source tree."             "The step-by-step build is in the release workflow at that commit." > /tmp/release-notes.md
-          gh release create "$TAG" "$APK" --repo "$GITHUB_REPOSITORY"             --target "$GITHUB_SHA" --title "nanoMuse Android $VERSION (build $CODE, ARM64)"             --notes-file /tmp/release-notes.md
+          printf '%s\n\n%s\n\n%s\n' \
+            "Signed Android arm64-v8a release APK. Version $VERSION, build $CODE." \
+            "Exact corresponding source: [$GITHUB_SHA]($SRC). GNU GPL version 3 or later; see the LICENSE and NOTICE in that source tree." \
+            "The step-by-step build is in the release workflow at that commit." > /tmp/release-notes.md
+          gh release create "$TAG" "$APK" --repo "$GITHUB_REPOSITORY" \
+            --target "$GITHUB_SHA" --title "nanoMuse Android $VERSION (build $CODE, ARM64)" \
+            --notes-file /tmp/release-notes.md
           echo "release=$TAG" >> "$GITHUB_STEP_SUMMARY"
           cat /tmp/badging.txt >> "$GITHUB_STEP_SUMMARY"
