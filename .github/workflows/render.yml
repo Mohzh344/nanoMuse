@@ -62,6 +62,13 @@ jobs:
           fi
           ls -l android/src/android/app/libs/rclone.aar
 
+      # The jars are 120 MB each and Maven Central rate-limits shared runners, so
+      # keep them between runs.
+      - uses: actions/cache@v4
+        with:
+          path: robolectric-deps
+          key: robolectric-jars-14-10818077-15-12650502
+
       - name: Fetch Robolectric's android-all jars here, since the runner gets 429s from Maven Central
         run: |
           set -euo pipefail
