@@ -55,6 +55,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontFamily
@@ -258,15 +259,37 @@ private fun ConnectorRow(connector: Connector, state: Connectors.State, onClick:
     }
 }
 
-/** The brand colour behind the service's initial — the catalogue carries no artwork. */
+/**
+ * The service's tile: the brand's own colour behind the brand's mark, tinted
+ * white or black by that colour's luminance so it stays legible on the dark
+ * canvas (a black Notion tile keeps a white N, a yellow Hugging Face tile gets a
+ * black emoji). Connectors with no mark in either icon set keep the initial.
+ */
 @Composable
 private fun LetterMark(connector: Connector, size: androidx.compose.ui.unit.Dp) {
     val tint = remember(connector.color) { runCatching { Color(android.graphics.Color.parseColor(connector.color)) }.getOrDefault(Color(0xFF6B6B6B)) }
+    val ink = if (tint.luminance() > 0.55f) Color(0xFF0A0A0A) else Color.White
+    val mark = ConnectorIcons.forId(connector.id)
     Box(
         modifier = Modifier.size(size).clip(RoundedCornerShape(size / 3.4f)).background(tint),
         contentAlignment = Alignment.Center,
     ) {
-        Text(connector.name.first().uppercaseChar().toString(), color = Color.White, fontSize = (size.value * 0.46f).sp, fontWeight = FontWeight.SemiBold)
+        if (mark != null) {
+            Icon(
+                painter = androidx.compose.ui.res.painterResource(mark),
+                contentDescription = null,
+                tint = ink,
+                modifier = Modifier.size(size * 0.58f),
+            )
+        } else {
+            Text(
+                connector.name.first().uppercaseChar().toString(),
+                color = ink,
+                fontFamily = io.github.nanomuse.ui.muse.NmType.forText(connector.name),
+                fontSize = (size.value * 0.46f).sp,
+                fontWeight = FontWeight.SemiBold,
+            )
+        }
     }
 }
 
