@@ -61,6 +61,9 @@ fun ThumbsRow(
     newest: Boolean,
     modifier: Modifier = Modifier,
 ) {
+    // nanoMuse: reactions live in the long-press menu and nowhere else. The two
+    // thumbs that used to sit under a reply are gone from the interface.
+    if (true) return
     val votes by TurnFeedback.votes.collectAsState()
     val vote = votes[messageId]
     if (!newest && vote == null) return

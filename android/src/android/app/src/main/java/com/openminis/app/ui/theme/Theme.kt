@@ -169,8 +169,28 @@ fun MinisTheme(
     // ink flips to black or white by the fill's luminance so the text stays
     // readable on any hue he chooses (see UserBubbleColor).
     UserBubbleColor.init(androidx.compose.ui.platform.LocalContext.current)
+    // nanoMuse: the AMOLED option, live from the first frame.
+    NmAmoled.init(androidx.compose.ui.platform.LocalContext.current)
+    val amoled = darkTheme && NmAmoled.enabled.value
     val custom = UserBubbleColor.override.value
-    val chatPalette = if (custom == null) basePalette else basePalette.copy(
+    val base = if (amoled) {
+        basePalette.copy(
+            background = androidx.compose.ui.graphics.Color(0xFF000000),
+            userBubble = androidx.compose.ui.graphics.Color(0xFF1B1B1D),
+            assistantBubble = androidx.compose.ui.graphics.Color(0xFF141416),
+            secondaryBg = androidx.compose.ui.graphics.Color(0xFF0E0E10),
+            inputBg = androidx.compose.ui.graphics.Color(0xFF141416),
+            inputIconBg = androidx.compose.ui.graphics.Color(0xFF1B1B1D),
+            toolBg = androidx.compose.ui.graphics.Color(0xFF141416),
+            toolCapsuleBg = androidx.compose.ui.graphics.Color(0xFF1B1B1D),
+            codeBlockBg = androidx.compose.ui.graphics.Color(0xFF0B0B0C),
+            separator = androidx.compose.ui.graphics.Color(0xFF26262A),
+            sheetHeaderBg = androidx.compose.ui.graphics.Color(0xFF141416),
+        )
+    } else {
+        basePalette
+    }
+    val chatPalette = if (custom == null) base else base.copy(
         userBubble = custom,
         onUserBubble = UserBubbleColor.inkOn(custom),
         sendButton = custom,

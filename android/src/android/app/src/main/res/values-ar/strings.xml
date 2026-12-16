@@ -1955,4 +1955,7 @@
     <string name="nm_connectors_segment_connected">المتصلة</string>
     <string name="nm_connectors_action_view">عرض</string>
     <string name="nm_connectors_action_connect">ربط</string>
+    <string name="nm_theme_amoled_title">المظهر</string>
+    <string name="nm_theme_amoled_on">AMOLED</string>
+    <string name="nm_theme_amoled_off">داكن</string>
 </resources>

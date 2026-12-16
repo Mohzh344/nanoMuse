@@ -1955,4 +1955,7 @@
     <string name="nm_connectors_segment_connected">Connected</string>
     <string name="nm_connectors_action_view">View</string>
     <string name="nm_connectors_action_connect">Connect</string>
+    <string name="nm_theme_amoled_title">Theme</string>
+    <string name="nm_theme_amoled_on">AMOLED</string>
+    <string name="nm_theme_amoled_off">Dark</string>
 </resources>

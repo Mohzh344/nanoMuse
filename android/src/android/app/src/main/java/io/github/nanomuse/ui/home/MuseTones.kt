@@ -19,32 +19,39 @@ object MuseTones {
         @Composable @ReadOnlyComposable get() = dark
 
     /**
+     * nanoMuse: the AMOLED option — true black page, cards lifted just enough to
+     * sit above it. Everything below reads through this, so the whole app follows.
+     */
+    private val amoled: Boolean
+        @Composable @ReadOnlyComposable get() = dark && com.openminis.app.ui.theme.NmAmoled.enabled.value
+
+    /**
      * Cards, pills, round buttons, sheets, the drawer. Sampled from his Muse
      * reference (card #353638 on a #1F1F1F page); the old #1C1C1E sat on pure
      * black and read as an OLED panel rather than Muse.
      */
     val surface: Color
-        @Composable @ReadOnlyComposable get() = if (dark) Color(0xFF353638) else Color.White
+        @Composable @ReadOnlyComposable get() = if (dark) if (amoled) Color(0xFF141416) else Color(0xFF353638) else Color.White
 
     /** A selected row, the active segment, the disc under the face. */
     val fill: Color
-        @Composable @ReadOnlyComposable get() = if (dark) Color(0xFF45464A) else Color(0xFFF1F1F4)
+        @Composable @ReadOnlyComposable get() = if (dark) if (amoled) Color(0xFF232326) else Color(0xFF45464A) else Color(0xFFF1F1F4)
 
     /** The agent's message bubble and the composer pill (Muse: #E9EAEC on #FCFCFC). */
     val bubble: Color
-        @Composable @ReadOnlyComposable get() = if (dark) Color(0xFF2C2D30) else Color(0xFFE9EAEC)
+        @Composable @ReadOnlyComposable get() = if (dark) if (amoled) Color(0xFF1B1B1D) else Color(0xFF2C2D30) else Color(0xFFE9EAEC)
 
     /** The warm disc under the face (Muse's is a shade warmer than its greys). */
     val disc: Color
-        @Composable @ReadOnlyComposable get() = if (dark) Color(0xFF3D3E40) else Color(0xFFF1EFEB)
+        @Composable @ReadOnlyComposable get() = if (dark) if (amoled) Color(0xFF1A1A1C) else Color(0xFF3D3E40) else Color(0xFFF1EFEB)
 
     /** Hairlines and row separators. */
     val hairline: Color
-        @Composable @ReadOnlyComposable get() = if (dark) Color(0xFF4A4B4E) else Color(0xFFE5E5EA)
+        @Composable @ReadOnlyComposable get() = if (dark) if (amoled) Color(0xFF26262A) else Color(0xFF4A4B4E) else Color(0xFFE5E5EA)
 
     /** The grey canvas a page of white cards sits on (the feed). */
     val canvas: Color
-        @Composable @ReadOnlyComposable get() = if (dark) Color(0xFF1F1F1F) else Color(0xFFF3F3F5)
+        @Composable @ReadOnlyComposable get() = if (dark) if (amoled) Color(0xFF000000) else Color(0xFF1F1F1F) else Color(0xFFF3F3F5)
 
     /**
      * Muse's action blue (the "Let's go" button), lifted for the dark theme:

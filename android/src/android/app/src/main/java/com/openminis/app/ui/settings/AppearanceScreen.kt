@@ -407,6 +407,22 @@ fun AppearanceScreen(
         // nanoMuse: reversible chat-only colors, with light and dark variants.
         io.github.nanomuse.ui.chat.ChatBackgroundSettings()
 
+        // nanoMuse: the theme choice — Dark (Muse's own greys) or AMOLED (true black).
+        var amoledOn by remember { mutableStateOf(com.openminis.app.ui.theme.NmAmoled.enabled.value) }
+        SettingsSection(header = stringResource(R.string.appearance_section_theme)) {
+            SettingsRow(
+                title = stringResource(R.string.nm_theme_amoled_title),
+                icon = NmIcons.BrightnessAuto,
+                value = stringResource(if (amoledOn) R.string.nm_theme_amoled_on else R.string.nm_theme_amoled_off),
+                showDivider = false,
+                onClick = {
+                    val next = !amoledOn
+                    com.openminis.app.ui.theme.NmAmoled.set(context, next)
+                    amoledOn = next
+                },
+            )
+        }
+
         // nanoMuse: his own colour for the bubble around the messages he sends.
         var showBubbleColor by remember { mutableStateOf(false) }
         SettingsSection(header = stringResource(R.string.nm_appearance_section_bubble)) {
