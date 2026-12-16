@@ -2,7 +2,7 @@
 
 **A Muse-inspired redesign, with Arabic support, an AMOLED theme, and emoji reactions.**
 
-[العربية](#arabic) · [Download signed ARM64 APK](https://github.com/Mohzh344/nanoMuse/releases/download/v1.0.11-arm64/app-release.apk) · [All releases](https://github.com/Mohzh344/nanoMuse/releases)
+[العربية](#arabic) · [Download signed ARM64 APK](https://github.com/Mohzh344/nanoMuse/releases/download/v1.0.11-build60-arm64/app-release.apk) · [All releases](https://github.com/Mohzh344/nanoMuse/releases)
 
 This is an independent Android fork of the open-source [nanoMuse](https://github.com/nano-muse/nanoMuse) personal agent. The interface is inspired by Muse. This project is not affiliated with or endorsed by Meta.
 
@@ -18,7 +18,7 @@ This is an independent Android fork of the open-source [nanoMuse](https://github
 - **Real logos for 58 connectors** replace letter tiles.
 - **Material Symbols Rounded throughout**, with a specific glyph for each conversation action, including protection, token usage, Skills, MCP servers, Memory, and Read replies.
 - **Compact, animated composer menu**, plus a grey rounded conversation menu with circular icon chips.
-- **A floating Back disc** with backdrop blur and a soft shadow; the header keeps its title clear while the list scrolls beneath it.
+- **A floating Back disc** with backdrop blur and a soft shadow, whose press indication stays inside the circle; the Settings title band is solid and fades below it, so scrolling rows never show through the title.
 - **Cleaner Settings labels** in English sentence case, correctly mirrored Arabic rows, and a selectable color for your own chat bubbles.
 
 ## Screenshots
@@ -32,14 +32,14 @@ This is an independent Android fork of the open-source [nanoMuse](https://github
 ## Install
 
 1. Use a phone running **Android 8.0 or later** with an **ARM64 (`arm64-v8a`)** system. This APK is not for 32-bit or x86 devices.
-2. Download and open [`app-release.apk`](https://github.com/Mohzh344/nanoMuse/releases/download/v1.0.11-arm64/app-release.apk). If Android asks, allow installs from the browser or file manager you used. You can turn that permission off again afterward.
+2. Download and open [`app-release.apk`](https://github.com/Mohzh344/nanoMuse/releases/download/v1.0.11-build60-arm64/app-release.apk). If Android asks, allow installs from the browser or file manager you used. You can turn that permission off again afterward.
 3. Open nanoMuse. Use **Settings → Appearance → Language** to choose Arabic. **Appearance** also holds the theme and bubble color options.
 
 An update from this fork normally keeps your data. The official upstream APK uses a different signing key, so Android may refuse to install this fork over it. Back up what you need before uninstalling either app; uninstalling can erase its local data.
 
 ## Source and license
 
-- [Exact source of the current APK](https://github.com/Mohzh344/nanoMuse/commit/c5e9b3b7a926b566f06e8348488827386055f107). Clone this fork with `git clone --recurse-submodules https://github.com/Mohzh344/nanoMuse.git`; see [build instructions](android/BUILDING.md) and the [release workflow](.github/workflows/release-apk.yml).
+- [Exact source of the current APK](https://github.com/Mohzh344/nanoMuse/commit/5e2fc2a91de1576fc9c08811dc0a968d5410fe06). Clone this fork with `git clone --recurse-submodules https://github.com/Mohzh344/nanoMuse.git`; see [build instructions](android/BUILDING.md) and the [release workflow](.github/workflows/release-apk.yml).
 - Based on [nano-muse/nanoMuse](https://github.com/nano-muse/nanoMuse). Credit goes to the nanoMuse and OpenMinis contributors. For desktop, iOS, and web versions, see upstream.
 - Licensed under **GNU GPL version 3 or later**. See [LICENSE](LICENSE), [NOTICE](NOTICE), and the [third-party notices](THIRD_PARTY_NOTICES.md).
 
@@ -61,17 +61,17 @@ An update from this fork normally keeps your data. The official upstream APK use
 <li><b>الشعارات الحقيقية لـ58 خدمة متكاملة</b> بدل المربعات التي تحمل الحروف الأولى.</li>
 <li><b>أيقونات Material Symbols Rounded في أنحاء التطبيق.</b> لكل إجراء في قائمة المحادثة رمز يدل عليه، مثل الحماية واستخدام الرموز والمهارات وخوادم MCP والذاكرة وقراءة الردود.</li>
 <li><b>قائمة مرفقات مدمجة ومتحرّكة</b>، وقائمة محادثة رمادية بحواف مستديرة وأيقونات داخل دوائر.</li>
-<li><b>زر رجوع عائم</b> يموّه المحتوى خلفه وله ظل خفيف، ويبقى عنوان الصفحة واضحًا بينما تمرّ القائمة أسفله.</li>
+<li><b>زر رجوع عائم</b> يموّه المحتوى خلفه وله ظل خفيف، ويبقى أثر الضغط داخل الدائرة. ويبقى عنوان الصفحة صلبًا مع تلاشٍ أسفله، فلا تظهر صفوف القائمة خلفه أثناء التمرير.</li>
 <li><b>تسميات إنجليزية متّسقة في الإعدادات</b>، وصفوف تنعكس في الواجهة العربية، وخيار لتغيير لون فقاعة رسائلك.</li>
 </ul>
 <h3>التثبيت</h3>
 <ol>
 <li>تحتاج إلى هاتف يعمل بنظام <b>أندرويد 8.0 أو أحدث</b> وبمعمارية <b><code>arm64-v8a</code></b>. لا تعمل هذه الحزمة على أجهزة 32 بت أو أجهزة x86.</li>
-<li>نزّل <a href="https://github.com/Mohzh344/nanoMuse/releases/download/v1.0.11-arm64/app-release.apk">ملف APK الموقّع</a> من <a href="https://github.com/Mohzh344/nanoMuse/releases">إصدارات هذا الفرع</a> وافتحه على هاتفك. إن طلب أندرويد السماح بالتثبيت من المتصفّح أو مدير الملفات الذي استخدمته، يمكنك إلغاء الإذن بعد التثبيت.</li>
+<li>نزّل <a href="https://github.com/Mohzh344/nanoMuse/releases/download/v1.0.11-build60-arm64/app-release.apk">ملف APK الموقّع</a> من <a href="https://github.com/Mohzh344/nanoMuse/releases">إصدارات هذا الفرع</a> وافتحه على هاتفك. إن طلب أندرويد السماح بالتثبيت من المتصفّح أو مدير الملفات الذي استخدمته، يمكنك إلغاء الإذن بعد التثبيت.</li>
 <li>افتح التطبيق، ثم اختر <b>العربية</b> من <b>الإعدادات ← المظهر ← اللغة</b>. ومن <b>المظهر</b> يمكنك أيضًا اختيار السمة ولون فقاعة رسائلك.</li>
 </ol>
 <p>عادةً يحتفظ التحديث فوق إصدار سابق من هذا الفرع ببياناتك. النسخة الرسمية موقّعة بمفتاح مختلف، لذلك قد يرفض أندرويد تثبيت هذا الفرع فوقها. خذ نسخة احتياطية مما تحتاجه قبل إزالة أي نسخة، لأن إزالة التطبيق قد تمحو بياناته المحلية.</p>
 <h3>المصدر والترخيص</h3>
-<p><a href="https://github.com/Mohzh344/nanoMuse/commit/c5e9b3b7a926b566f06e8348488827386055f107">الشيفرة المصدرية المطابقة لملف APK الحالي</a> متوفرة في هذا المستودع، مع <a href="android/BUILDING.md">تعليمات البناء</a>. يستند هذا الفرع إلى <a href="https://github.com/nano-muse/nanoMuse">nanoMuse</a> ويحفظ حقوق ونَسب مساهمي nanoMuse وOpenMinis. تتوفر نسخ سطح المكتب وiOS والويب في المشروع الأصلي.</p>
+<p><a href="https://github.com/Mohzh344/nanoMuse/commit/5e2fc2a91de1576fc9c08811dc0a968d5410fe06">الشيفرة المصدرية المطابقة لملف APK الحالي</a> متوفرة في هذا المستودع، مع <a href="android/BUILDING.md">تعليمات البناء</a>. يستند هذا الفرع إلى <a href="https://github.com/nano-muse/nanoMuse">nanoMuse</a> ويحفظ حقوق ونَسب مساهمي nanoMuse وOpenMinis. تتوفر نسخ سطح المكتب وiOS والويب في المشروع الأصلي.</p>
 <p>الترخيص هو <b>GNU GPL، الإصدار الثالث أو أي إصدار لاحق</b>. راجع <a href="LICENSE">الترخيص</a> و<a href="NOTICE">إشعار حقوق النشر</a> و<a href="THIRD_PARTY_NOTICES.md">إشعارات المكونات الخارجية</a>.</p>
 </div>
