@@ -183,7 +183,8 @@ for lang in ("en", "ar"):
     d = density()
     w, h = screen_px()
 
-    # 1. The panel is narrow: the tab rows span the drawer minus its 12dp margins.
+    # 1. The panel is narrow. The scrim's own bounds start where the panel ends, so it is
+    #    the exact edge, in either direction.
     tabs = [
         node_with_text(s["nm_drawer_main_chat"]),
         node_with_text(s["nm_tab_feed"]),
@@ -191,13 +192,20 @@ for lang in ("en", "ar"):
         node_with_text(s["nm_tab_goals"]),
         node_with_text(s["nm_tab_library"]),
     ]
-    x0, _, x1, _ = bounds(tabs[0])
-    panel = (x1 - x0) + 24 * d
+    scrim = next(
+        (n for n in all_nodes if (n.get("content-desc") or "").startswith("Close navigation")),
+        None,
+    )
+    assert scrim is not None, f"No scrim node to measure the panel against: {lang}"
+    sx0, _, sx1, _ = bounds(scrim)
+    # English: panel on the left, scrim from the panel's right edge to the screen's right.
+    # Arabic: mirrored, so the scrim runs from the screen's left edge to the panel's left edge.
+    panel = sx0 if lang != "ar" else w - sx1
     assert abs(panel - 0.80 * w) <= 20, f"Panel width {panel:.0f}px, expected {0.80 * w:.0f}px: {lang}"
     if lang == "ar":
-        assert abs(x1 + 12 * d - w) <= 12, f"Drawer is not on the right in Arabic: {x1} vs {w}"
+        assert sx1 <= 0.35 * w, f"Drawer is not on the right in Arabic: scrim ends at {sx1}"
     else:
-        assert abs(x0 - 12 * d) <= 12, f"Drawer is not on the left in English: {x0}"
+        assert sx0 >= 0.65 * w, f"Drawer is not on the left in English: scrim starts at {sx0}"
 
     # 2. The five destinations are listed in Muse's order, between the device row and
     #    the side-chats section.

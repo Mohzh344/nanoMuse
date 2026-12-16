@@ -294,7 +294,7 @@ fun SideChatDrawer(
         NmDrawerRow(
             label = stringResource(R.string.nm_drawer_main_chat),
             // Muse's main chat is a filled speech bubble, not a house.
-            icon = NmIcons.ChatBubble,
+            icon = NmChatBubbleFilled,
             selected = selectedTab == HomeTab.CHAT && mainSelected,
             muted = nmMuted,
             ink = nmInk,
@@ -636,4 +636,30 @@ fun NmDrawerRow(
             )
         }
     }
+}
+
+/**
+ * Muse's main-chat glyph: Material Symbols Rounded `chat_bubble` at FILL 1, the solid bubble.
+ * NmIcons carries the outlined one only and that file is generated from the official sources,
+ * so the filled variant lives here instead of being hand-added to the generated set.
+ */
+private val NmChatBubbleFilled: androidx.compose.ui.graphics.vector.ImageVector by lazy {
+    androidx.compose.ui.graphics.vector.ImageVector.Builder(
+        name = "nm.chat_bubble_filled",
+        defaultWidth = 24.dp,
+        defaultHeight = 24.dp,
+        viewportWidth = 960f,
+        viewportHeight = 960f,
+    ).apply {
+        addGroup(translationX = 0f, translationY = 960f)
+        addPath(
+            pathData = androidx.compose.ui.graphics.vector.PathParser().parsePathString(
+                "M241.54-260l-80.08 80.07q-17.07 17.08-39.27 7.74Q100-181.54 100-205.85v-581.84" +
+                    "Q100-818 121-839q21-21 51.31-21h615.38Q818-860 839-839q21 21 21 51.31v455.38" +
+                    "Q860-302 839-281q-21 21-51.31 21H241.54Z",
+            ).toNodes(),
+            fill = SolidColor(Color.Black),
+        )
+        clearGroup()
+    }.build()
 }
