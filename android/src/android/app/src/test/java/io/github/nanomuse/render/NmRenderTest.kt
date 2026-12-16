@@ -1,5 +1,7 @@
 package io.github.nanomuse.render
 
+import androidx.compose.material3.Icon
+import androidx.compose.foundation.layout.size
 import android.content.res.Configuration
 import android.graphics.Bitmap
 import androidx.compose.foundation.background
