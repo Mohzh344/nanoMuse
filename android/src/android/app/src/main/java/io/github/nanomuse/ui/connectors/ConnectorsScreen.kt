@@ -277,7 +277,7 @@ fun ConnectorsScreen(onBack: () -> Unit, onOpenMcp: () -> Unit) {
 }
 
 @Composable
-private fun ConnectorRow(connector: Connector, state: Connectors.State, onClick: () -> Unit) {
+internal fun ConnectorRow(connector: Connector, state: Connectors.State, onClick: () -> Unit) {
     Row(
         modifier = Modifier
             .fillMaxWidth()

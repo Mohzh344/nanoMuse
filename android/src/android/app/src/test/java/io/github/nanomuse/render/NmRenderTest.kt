@@ -189,6 +189,39 @@ class NmRenderTest {
         }
     }
 
+    @Composable
+    private fun ConnectorList(strings: android.content.Context) {
+        val catalogue = io.github.nanomuse.connectors.ConnectorsCatalogue.parse(
+            strings.assets.open("nanomuse/connectors.json").bufferedReader().readText(),
+        ).second
+        val shown = catalogue.filter { it.id in setOf("notion", "linear", "atlassian", "asana", "monday", "clickup", "todoist", "airtable", "hubspot", "slack", "github", "figma") }
+        Column(Modifier.fillMaxWidth()) {
+            Text(
+                text = strings.getString(R.string.nm_connectors_title),
+                style = MaterialTheme.typography.titleLarge,
+                color = MaterialTheme.colorScheme.onSurface,
+                modifier = Modifier.padding(start = 20.dp, top = 20.dp, bottom = 8.dp),
+            )
+            MuseSectionLabel(strings.getString(R.string.nm_connectors_segment_available))
+            MuseCard {
+                shown.forEachIndexed { index, connector ->
+                    if (index > 0) MuseRowDivider(inset = 64.dp)
+                    io.github.nanomuse.ui.connectors.ConnectorRow(
+                        connector = connector,
+                        state = if (index % 3 == 0) io.github.nanomuse.connectors.Connectors.State.Connected
+                        else io.github.nanomuse.connectors.Connectors.State.Off,
+                    ) {}
+                }
+            }
+        }
+    }
+
+    @Test
+    fun connectorsEnglish() = shot("connectors-en", rtl = false) { ConnectorList(localized("en")) }
+
+    @Test
+    fun connectorsArabic() = shot("connectors-ar", rtl = true) { ConnectorList(localized("ar")) }
+
     @Test
     fun settingsEnglish() = shot("settings-en", rtl = false) { SettingsPage(localized("en")) }
 
