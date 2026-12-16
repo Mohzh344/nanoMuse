@@ -729,7 +729,7 @@ private fun ImageGalleryDialog(
                     .padding(8.dp),
             ) {
                 Icon(
-                    androidx.compose.material.icons.NmIcons.Close,
+                    NmIcons.Close,
                     contentDescription = "Close",
                     tint = Color.White,
                 )
