@@ -25,7 +25,7 @@ STEPS = {
 TITLES = {"en": "nanoMuse Computer", "ar": "كمبيوتر nanoMuse"}
 LIVE = {"en": "Live", "ar": "مباشر"}
 DONE = {"en": "Done", "ar": "تم"}
-CHIP = {"en": "nanoMuse used Screen", "ar": "nanoMuse استخدم الشاشة"}
+CHIP = {"en": "nanoMuse used Screen", "ar": "استخدم nanoMuse الشاشة"}
 
 
 def adb(*args, data=None):

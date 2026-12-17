@@ -1541,8 +1541,8 @@
     <string name="nm_tool_desc_screen_preview">معاينة تشغيل الشاشة</string>
     <string name="nm_tool_duration_seconds">%1$s ث</string>
     <string name="nm_tool_duration_minutes">%1$s د %2$s ث</string>
-    <string name="nm_tool_title_using">nanoMuse يستخدم %1$s</string>
-    <string name="nm_tool_title_used">nanoMuse استخدم %1$s</string>
+    <string name="nm_tool_title_using">يستخدم nanoMuse %1$s</string>
+    <string name="nm_tool_title_used">استخدم nanoMuse %1$s</string>
     <string name="nm_tool_title_failed">فشل %1$s</string>
     <string name="nm_tool_title_stopped">توقف %1$s</string>
     <string name="nm_tool_title_timed_out">انتهت مهلة %1$s</string>
