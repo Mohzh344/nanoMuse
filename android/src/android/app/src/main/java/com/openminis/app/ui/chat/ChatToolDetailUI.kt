@@ -1246,8 +1246,9 @@ internal fun ToolDetailSheet(
                                     Spacer(Modifier.width(4.dp))
                                     Box(
                                         modifier = Modifier
-                                            .size(26.dp)
+                                            .size(28.dp)
                                             .clip(CircleShape)
+                                            .background(ChatColors.inputBg)
                                             .clickable(
                                                 onClickLabel = stringResource(R.string.nm_hands_stop_run),
                                             ) {
@@ -1255,11 +1256,12 @@ internal fun ToolDetailSheet(
                                             },
                                         contentAlignment = Alignment.Center,
                                     ) {
-                                        Box(
-                                            modifier = Modifier
-                                                .size(11.dp)
-                                                .clip(RoundedCornerShape(2.5.dp))
-                                                .background(MaterialTheme.colorScheme.error),
+                                        // The standard stop-in-circle, in the panel's own ink.
+                                        Icon(
+                                            NmIcons.Stop,
+                                            contentDescription = stringResource(R.string.nm_hands_stop_run),
+                                            tint = ChatColors.primaryText,
+                                            modifier = Modifier.size(14.dp),
                                         )
                                     }
                                 }
