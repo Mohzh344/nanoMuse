@@ -59,14 +59,17 @@ def seed(lang):
 
 def show(mode, step):
     adb("shell", "am", "force-stop", PKG)
-    out = adb(
-        "shell", "am", "start", "-W", "-n", f"{PKG}/com.openminis.app.MainActivity",
-        "--es", "nm_debug_panel", mode,
-        "--es", "nm_debug_step", step,
-        "--es", "nm_debug_preview", PREVIEW,
+    # One command string: `adb shell` joins separate arguments with spaces, which used to
+    # split the step text into words. Quoting survives when the shell parses the whole line.
+    cmd = (
+        f"am start -W -n {PKG}/com.openminis.app.MainActivity"
+        f' --es nm_debug_panel "{mode}"'
+        f' --es nm_debug_step "{step}"'
+        f' --es nm_debug_preview "{PREVIEW}"'
     )
+    out = adb("shell", cmd)
     print(out.decode(errors="replace").strip().splitlines()[-1:], flush=True)
-    time.sleep(2.5)
+    time.sleep(3.0)
 
 
 for lang in ("en", "ar"):
@@ -78,12 +81,19 @@ for lang in ("en", "ar"):
     png = adb("exec-out", "screencap", "-p")
     # Into the app's own files dir, where a debuggable app can read it without storage
     # permissions: the panel decodes this as the mirrored screen.
-    # `adb shell` joins its arguments into one command line, so a shell redirect would run
-    # in the device shell's own uid and be refused. tee runs inside run-as instead, the same
-    # way the preference files are written.
+    # A PNG has to cross adb untouched: `adb shell` rewrites newlines, so the picture would
+    # arrive corrupt and the panel would fall back to its placeholder. exec-in is the binary
+    # side, and the redirect runs inside run-as (the app's own uid) where it is allowed.
     app_files = f"/data/data/{PKG}/files"
     adb("shell", "run-as", PKG, "mkdir", "-p", app_files)
-    adb("shell", "run-as", PKG, "tee", f"{app_files}/panel-preview.png", data=png)
+    subprocess.run(
+        ["adb", "exec-in", f"run-as {PKG} sh -c 'cat > {app_files}/panel-preview.png'"],
+        input=png,
+        check=True,
+        timeout=40,
+    )
+    size = adb("shell", "run-as", PKG, "ls", "-l", f"{app_files}/panel-preview.png")
+    print(f"{lang}: preview {len(png)} bytes, on device {size.decode(errors='replace').strip()}", flush=True)
     preview = f"{app_files}/panel-preview.png"
     print(f"{lang}: preview {len(png)} bytes written to {preview}", flush=True)
 
