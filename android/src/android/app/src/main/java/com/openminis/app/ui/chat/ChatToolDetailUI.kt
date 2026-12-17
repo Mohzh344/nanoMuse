@@ -1222,10 +1222,14 @@ internal fun ToolDetailSheet(
                                     overflow = TextOverflow.Ellipsis,
                                     modifier = Modifier.weight(1f),
                                 )
-                                val timing = listOfNotNull(
-                                    block.durationMs.takeIf { it > 0 && !isLive }?.let { formatToolDuration(it) },
-                                    block.startTimeMs.takeIf { it > 0L }?.let { formatStepTimestamp(it) },
-                                ).joinToString(" · ")
+                                // nanoMuse: only the elapsed time, and only once the run is
+                                // over. The start clock and the extra separator cost the step
+                                // sentence the width it needs to stay on one line.
+                                val timing = if (!isLive && block.durationMs > 0) {
+                                    formatToolDuration(block.durationMs)
+                                } else {
+                                    ""
+                                }
                                 if (timing.isNotEmpty()) {
                                     Spacer(Modifier.width(8.dp))
                                     Text(
