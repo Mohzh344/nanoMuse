@@ -78,11 +78,12 @@ for lang in ("en", "ar"):
     png = adb("exec-out", "screencap", "-p")
     # Into the app's own files dir, where a debuggable app can read it without storage
     # permissions: the panel decodes this as the mirrored screen.
-    # Absolute paths: run-as's shell does not start in the app's data directory, so a
-    # relative "files/..." target fails with "No such file or directory".
+    # `adb shell` joins its arguments into one command line, so a shell redirect would run
+    # in the device shell's own uid and be refused. tee runs inside run-as instead, the same
+    # way the preference files are written.
     app_files = f"/data/data/{PKG}/files"
     adb("shell", "run-as", PKG, "mkdir", "-p", app_files)
-    adb("shell", "run-as", PKG, "sh", "-c", f"cat > {app_files}/panel-preview.png", data=png)
+    adb("shell", "run-as", PKG, "tee", f"{app_files}/panel-preview.png", data=png)
     preview = f"{app_files}/panel-preview.png"
     print(f"{lang}: preview {len(png)} bytes written to {preview}", flush=True)
 
