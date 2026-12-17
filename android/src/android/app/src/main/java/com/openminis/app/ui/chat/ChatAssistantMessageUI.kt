@@ -667,9 +667,7 @@ internal fun ToolCallPill(
 
     // Duration text (iOS: "0.4s" format)
     val durationText = if (block.durationMs > 0 && !isRunning) {
-        val seconds = block.durationMs / 1000.0
-        if (seconds < 10) String.format("%.1fs", seconds)
-        else String.format("%.0fs", seconds)
+        toolDurationText(block.durationMs)
     } else null
 
     // T125: drop the spinner that used to replace the tool icon while
@@ -767,10 +765,12 @@ internal fun ToolCallPill(
                 verticalAlignment = Alignment.CenterVertically,
             ) {
                 Text(
+                    // nanoMuse: the run's own step text while it runs; the tool's name in the
+                    // app's language once it is over, so an Arabic UI is not half English.
                     text = if (isRunning) {
-                        block.handsProgress ?: block.toolTitle.ifEmpty { block.toolName }
+                        block.handsProgress ?: toolTitleText(block.toolName, block.toolStatus, block.toolTitle.ifEmpty { block.toolName })
                     } else {
-                        block.toolTitle.ifEmpty { block.toolName }
+                        toolTitleText(block.toolName, block.toolStatus, block.toolTitle.ifEmpty { block.toolName })
                     },
                     fontSize = 13.sp,
                     fontWeight = FontWeight.Medium,

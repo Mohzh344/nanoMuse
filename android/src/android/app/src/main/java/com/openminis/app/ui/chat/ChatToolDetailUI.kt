@@ -345,7 +345,7 @@ internal fun ToolDetailSheet(
                 ) {
                     Icon(
                         NmIcons.Close,
-                        contentDescription = "Close",
+                        contentDescription = stringResource(R.string.nm_tool_close),
                         tint = ChatColors.primaryText,
                         modifier = Modifier.size(16.dp),
                     )
@@ -359,7 +359,7 @@ internal fun ToolDetailSheet(
                 // the elapsed-duration text) so it sits next to where the
                 // user is already scanning timing info.
                 Text(
-                    text = "nanoMuse Computer",
+                    text = stringResource(R.string.nm_tool_computer_title),
                     fontSize = 15.sp,
                     fontWeight = FontWeight.SemiBold,
                     color = ChatColors.primaryText,
@@ -644,7 +644,7 @@ internal fun ToolDetailSheet(
                         val bytes = (oldStr.toByteArray(Charsets.UTF_8).size +
                             newStr.toByteArray(Charsets.UTF_8).size)
                         val sizeLabel = when {
-                            isLive -> "streaming…"
+                            isLive -> stringResource(R.string.nm_tool_streaming)
                             bytes < 1024 -> "$bytes B"
                             else -> "${bytes / 1024} KB"
                         }
@@ -950,7 +950,7 @@ internal fun ToolDetailSheet(
                                     screenshotBitmap.height.coerceAtLeast(1)
                                 Image(
                                     bitmap = screenshotBitmap.asImageBitmap(),
-                                    contentDescription = "Browser screenshot",
+                                    contentDescription = stringResource(R.string.nm_tool_desc_screenshot),
                                     contentScale = ContentScale.Fit,
                                     modifier = Modifier
                                         .fillMaxWidth()
@@ -1162,7 +1162,7 @@ internal fun ToolDetailSheet(
                                 if (bitmap != null) {
                                     Image(
                                         bitmap = bitmap!!.asImageBitmap(),
-                                        contentDescription = "Screen operation preview",
+                                        contentDescription = stringResource(R.string.nm_tool_desc_screen_preview),
                                         contentScale = ContentScale.Crop,
                                         modifier = Modifier.fillMaxSize(),
                                     )
@@ -1334,7 +1334,7 @@ internal fun ToolDetailSheet(
                                     )
                                     Spacer(modifier = Modifier.height(8.dp))
                                     Text(
-                                        text = if (isLive) "Running..." else "No output",
+                                        text = if (isLive) stringResource(R.string.nm_tool_running) else stringResource(R.string.nm_tool_no_output),
                                         color = ChatColors.tertiaryText,
                                         fontSize = 14.sp,
                                     )
@@ -1386,7 +1386,7 @@ internal fun ToolDetailSheet(
                     // Title + subtitle
                     Column(modifier = Modifier.weight(1f)) {
                         Text(
-                            text = toolTitleLabel(block.toolName, block.toolStatus), // nanoMuse (issue #67): past tense once over
+                            text = toolTitleText(block.toolName, block.toolStatus, block.toolTitle.ifEmpty { block.toolName }), // nanoMuse: localized; past tense once over
                             fontSize = 14.sp,
                             lineHeight = 16.sp,
                             fontWeight = FontWeight.SemiBold,
@@ -1417,7 +1417,7 @@ internal fun ToolDetailSheet(
                         ) {
                             if (block.durationMs > 0 && !isLive) {
                                 Text(
-                                    text = formatToolDuration(block.durationMs),
+                                    text = toolDurationText(block.durationMs),
                                     fontSize = 11.sp,
                                     fontFamily = FontFamily.Monospace,
                                     color = ChatColors.tertiaryText,
@@ -1445,9 +1445,9 @@ internal fun ToolDetailSheet(
                 } else if (pager) {
                     "${currentIdx + 1} / ${toolBlocks.size}"
                 } else when (block.toolStatus) {
-                    ToolBlockStatus.FAILED, ToolBlockStatus.TIMEOUT -> "Failed"
-                    ToolBlockStatus.CANCELLED -> "Stopped"
-                    else -> "Done"
+                    ToolBlockStatus.FAILED, ToolBlockStatus.TIMEOUT -> stringResource(R.string.nm_tool_failed)
+                    ToolBlockStatus.CANCELLED -> stringResource(R.string.nm_tool_stopped)
+                    else -> stringResource(R.string.nm_tool_done)
                 }
                 Row(
                     modifier = Modifier
@@ -1460,7 +1460,7 @@ internal fun ToolDetailSheet(
                     // when there is only one step — so the row keeps Manus's shape.
                     Icon(
                         NmIcons.SkipPrevious,
-                        contentDescription = "Previous",
+                        contentDescription = stringResource(R.string.nm_tool_previous),
                         tint = if (pager && currentIdx > 0) ChatColors.primaryText else ChatColors.disabledText,
                         modifier = Modifier
                             .size(30.dp)
@@ -1481,7 +1481,7 @@ internal fun ToolDetailSheet(
                                     .background(toolAccent),
                             )
                             Text(
-                                "Live",
+                                stringResource(R.string.nm_tool_live),
                                 fontSize = 13.sp,
                                 fontWeight = FontWeight.Medium,
                                 color = ChatColors.primaryText,
@@ -1489,7 +1489,7 @@ internal fun ToolDetailSheet(
                         }
                     } else {
                         Text(
-                            stateLabel ?: "Done",
+                            stateLabel ?: stringResource(R.string.nm_tool_done),
                             fontSize = 13.sp,
                             fontWeight = FontWeight.Medium,
                             color = ChatColors.secondaryText,
@@ -1498,7 +1498,7 @@ internal fun ToolDetailSheet(
                     Spacer(Modifier.weight(1f))
                     Icon(
                         NmIcons.SkipNext,
-                        contentDescription = "Next",
+                        contentDescription = stringResource(R.string.nm_tool_next),
                         tint = if (pager && currentIdx < toolBlocks.lastIndex) ChatColors.primaryText else ChatColors.disabledText,
                         modifier = Modifier
                             .size(30.dp)

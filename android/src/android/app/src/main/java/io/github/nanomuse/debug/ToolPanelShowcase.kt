@@ -13,21 +13,28 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import com.openminis.app.ui.chat.AssistantBlock
+import com.openminis.app.ui.chat.ChatMessage
+import com.openminis.app.ui.chat.FlatChatItem
 import com.openminis.app.ui.chat.ToolBlockStatus
 import com.openminis.app.ui.chat.ToolCallPill
 import com.openminis.app.ui.chat.ToolDetailSheet
+import com.openminis.app.ui.chat.buildFlatChatItems
 import com.openminis.app.ui.theme.ChatColors
 
 /**
  * Debug-only: opens the real tool panel with one synthetic screen-run block, so the panel can
  * be photographed in the installed app in both languages without a model or a live run.
  *
+ * Modes: `live` / `done` open the sheet itself; `chat` renders the transcript's chip and opens
+ * the sheet when it is tapped; `steps-off` runs the shipping row builder with the steps switch
+ * off, which is where the chip has to survive for the panel to stay reachable.
+ *
  * Nothing here is compiled into a release build — MainActivity only reaches it behind
  * `BuildConfig.DEBUG` and the `nm_debug_panel` intent extra.
  */
 @Composable
 fun ToolPanelShowcase(mode: String, step: String?, previewPath: String?) {
-    val live = mode != "done" && mode != "chat"
+    val live = mode == "live"
     val block = remember(mode, step, previewPath) {
         AssistantBlock(
             id = "capture-hands-run",
@@ -42,9 +49,27 @@ fun ToolPanelShowcase(mode: String, step: String?, previewPath: String?) {
             handsProgress = step,
         )
     }
-    if (mode == "chat") {
-        // The shipped entry point, exercised for real: the transcript's tool chip, the same
+
+    if (mode == "chat" || mode == "steps-off") {
+        // The shipped entry points, exercised for real: the transcript's chip, the same
         // id-selection the chat uses, and the same sheet. Only the block's data is synthetic.
+        val pills: List<AssistantBlock> = remember(mode, block) {
+            if (mode == "steps-off") {
+                buildFlatChatItems(
+                    listOf(
+                        ChatMessage(
+                            id = "capture-message",
+                            role = "assistant",
+                            content = "",
+                            toolBlocks = listOf(block),
+                        ),
+                    ),
+                    showSteps = false,
+                ).filterIsInstance<FlatChatItem.AssistantToolUse>().map { it.block }
+            } else {
+                listOf(block)
+            }
+        }
         var openId by remember { mutableStateOf<String?>(null) }
         Column(
             modifier = Modifier
@@ -53,16 +78,19 @@ fun ToolPanelShowcase(mode: String, step: String?, previewPath: String?) {
                 .padding(16.dp),
             verticalArrangement = Arrangement.Center,
         ) {
-            ToolCallPill(
-                block = block,
-                allToolBlocks = listOf(block),
-                onOpenDetail = { openId = it },
-            )
+            pills.forEach { pill ->
+                ToolCallPill(
+                    block = pill,
+                    allToolBlocks = pills,
+                    onOpenDetail = { openId = it },
+                )
+            }
         }
         if (openId != null) {
             ToolDetailSheet(toolBlocks = listOf(block), initialIndex = 0, onDismiss = { openId = null })
         }
         return
     }
+
     ToolDetailSheet(toolBlocks = listOf(block), initialIndex = 0, onDismiss = {})
 }

@@ -21,6 +21,11 @@ STEPS = {
     "en": "Opening WhatsApp and reading the last messages",
     "ar": "فتح واتساب وقراءة آخر الرسائل",
 }
+# The panel's own chrome is localized now: title, the state word, and the chip that opens it.
+TITLES = {"en": "nanoMuse Computer", "ar": "كمبيوتر nanoMuse"}
+LIVE = {"en": "Live", "ar": "مباشر"}
+DONE = {"en": "Done", "ar": "تم"}
+CHIP = {"en": "nanoMuse used Screen", "ar": "nanoMuse استخدم الشاشة"}
 
 
 def adb(*args, data=None):
@@ -121,13 +126,17 @@ for lang in ("en", "ar"):
         found = nodes(xml)
         texts = [n.get("text") or "" for n in found]
         descs = [n.get("content-desc") or "" for n in found]
-        assert any("nanoMuse Computer" in t for t in texts), f"Panel title missing: {lang} {mode}"
+        assert any(TITLES[lang] in t for t in texts), f"Panel title missing: {lang} {mode} {texts[:6]}"
         assert any(STEPS[lang] in t for t in texts), f"Step line missing: {lang} {mode}"
-        live_words = [t for t in texts if t.strip() == "Live"]
+        live_words = [t for t in texts if t.strip() == LIVE[lang]]
         if mode == "live":
-            assert live_words, f"No Live state: {lang}"
+            assert live_words, f"No live state: {lang} {texts[:8]}"
         else:
             assert not live_words, f"Still live after the run ended: {lang}"
+            assert any(t.strip() == DONE[lang] for t in texts), f"No done state: {lang} {texts[:8]}"
+        # The chrome has to be in the app's language, not English inside an Arabic panel.
+        if lang == "ar":
+            assert not any(t.strip() == "Done" for t in texts), "English 'Done' left in the Arabic panel"
         print(f"{lang} {mode}: title, step line and state ok", flush=True)
 
     # The shipped entry point, driven the way a person drives it: tap the finished run's chip in
@@ -142,10 +151,34 @@ for lang in ("en", "ar"):
         adb("shell", "input", "tap", str(cx), str(cy))
         time.sleep(2.5)
         after = hierarchy()
-        if any("nanoMuse Computer" in (n.get("text") or "") for n in nodes(after)):
+        if any(TITLES[lang] in (n.get("text") or "") for n in nodes(after)):
             opened = True
             (OUT / f"chat-{lang}-panel.xml").write_bytes(after)
             (OUT / f"chat-{lang}-panel.png").write_bytes(adb("exec-out", "screencap", "-p"))
             break
     assert opened, f"Tapping the tool chip did not open the panel: {lang}"
+    assert any(CHIP[lang] in (n.get("text") or "") for n in nodes(xml)), (
+        f"Wrong chip label: {lang} {[n.get('text') for n in nodes(xml)][:4]}"
+    )
     print(f"{lang}: the transcript chip opened the panel", flush=True)
+
+    # With the steps switch off the strip disappears, but a screen run must keep its chip or the
+    # panel has no way in. This runs the shipping row builder with showSteps = false.
+    show("steps-off", STEPS[lang])
+    xml = hierarchy()
+    (OUT / f"chat-{lang}-steps-off.xml").write_bytes(xml)
+    (OUT / f"chat-{lang}-steps-off.png").write_bytes(adb("exec-out", "screencap", "-p"))
+    texts = [n.get("text") or "" for n in nodes(xml)]
+    assert any(CHIP[lang] in t for t in texts), f"Chip gone with steps off: {lang} {texts[:4]}"
+    opened = False
+    for cx, cy in targets(xml):
+        adb("shell", "input", "tap", str(cx), str(cy))
+        time.sleep(2.5)
+        after = hierarchy()
+        if any(TITLES[lang] in (n.get("text") or "") for n in nodes(after)):
+            opened = True
+            (OUT / f"chat-{lang}-steps-off-panel.xml").write_bytes(after)
+            (OUT / f"chat-{lang}-steps-off-panel.png").write_bytes(adb("exec-out", "screencap", "-p"))
+            break
+    assert opened, f"Chip with steps off did not open the panel: {lang}"
+    print(f"{lang}: chip survives steps off and opens the panel", flush=True)

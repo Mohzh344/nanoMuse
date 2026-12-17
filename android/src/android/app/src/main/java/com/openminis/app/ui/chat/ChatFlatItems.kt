@@ -677,7 +677,7 @@ internal fun buildFlatChatItems(
         val onlyHiddenSteps = !showSteps && !isSystem && stepsOnlyTurn(message)
         // nanoMuse: a replay in a tool-only turn stands on its own, without an empty assistant header.
         if (onlyHiddenSteps && message.toolBlocks.none {
-                it.handsRunId != null || it.hasLiveHandsProgress()
+                it.handsRunId != null || it.hasLiveHandsProgress() || it.toolName == "hands_run"
             }
         ) continue
         val prevNonSystem = (idx - 1 downTo 0).asSequence()
@@ -736,7 +736,9 @@ internal fun buildFlatChatItems(
                 "nm_avatar_share" -> out.add(dedupe(FlatChatItem.NanoMuseAvatarShare(message.id, block.content))) // nanoMuse
                 "nm_avatar_confirm" -> out.add(dedupe(FlatChatItem.NanoMuseAvatarConfirm(message.id, block.content))) // nanoMuse
                 "nm_allowance" -> out.add(dedupe(FlatChatItem.NanoMuseAllowance(message.id))) // nanoMuse
-                else -> if (showSteps || block.hasLiveHandsProgress()) out.add(dedupe(FlatChatItem.AssistantToolUse( // nanoMuse: a step
+                // nanoMuse: with the steps hidden, a screen run keeps its chip — the Computer
+                // panel has to stay reachable, and the chip is the way in.
+                else -> if (showSteps || block.hasLiveHandsProgress() || block.toolName == "hands_run") out.add(dedupe(FlatChatItem.AssistantToolUse( // nanoMuse: a step
                     messageId = message.id,
                     block = block,
                     allToolBlocks = toolPillBlocks,
@@ -768,7 +770,7 @@ internal fun buildFlatChatItems(
             when (it.kind) {
                 "info", "text" -> false // nanoMuse: visible text was counted above
                 "thinking" -> showSteps && (message.thinkingLevel?.isEnabled ?: true) // nanoMuse: hidden steps do not count
-                "tool_use" -> showSteps || it.hasLiveHandsProgress() // nanoMuse: live background progress stays visible
+                "tool_use" -> showSteps || it.hasLiveHandsProgress() || it.toolName == "hands_run" // nanoMuse: live progress and screen-run chips stay visible
                 else -> true // the app's own cards
             }
         }

@@ -2,6 +2,11 @@ package com.openminis.app.ui.chat
 
 import io.github.nanomuse.ui.icons.NmIcons
 
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.res.stringResource
+import com.openminis.app.R
+import java.util.Locale
+
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.NoteAdd
 import androidx.compose.material.icons.filled.Build
@@ -145,5 +150,49 @@ internal fun formatToolDuration(ms: Long): String {
             val s = (seconds % 60).toInt()
             "${m}m ${s}s"
         }
+    }
+}
+
+// nanoMuse: the same labels, read through resources, so the panel and the transcript chip speak
+// the app's language instead of English inside an Arabic UI. Layout already mirrors; this is
+// strings only. Unknown tools keep the provider's own title.
+private fun toolNounRes(toolName: String): Int? = when (toolName) {
+    "shell_execute" -> R.string.nm_tool_name_shell
+    "file_read" -> R.string.nm_tool_name_file
+    "file_write", "file_edit" -> R.string.nm_tool_name_editor
+    "browser_use" -> R.string.nm_tool_name_browser
+    "hands_run" -> R.string.nm_tool_name_screen
+    "read_image" -> R.string.nm_tool_name_image
+    "memory_write", "memory_get" -> R.string.nm_tool_name_memory
+    "web_search" -> R.string.nm_tool_name_search
+    else -> null
+}
+
+@Composable
+internal fun toolTitleText(toolName: String, status: ToolBlockStatus?, fallback: String): String {
+    val nounRes = toolNounRes(toolName) ?: return fallback
+    val noun = stringResource(nounRes)
+    return when (status) {
+        null, ToolBlockStatus.RUNNING, ToolBlockStatus.STREAMING, ToolBlockStatus.PENDING ->
+            stringResource(R.string.nm_tool_title_using, noun)
+        ToolBlockStatus.SUCCESS -> stringResource(R.string.nm_tool_title_used, noun)
+        ToolBlockStatus.FAILED -> stringResource(R.string.nm_tool_title_failed, noun)
+        ToolBlockStatus.CANCELLED -> stringResource(R.string.nm_tool_title_stopped, noun)
+        ToolBlockStatus.TIMEOUT -> stringResource(R.string.nm_tool_title_timed_out, noun)
+    }
+}
+
+@Composable
+internal fun toolDurationText(ms: Long): String {
+    val seconds = ms / 1000.0
+    return if (seconds < 60) {
+        val pattern = if (seconds < 1) "%.1f" else "%.0f"
+        stringResource(R.string.nm_tool_duration_seconds, String.format(Locale.getDefault(), pattern, seconds))
+    } else {
+        stringResource(
+            R.string.nm_tool_duration_minutes,
+            (seconds / 60).toInt().toString(),
+            (seconds % 60).toInt().toString(),
+        )
     }
 }

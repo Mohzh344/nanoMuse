@@ -855,7 +855,8 @@ internal fun FloatingToolStatusBar(
     val stepText = if (isRunning && !block.handsProgress.isNullOrBlank()) {
         block.handsProgress
     } else {
-        block.toolTitle.ifEmpty { block.toolName }
+        // nanoMuse: the tool's name in the app's language, not the provider's English title.
+        toolTitleText(block.toolName, block.toolStatus, block.toolTitle.ifEmpty { block.toolName })
     }
     Row(
         modifier = modifier
