@@ -105,7 +105,7 @@ for lang in ("en", "ar"):
     adb("shell", "am", "force-stop", PKG)
     adb("shell", "run-as", PKG, "mkdir", "-p", "shared_prefs")
     prefs = f'''<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
-<map><int name="theme_mode" value="2"/><string name="app_language">{lang}</string></map>'''
+<map><int name="theme_mode" value="2"/><boolean name="nm.theme_amoled" value="true"/><string name="app_language">{lang}</string></map>'''
     adb("shell", "run-as", PKG, "tee", "shared_prefs/appearance_prefs.xml", data=prefs.encode())
     adb("shell", "cmd", "locale", "set-app-locales", PKG, "--user", "0", "--locales", lang)
     launch = adb("shell", "am", "start", "-W", "-n", f"{PKG}/com.openminis.app.MainActivity")
@@ -118,6 +118,11 @@ for lang in ("en", "ar"):
     scrolled = confirm(title, back, lang, "scrolled")
     assert scrolled == top, f"Back control shifted: {top} to {scrolled}"
     (OUT / f"settings-{lang}-scrolled.png").write_bytes(adb("exec-out", "screencap", "-p"))
+    # Deeper scroll: the first card runs under the band, which is where the mask's bottom
+    # edge and the disc's shadow show on an AMOLED page.
+    adb("shell", "input", "swipe", "540", "1600", "540", "700", "500")
+    time.sleep(1)
+    (OUT / f"settings-{lang}-deep.png").write_bytes(adb("exec-out", "screencap", "-p"))
     capture_back_press(scrolled, lang)
     time.sleep(1)
     assert not any(n.get("text") == title for n in ET.fromstring(hierarchy()).iter("node")), f"Back did not exit Settings: {lang}"
