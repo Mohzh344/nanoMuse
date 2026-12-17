@@ -1554,4 +1554,7 @@
     <string name="nm_tool_name_image">الصورة</string>
     <string name="nm_tool_name_memory">الذاكرة</string>
     <string name="nm_tool_name_search">البحث</string>
+    <string name="nm_tool_copy">نسخ</string>
+    <string name="nm_tool_open_terminal">فتح في الطرفية</string>
+    <string name="nm_tool_open_browser">فتح في متصفح الجلسة</string>
 </resources>

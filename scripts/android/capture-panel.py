@@ -137,6 +137,12 @@ for lang in ("en", "ar"):
         # The chrome has to be in the app's language, not English inside an Arabic panel.
         if lang == "ar":
             assert not any(t.strip() == "Done" for t in texts), "English 'Done' left in the Arabic panel"
+            if mode == "done":
+                # The duration unit is part of the chrome too: "٢٣ ث", never "٢٣s".
+                assert any(t.strip().endswith("ث") for t in texts), f"No Arabic duration unit: {texts[:8]}"
+                assert not any(re.fullmatch(r"[0-9٠-٩]+s", t.strip()) for t in texts), (
+                    f"Latin duration unit left in the Arabic panel: {texts[:8]}"
+                )
         print(f"{lang} {mode}: title, step line and state ok", flush=True)
 
     # The shipped entry point, driven the way a person drives it: tap the finished run's chip in

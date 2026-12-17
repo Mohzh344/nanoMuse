@@ -1538,4 +1538,7 @@
     <string name="nm_tool_name_image">Image</string>
     <string name="nm_tool_name_memory">Memory</string>
     <string name="nm_tool_name_search">Search</string>
+    <string name="nm_tool_copy">Copy</string>
+    <string name="nm_tool_open_terminal">Open in terminal</string>
+    <string name="nm_tool_open_browser">Open in session browser</string>
 </resources>

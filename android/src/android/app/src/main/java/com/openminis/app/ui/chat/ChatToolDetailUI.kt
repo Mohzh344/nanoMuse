@@ -457,9 +457,9 @@ internal fun ToolDetailSheet(
                             else -> NmIcons.ContentCopy
                         },
                         contentDescription = when {
-                            isShellTool -> "Open in terminal"
-                            isBrowserTool -> "Open in session browser"
-                            else -> "Copy"
+                            isShellTool -> stringResource(R.string.nm_tool_open_terminal)
+                            isBrowserTool -> stringResource(R.string.nm_tool_open_browser)
+                            else -> stringResource(R.string.nm_tool_copy)
                         },
                         tint = ChatColors.primaryText,
                         modifier = Modifier.size(16.dp),
@@ -1226,7 +1226,7 @@ internal fun ToolDetailSheet(
                                 // over. The start clock and the extra separator cost the step
                                 // sentence the width it needs to stay on one line.
                                 val timing = if (!isLive && block.durationMs > 0) {
-                                    formatToolDuration(block.durationMs)
+                                    toolDurationText(block.durationMs)
                                 } else {
                                     ""
                                 }
