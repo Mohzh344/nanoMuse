@@ -124,5 +124,19 @@ for lang in ("en", "ar"):
     time.sleep(1)
     (OUT / f"settings-{lang}-deep.png").write_bytes(adb("exec-out", "screencap", "-p"))
     capture_back_press(scrolled, lang)
+    # One frame in the grey palette for comparison: the palette most phones run, and the one
+    # every Settings frame before today was captured in.
+    adb("shell", "am", "force-stop", PKG)
+    grey = f'''<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
+<map><int name="theme_mode" value="2"/><boolean name="nm.theme_amoled" value="false"/><string name="app_language">{lang}</string></map>'''
+    adb("shell", "run-as", PKG, "tee", "shared_prefs/appearance_prefs.xml", data=grey.encode())
+    adb("shell", "am", "start", "-W", "-n", f"{PKG}/com.openminis.app.MainActivity")
+    open_settings(title, lang)
+    confirm(title, back, lang, "grey-top")
+    (OUT / f"settings-{lang}-grey-top.png").write_bytes(adb("exec-out", "screencap", "-p"))
+    adb("shell", "input", "swipe", "540", "1600", "540", "700", "500")
+    time.sleep(1)
+    (OUT / f"settings-{lang}-grey-deep.png").write_bytes(adb("exec-out", "screencap", "-p"))
+    adb("shell", "input", "keyevent", "KEYCODE_BACK")
     time.sleep(1)
     assert not any(n.get("text") == title for n in ET.fromstring(hierarchy()).iter("node")), f"Back did not exit Settings: {lang}"

@@ -100,6 +100,9 @@ fun SettingsScaffold(
     val pageScroll = rememberScrollState()
     val hazeState = rememberHazeState()
     val canvas = io.github.nanomuse.ui.home.MuseTones.canvas
+    // nanoMuse: the band's own tone. Same as the page on the grey palette; a shade above the
+    // true-black page on AMOLED, where a page-coloured band read as a hole with a hard edge.
+    val band = io.github.nanomuse.ui.home.MuseTones.band
     val lift by androidx.compose.animation.core.animateFloatAsState(
         targetValue = if (pageScroll.value > 0) 1f else 0f,
         label = "settings-header-fade",
@@ -141,15 +144,18 @@ fun SettingsScaffold(
             // Mask the whole title band. A separate fade below the measured
             // header makes rows dissolve before they reach the title itself.
             Column(Modifier.fillMaxWidth()) {
-                Box(Modifier.fillMaxWidth().height(topPad).background(canvas))
+                Box(Modifier.fillMaxWidth().height(topPad).background(band))
                 if (lift > 0f) {
+                    // nanoMuse: a longer, smoother ramp so a card dissolves under the band
+                    // instead of being cut off at its edge.
                     Box(
-                        Modifier.fillMaxWidth().height(26.dp)
+                        Modifier.fillMaxWidth().height(34.dp)
                             .background(
                                 androidx.compose.ui.graphics.Brush.verticalGradient(
-                                    0f to canvas.copy(alpha = lift),
-                                    0.40f to canvas.copy(alpha = 0.74f * lift),
-                                    0.75f to canvas.copy(alpha = 0.25f * lift),
+                                    0f to band.copy(alpha = lift),
+                                    0.30f to band.copy(alpha = 0.90f * lift),
+                                    0.60f to band.copy(alpha = 0.55f * lift),
+                                    0.82f to band.copy(alpha = 0.20f * lift),
                                     1f to Color.Transparent,
                                 ),
                             ),

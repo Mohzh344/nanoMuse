@@ -193,6 +193,18 @@ fun MuseDisc(
         Modifier
     }
     Box(modifier = modifier.size(44.dp)) {
+        // nanoMuse: on the true-black page a dark shadow has nothing to fall on, so the disc
+        // gets a soft halo of light instead — the edge it floats on there.
+        val halo = MuseTones.discHalo
+        if (halo.alpha > 0f) {
+            Box(
+                modifier = Modifier
+                    .matchParentSize()
+                    .offset(y = 1.dp)
+                    .blur(11.dp, edgeTreatment = androidx.compose.ui.draw.BlurredEdgeTreatment.Unbounded)
+                    .background(halo, CircleShape),
+            )
+        }
         // nanoMuse: a real cast shadow, offset down so it separates the disc from
         // whatever it floats over. A blurred dark disc does the work on API 31+;
         // older devices fall back to a Material shadow.

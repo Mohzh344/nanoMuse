@@ -49,6 +49,23 @@ object MuseTones {
     val hairline: Color
         @Composable @ReadOnlyComposable get() = if (dark) if (amoled) Color(0xFF26262A) else Color(0xFF4A4B4E) else Color(0xFFE5E5EA)
 
+    /**
+     * nanoMuse: the Settings title band. On the grey page the band is the page colour, which
+     * is what it has always been. On AMOLED the page is true black, so a page-coloured band is
+     * invisible as a surface and only its bottom edge shows; the band sits a shade above the
+     * page there (#0E0E10, between the page and the #141416 cards) so it reads as a header.
+     */
+    val band: Color
+        @Composable @ReadOnlyComposable get() = if (dark && amoled) Color(0xFF0E0E10) else canvas
+
+    /**
+     * nanoMuse: the light a floating disc casts when the page is true black. A dark shadow on a
+     * black page is invisible, which left the disc looking half-drawn; this soft halo gives it
+     * an edge to float on.
+     */
+    val discHalo: Color
+        @Composable @ReadOnlyComposable get() = if (dark && amoled) Color.White.copy(alpha = 0.10f) else Color.Transparent
+
     /** The grey canvas a page of white cards sits on (the feed). */
     val canvas: Color
         @Composable @ReadOnlyComposable get() = if (dark) if (amoled) Color(0xFF000000) else Color(0xFF1F1F1F) else Color(0xFFF3F3F5)
