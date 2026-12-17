@@ -50,6 +50,22 @@ def prefs(name, body):
     adb("shell", "run-as", PKG, "tee", f"shared_prefs/{name}", data=body.encode())
 
 
+def targets(xml):
+    """Centres of clickable nodes, biggest first: the chat screen has one control."""
+    out = []
+    for n in nodes(xml):
+        if n.get("clickable") != "true":
+            continue
+        m = re.match(r"\[(\d+),(\d+)\]\[(\d+),(\d+)\]", n.get("bounds") or "")
+        if not m:
+            continue
+        x1, y1, x2, y2 = (int(v) for v in m.groups())
+        if x2 - x1 < 40 or y2 - y1 < 40:
+            continue
+        out.append((((x2 - x1) * (y2 - y1)), ((x1 + x2) // 2, (y1 + y2) // 2)))
+    return [c for _, c in sorted(out, reverse=True)[:4]]
+
+
 def seed(lang):
     adb("shell", "am", "force-stop", PKG)
     prefs("appearance_prefs.xml", f'''<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
@@ -113,3 +129,23 @@ for lang in ("en", "ar"):
         else:
             assert not live_words, f"Still live after the run ended: {lang}"
         print(f"{lang} {mode}: title, step line and state ok", flush=True)
+
+    # The shipped entry point, driven the way a person drives it: tap the finished run's chip in
+    # the transcript and the panel opens. The block's data is synthetic (the emulator has no
+    # model); the chip, the sheet and the wiring are the shipping ones.
+    show("chat", STEPS[lang])
+    xml = hierarchy()
+    (OUT / f"chat-{lang}-chip.xml").write_bytes(xml)
+    (OUT / f"chat-{lang}-chip.png").write_bytes(adb("exec-out", "screencap", "-p"))
+    opened = False
+    for cx, cy in targets(xml):
+        adb("shell", "input", "tap", str(cx), str(cy))
+        time.sleep(2.5)
+        after = hierarchy()
+        if any("nanoMuse Computer" in (n.get("text") or "") for n in nodes(after)):
+            opened = True
+            (OUT / f"chat-{lang}-panel.xml").write_bytes(after)
+            (OUT / f"chat-{lang}-panel.png").write_bytes(adb("exec-out", "screencap", "-p"))
+            break
+    assert opened, f"Tapping the tool chip did not open the panel: {lang}"
+    print(f"{lang}: the transcript chip opened the panel", flush=True)
