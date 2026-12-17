@@ -1132,19 +1132,27 @@ internal fun ToolDetailSheet(
                             ?: block.handsProgress
                             ?: block.toolTitle.ifEmpty { block.toolName }
                         val pastSteps = activeHands?.history?.dropLast(1).orEmpty()
+                        // nanoMuse: the frame takes the phone's own shape, so the mirrored
+                        // screen fills it edge to edge instead of floating in letterbox bands,
+                        // and it is the centre of attention the way Manus draws it.
+                        val screenHeightDp = androidx.compose.ui.platform.LocalConfiguration.current.screenHeightDp
+                        val frameHeight = (screenHeightDp * 0.52f).dp
+                        val frameRatio = bitmap?.let { it.width.toFloat() / it.height.toFloat() } ?: 0.4615f
+                        val frameWidth = (screenHeightDp * 0.52f * frameRatio).dp
                         Column(
                             modifier = Modifier
                                 .fillMaxSize()
-                                .verticalScroll(outputScrollState)
                                 .padding(horizontal = 16.dp)
                                 .padding(top = 4.dp, bottom = 8.dp),
+                            horizontalAlignment = Alignment.CenterHorizontally,
                         ) {
                             // nanoMuse: Manus's shape — the mirrored screen sits inside ONE
                             // rounded, borderless frame and is the centre of attention.
                             Box(
                                 modifier = Modifier
-                                    .fillMaxWidth()
-                                    .clip(RoundedCornerShape(18.dp))
+                                    .width(frameWidth)
+                                    .height(frameHeight)
+                                    .clip(RoundedCornerShape(20.dp))
                                     .background(ChatColors.inputBg),
                                 contentAlignment = Alignment.Center,
                             ) {
@@ -1152,10 +1160,8 @@ internal fun ToolDetailSheet(
                                     Image(
                                         bitmap = bitmap!!.asImageBitmap(),
                                         contentDescription = "Screen operation preview",
-                                        contentScale = ContentScale.Fit,
-                                        modifier = Modifier
-                                            .fillMaxWidth()
-                                            .heightIn(min = 220.dp, max = 470.dp),
+                                        contentScale = ContentScale.Crop,
+                                        modifier = Modifier.fillMaxSize(),
                                     )
                                 } else {
                                     Column(
@@ -1256,13 +1262,15 @@ internal fun ToolDetailSheet(
                             }
                             if (block.content.isNotBlank()) {
                                 Spacer(Modifier.height(12.dp))
-                                androidx.compose.foundation.text.selection.SelectionContainer {
-                                    LazyRevealToolText(
-                                        bodyText = block.content,
-                                        color = ChatColors.secondaryText,
-                                        scrollState = outputScrollState,
-                                        linkify = false,
-                                    )
+                                Box(modifier = Modifier.weight(1f).fillMaxWidth().verticalScroll(outputScrollState)) {
+                                    androidx.compose.foundation.text.selection.SelectionContainer {
+                                        LazyRevealToolText(
+                                            bodyText = block.content,
+                                            color = ChatColors.secondaryText,
+                                            scrollState = outputScrollState,
+                                            linkify = false,
+                                        )
+                                    }
                                 }
                             }
                         }
