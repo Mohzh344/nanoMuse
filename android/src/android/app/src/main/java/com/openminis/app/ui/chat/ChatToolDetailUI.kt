@@ -1136,15 +1136,18 @@ internal fun ToolDetailSheet(
                         // screen fills it edge to edge instead of floating in letterbox bands,
                         // and it is the centre of attention the way Manus draws it.
                         val screenHeightDp = androidx.compose.ui.platform.LocalConfiguration.current.screenHeightDp
-                        val frameHeight = (screenHeightDp * 0.52f).dp
+                        val frameHeight = (screenHeightDp * 0.60f).dp
                         val frameRatio = bitmap?.let { it.width.toFloat() / it.height.toFloat() } ?: 0.4615f
-                        val frameWidth = (screenHeightDp * 0.52f * frameRatio).dp
+                        val frameWidth = (screenHeightDp * 0.60f * frameRatio).dp
                         Column(
                             modifier = Modifier
                                 .fillMaxSize()
                                 .padding(horizontal = 16.dp)
                                 .padding(top = 4.dp, bottom = 8.dp),
                             horizontalAlignment = Alignment.CenterHorizontally,
+                            // nanoMuse: the block sits in the middle of the panel, so the spare
+                            // space splits above and below instead of pooling under the bar.
+                            verticalArrangement = Arrangement.Center,
                         ) {
                             // nanoMuse: Manus's shape — the mirrored screen sits inside ONE
                             // rounded, borderless frame and is the centre of attention.
@@ -1234,19 +1237,27 @@ internal fun ToolDetailSheet(
                                     )
                                 }
                                 if (isLive) {
-                                    Spacer(Modifier.width(6.dp))
-                                    Text(
-                                        text = stringResource(R.string.nm_hands_stop_run),
-                                        fontSize = 12.sp,
-                                        fontWeight = FontWeight.Medium,
-                                        color = MaterialTheme.colorScheme.error,
+                                    // A stop square instead of a long label: the step sentence
+                                    // keeps the width it needs on one line.
+                                    Spacer(Modifier.width(4.dp))
+                                    Box(
                                         modifier = Modifier
+                                            .size(26.dp)
                                             .clip(CircleShape)
-                                            .clickable {
+                                            .clickable(
+                                                onClickLabel = stringResource(R.string.nm_hands_stop_run),
+                                            ) {
                                                 io.github.nanomuse.hands.Hands.stopCurrent("Stopped from chat")
-                                            }
-                                            .padding(horizontal = 8.dp, vertical = 4.dp),
-                                    )
+                                            },
+                                        contentAlignment = Alignment.Center,
+                                    ) {
+                                        Box(
+                                            modifier = Modifier
+                                                .size(11.dp)
+                                                .clip(RoundedCornerShape(2.5.dp))
+                                                .background(MaterialTheme.colorScheme.error),
+                                        )
+                                    }
                                 }
                             }
                             if (pastSteps.isNotEmpty()) {
@@ -1439,18 +1450,18 @@ internal fun ToolDetailSheet(
                         .padding(top = 8.dp, bottom = 10.dp),
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
-                    if (pager) {
-                        Icon(
-                            NmIcons.SkipPrevious,
-                            contentDescription = "Previous",
-                            tint = if (currentIdx > 0) ChatColors.primaryText else ChatColors.disabledText,
-                            modifier = Modifier
-                                .size(30.dp)
-                                .clip(CircleShape)
-                                .clickable(enabled = currentIdx > 0) { if (currentIdx > 0) currentIdx-- }
-                                .padding(4.dp),
-                        )
-                    }
+                    // nanoMuse: the rewind and forward controls are always in the row — dimmed
+                    // when there is only one step — so the row keeps Manus's shape.
+                    Icon(
+                        NmIcons.SkipPrevious,
+                        contentDescription = "Previous",
+                        tint = if (pager && currentIdx > 0) ChatColors.primaryText else ChatColors.disabledText,
+                        modifier = Modifier
+                            .size(30.dp)
+                            .clip(CircleShape)
+                            .clickable(enabled = pager && currentIdx > 0) { if (currentIdx > 0) currentIdx-- }
+                            .padding(4.dp),
+                    )
                     Spacer(Modifier.weight(1f))
                     if (isLive) {
                         Row(
@@ -1479,20 +1490,18 @@ internal fun ToolDetailSheet(
                         )
                     }
                     Spacer(Modifier.weight(1f))
-                    if (pager) {
-                        Icon(
-                            NmIcons.SkipNext,
-                            contentDescription = "Next",
-                            tint = if (currentIdx < toolBlocks.lastIndex) ChatColors.primaryText else ChatColors.disabledText,
-                            modifier = Modifier
-                                .size(30.dp)
-                                .clip(CircleShape)
-                                .clickable(enabled = currentIdx < toolBlocks.lastIndex) {
-                                    if (currentIdx < toolBlocks.lastIndex) currentIdx++
-                                }
-                                .padding(4.dp),
-                        )
-                    }
+                    Icon(
+                        NmIcons.SkipNext,
+                        contentDescription = "Next",
+                        tint = if (pager && currentIdx < toolBlocks.lastIndex) ChatColors.primaryText else ChatColors.disabledText,
+                        modifier = Modifier
+                            .size(30.dp)
+                            .clip(CircleShape)
+                            .clickable(enabled = pager && currentIdx < toolBlocks.lastIndex) {
+                                if (currentIdx < toolBlocks.lastIndex) currentIdx++
+                            }
+                            .padding(4.dp),
+                    )
                 }
             }
         }
