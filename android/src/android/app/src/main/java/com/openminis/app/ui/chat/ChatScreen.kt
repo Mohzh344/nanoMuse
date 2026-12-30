@@ -553,9 +553,9 @@ fun ChatScreen(
     //   - configuration changes (rotation — NavBackStackEntry still alive)
     //   - leaving the chat screen via popBackStack (NavBackStackEntry destroyed)
     // The VM is released only when the session is deleted (see SessionListViewModel).
+    val owner = remember(sessionId) { ChatViewModelStore.ownerFor(sessionId) }
     val viewModel: ChatViewModel = viewModel(
-        key = sessionId,
-        viewModelStoreOwner = ChatViewModelStore.ownerFor(sessionId),
+        viewModelStoreOwner = owner,
         factory = ChatViewModel.factory(
             sessionId = sessionId,
             chatRepository = chatRepository,
@@ -603,6 +603,7 @@ fun ChatScreen(
     // composer) are a Setting (Appearance → Conversation), off by default;
     // the status line under the face carries what it is doing instead.
     val nmShowSteps by io.github.nanomuse.ui.chat.rememberShowSteps()
+    val nmMessageClock = io.github.nanomuse.ui.chat.rememberMessageClock() // nanoMuse: opt-in times
     // nanoMuse: hoist global read-replies state and player out of the voice panel so the
     // chat overflow menu can toggle Read replies in text mode too, and honor "Read final reply only".
     LaunchedEffect(Unit) { com.openminis.app.speech.VoiceOutputState.init(context) }
@@ -611,7 +612,7 @@ fun ChatScreen(
     val nmReadReplies = nmTtsEnabled && !nmTtsMuted
     val nmTtsFinalOnly by io.github.nanomuse.speech.rememberFinalReplyOnly()
     val nmShowVoiceInput by io.github.nanomuse.speech.rememberShowVoiceInputButton() // nanoMuse: off by default so keyboard dictation is preferred
-    val nmReplyTts = remember { com.openminis.app.speech.ReadAloudPlayer(context) }
+    val nmReplyTts = remember { LazyReadAloudPlayer(context, manualSelection = false) }
     DisposableEffect(nmReplyTts) { onDispose { nmReplyTts.shutdown() } }
     val nmLastAssistantId = messages.lastOrNull { it.role == "assistant" }?.id
     var nmSpokenUpTo by remember(nmLastAssistantId) { mutableStateOf(0) }
@@ -700,7 +701,8 @@ fun ChatScreen(
     var nmSawRun by remember { mutableStateOf(false) }
     // nanoMuse: after a Stop in this chat, one question under the reply — why — with Skip (TurnFeedback)
     val nmStopAsk by io.github.nanomuse.ui.feedback.TurnFeedback.stopAsk.collectAsState()
-    val nmStopAskHere = nmStopAsk?.takeIf { !isStreaming && it.sessionId == viewModel.activeSessionId && it.sessionId.isNotEmpty() }
+    val nmStopSafety by io.github.nanomuse.guard.SafetyLevels.level.collectAsState() // nanoMuse: suppress pending Stop questions too.
+    val nmStopAskHere = nmStopAsk?.takeIf { !nmStopSafety.quiet && !isStreaming && it.sessionId == viewModel.activeSessionId && it.sessionId.isNotEmpty() }
     LaunchedEffect(nmStopAskHere) {
         val ask = nmStopAskHere ?: return@LaunchedEffect
         kotlinx.coroutines.delay((io.github.nanomuse.ui.feedback.TurnFeedback.STOP_ASK_MS - (System.currentTimeMillis() - ask.at)).coerceAtLeast(0))
@@ -1045,6 +1047,7 @@ fun ChatScreen(
     var showThinkingLevelSheet by remember { mutableStateOf(false) }
     var showAttachMenu by remember { mutableStateOf(false) }
     var showChatMenu by remember { mutableStateOf(false) }
+    var showChatMenuOrderSheet by remember { mutableStateOf(false) }
     var showSkillsSheet by remember { mutableStateOf(false) }
     // [T-mcp-integration-android] MCPs-in-Session sheet visibility.
     var showMcpsSheet by remember { mutableStateOf(false) }
@@ -2528,8 +2531,8 @@ fun ChatScreen(
                     .fillMaxWidth()
                     .background(
                         Brush.verticalGradient(
-                            0f to nmChatBackground.copy(alpha = 0.8f),
-                            0.55f to nmChatBackground.copy(alpha = 0.35f),
+                            0f to nmChatBackground.copy(alpha = 0.96f),
+                            0.78f to nmChatBackground.copy(alpha = 0.88f),
                             1f to Color.Transparent,
                         )
                     ),
@@ -2630,7 +2633,13 @@ fun ChatScreen(
                                 // the bar never jumps. Tap: the profile page.
                                 Box(
                                     modifier = Modifier
-                                        .heightIn(min = io.github.nanomuse.ui.home.PILL_AREA_HEIGHT)
+                                        .then(
+                                            if (nmStatusLine == null && !nmHideModelRows) {
+                                                Modifier.padding(bottom = 3.dp)
+                                            } else {
+                                                Modifier.heightIn(min = io.github.nanomuse.ui.home.PILL_AREA_HEIGHT)
+                                            }
+                                        )
                                         .then(io.github.nanomuse.ui.home.pullUp(if (nmAvatarSize.shown) io.github.nanomuse.ui.home.PILL_OVERLAP else 0.dp)),
                                     contentAlignment = Alignment.TopCenter,
                                 ) {
@@ -2673,22 +2682,18 @@ fun ChatScreen(
                             Column(
                                 horizontalAlignment = Alignment.CenterHorizontally,
                                 modifier = Modifier
-                                    .clip(RoundedCornerShape(6.dp))
-                                    // [T-android-modelpicker-stuck-ripple] Own the
-                                    // interaction source so the press can be
-                                    // released explicitly. Opening the picker
-                                    // sheet puts a modal window over this row, so
-                                    // the pointer's UP never reaches the clickable:
-                                    // Compose emits PressInteraction.Press with no
-                                    // matching Release and the ripple stays lit
-                                    // behind the sheet — still there after the
-                                    // sheet closes, reading as a permanent grey
-                                    // highlight on the title bar.
+                                    .clip(RoundedCornerShape(10.dp))
+                                    .background(MaterialTheme.colorScheme.surface.copy(alpha = 0.92f))
+                                    .border(
+                                        width = 0.5.dp,
+                                        color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.45f),
+                                        shape = RoundedCornerShape(10.dp),
+                                    )
                                     .clickable(
                                         interactionSource = modelPickerInteraction,
                                         indication = ripple(),
                                     ) { showModelPicker = true }
-                                    .padding(horizontal = 4.dp, vertical = 1.dp),
+                                    .padding(horizontal = 8.dp, vertical = 3.dp),
                             ) {
                                 // Line 1: green dot + group name + dropdown arrow (iOS: "● Default ⌄")
                                 Row(
@@ -2751,14 +2756,14 @@ fun ChatScreen(
                                             fontSize = 12.sp,
                                             lineHeight = 14.sp,
                                             fontWeight = FontWeight.Medium,
-                                            color = ChatColors.secondaryText,
+                                            color = ChatColors.primaryText.copy(alpha = 0.88f),
                                             maxLines = 1,
                                             style = noFontPad,
                                         )
                                         Icon(
                                             NmIcons.KeyboardArrowDown,
                                             contentDescription = null,
-                                            tint = ChatColors.tertiaryText,
+                                            tint = ChatColors.secondaryText,
                                             modifier = Modifier.size(14.dp),
                                         )
                                     }
@@ -2822,7 +2827,7 @@ fun ChatScreen(
                                             },
                                             fontSize = 11.sp,
                                             lineHeight = 13.sp,
-                                            color = ChatColors.tertiaryText,
+                                            color = ChatColors.secondaryText,
                                             maxLines = 1,
                                             overflow = TextOverflow.Ellipsis,
                                             style = noFontPad,
@@ -2970,234 +2975,249 @@ fun ChatScreen(
                             border = androidx.compose.foundation.BorderStroke(0.5.dp, io.github.nanomuse.ui.home.MuseTones.hairline),
                         ) {
                             Spacer(Modifier.height(6.dp))
-                            // nanoMuse: both layouts use this menu and the same local protection policy.
-                            io.github.nanomuse.ui.guard.SessionAccessMenuItem(nmDisplayedSessionId,
-                                persistSessionId = { viewModel.ensureSessionForProtection() }) { showChatMenu = false }
-                            // [T-android-memory-enabled-minisconfig] Gate the
-                            // "Memories in Session" item below on the session's
-                            // live memoryEnabled — when memory is off the entry
-                            // disappears, consistent with the per-session gating
-                            // of the memory_get / memory_write tools and the
-                            // system-prompt injection.
                             val menuMemoryEnabled by viewModel.memoryEnabled.collectAsState()
-                            // [T-new-chat-menu-entry] New Chat — first item
-                            // (iOS parity: square.and.pencil at the top of the
-                            // "..." menu). Streaming sessions confirm first.
-                            NmConversationMenuRow(
-                                action = NmConversationAction.NewChat,
-                                onClick = {
-                                    showChatMenu = false
-                                    if (isStreaming) {
-                                        showNewChatStopDialog = true
-                                    } else {
-                                        onNewChat()
-                                    }
-                                },
-                            )
-                            // nanoMuse: the top-bar pill now carries the agent's
-                            // name, so the session edit sheet (title / emoji)
-                            // moved here from the title tap.
-                            NmConversationMenuRow(
-                                action = NmConversationAction.Rename,
-                                onClick = {
-                                    showChatMenu = false
-                                    coroutineScope.launch {
-                                        editingSession = viewModel.loadSessionEntity()
-                                    }
-                                },
-                            )
-                            // nanoMuse: with the model rows off the header, the
-                            // picker opens from here.
-                            if (nmHideModelRows) {
-                                NmConversationMenuRow(
-                                    action = NmConversationAction.Model,
-                                    detail = modelName,
-                                    onClick = {
-                                        showChatMenu = false
-                                        showModelPicker = true
-                                    },
-                                )
-                            }
-                            MinisMenuDivider()
-                            // Clear Chat (iOS parity, red)
-                            NmConversationMenuRow(
-                                action = NmConversationAction.Clear,
-                                onClick = {
-                                    showChatMenu = false
-                                    showClearChatDialog = true
-                                },
-                            )
-                            MinisMenuDivider()
-                            // Open Terminal (iOS parity) — session-bound, starts in /var/minis
-                            NmConversationMenuRow(
-                                action = NmConversationAction.Terminal,
-                                onClick = {
-                                    showChatMenu = false
-                                    onOpenTerminal()
-                                },
-                            )
-                            // Open Browser (iOS parity)
-                            NmConversationMenuRow(
-                                action = NmConversationAction.Browser,
-                                onClick = {
-                                    showChatMenu = false
-                                    viewModel.toggleBrowserSheet()
-                                },
-                            )
-                            // Browse Chat Files (iOS parity) — opens file browser at /var/minis
-                            NmConversationMenuRow(
-                                action = NmConversationAction.Files,
-                                onClick = {
-                                    showChatMenu = false
-                                    onBrowseChatFiles()
-                                },
-                            )
-                            MinisMenuDivider()
-                            // Session Skills (iOS parity)
-                            if (skillRepository != null) {
-                                NmConversationMenuRow(
-                                    action = NmConversationAction.Skills,
-                                    onClick = {
-                                        showChatMenu = false
-                                        showSkillsSheet = true
-                                    },
-                                )
-                            }
-                            // [T-mcp-integration-android] MCPs in Session, next to Skills.
-                            if (mcpRepository != null) {
-                                NmConversationMenuRow(
-                                    action = NmConversationAction.Servers,
-                                    onClick = {
-                                        showChatMenu = false
-                                        showMcpsSheet = true
-                                    },
-                                )
-                            }
-                            // Session Memory (iOS parity)
-                            if (memoryRepository != null && menuMemoryEnabled) {
-                                NmConversationMenuRow(
-                                    action = NmConversationAction.Memory,
-                                    onClick = {
-                                        showChatMenu = false
-                                        viewModel.toggleMemorySheet()
-                                    },
-                                )
-                            }
-                            // nanoMuse: Read replies toggle right in the overflow menu (iOS parity).
-                            NmConversationMenuRow(
-                                action = NmConversationAction.ReadReplies,
-                                onClick = {
-                                    val s = com.openminis.app.speech.VoiceOutputState
-                                    if (nmReadReplies) {
-                                        s.setEnabled(false)
-                                        nmReplyTts.stop()
-                                    } else {
-                                        s.setMuted(false)
-                                        s.setEnabled(true)
-                                    }
-                                },
-                                trailingIcon = {
-                                    SettingsSwitch(
-                                        checked = nmReadReplies,
-                                        onCheckedChange = { on ->
-                                            val s = com.openminis.app.speech.VoiceOutputState
-                                            if (on) {
-                                                s.setMuted(false)
-                                                s.setEnabled(true)
-                                            } else {
-                                                s.setEnabled(false)
-                                                nmReplyTts.stop()
-                                            }
-                                        },
-                                    )
-                                },
-                            )
-                            MinisMenuDivider()
-                            // Token Usage (iOS parity)
-                            NmConversationMenuRow(
-                                action = NmConversationAction.TokenUsage,
-                                onClick = {
-                                    showChatMenu = false
-                                    showTokenUsageSheet = true
-                                },
-                            )
-                            // Enhanced Cache (iOS parity, commit 57aaf122):
-                            // 1-hour Anthropic cache TTL. Only shown for the
-                            // official Anthropic API (not relays / other
-                            // providers) — showEnhancedCacheToggle recomputes on
-                            // model/provider switch. First enable prompts a
-                            // one-time extra-billing confirmation.
                             val showEnhancedCache by viewModel.showEnhancedCacheToggle.collectAsState()
                             val enhancedCacheOn by viewModel.enhancedCacheEnabled.collectAsState()
-                            if (showEnhancedCache) {
-                                NmConversationMenuRow(
-                                    action = NmConversationAction.EnhancedCache,
-                                    onClick = {
-                                        if (enhancedCacheOn) {
-                                            viewModel.setEnhancedCacheEnabled(false)
-                                        } else if (viewModel.isEnhancedCacheConfirmed()) {
-                                            viewModel.setEnhancedCacheEnabled(true)
-                                        } else {
-                                            showChatMenu = false
-                                            showEnhancedCacheDialog = true
-                                        }
-                                    },
-                                    trailingIcon = {
-                                        SettingsSwitch(
-                                            checked = enhancedCacheOn,
-                                            onCheckedChange = {
-                                                if (enhancedCacheOn) {
-                                                    viewModel.setEnhancedCacheEnabled(false)
-                                                } else if (viewModel.isEnhancedCacheConfirmed()) {
-                                                    viewModel.setEnhancedCacheEnabled(true)
+                            val showFastMode by viewModel.showFastModeToggle.collectAsState()
+                            val fastModeOn by viewModel.fastModeEnabled.collectAsState()
+                            val autoCompactOn by viewModel.autoCompactEnabled.collectAsState()
+                            val isCompactingNow by viewModel.isCompacting.collectAsState()
+                            val nmMenuOrder = io.github.nanomuse.ui.chat.rememberChatMenuOrder()
+
+                            nmMenuOrder.forEach { itemId ->
+                                when (itemId) {
+                                    io.github.nanomuse.ui.chat.ChatMenuItemId.SESSION_LOCK -> {
+                                        // nanoMuse: both layouts use this menu and the same local protection policy.
+                                        io.github.nanomuse.ui.guard.SessionAccessMenuItem(nmDisplayedSessionId,
+                                            persistSessionId = { viewModel.ensureSessionForProtection() }) { showChatMenu = false }
+                                    }
+                                    io.github.nanomuse.ui.chat.ChatMenuItemId.NEW_CHAT -> {
+                                        NmConversationMenuRow(
+                                            action = NmConversationAction.NewChat,
+                                            onClick = {
+                                                showChatMenu = false
+                                                if (isStreaming) {
+                                                    showNewChatStopDialog = true
                                                 } else {
-                                                    showChatMenu = false
-                                                    showEnhancedCacheDialog = true
+                                                    onNewChat()
                                                 }
                                             },
                                         )
-                                    },
-                                )
-                            }
-                            // [T-codex-fast-mode] Fast Mode (iOS parity,
-                            // fb671083 + 838ba929): shown when the active model
-                            // is a gpt-family model served through the
-                            // Responses path (useResponsesAPI instance or Codex
-                            // OAuth). App-level persisted toggle; while on, the
-                            // Responses body carries service_tier="priority"
-                            // (≈1.5x faster at 2x credit burn on the ChatGPT
-                            // subscription) and the nav model row shows a ⚡
-                            // badge. Sits next to Enhanced Cache — both are
-                            // model-invocation controls (iOS 09944220 grouping).
-                            val showFastMode by viewModel.showFastModeToggle.collectAsState()
-                            val fastModeOn by viewModel.fastModeEnabled.collectAsState()
-                            if (showFastMode) {
-                                NmConversationMenuRow(
-                                    action = NmConversationAction.FastMode,
-                                    onClick = { viewModel.setFastModeEnabled(!fastModeOn) },
-                                    trailingIcon = {
-                                        SettingsSwitch(
-                                            checked = fastModeOn,
-                                            onCheckedChange = { viewModel.setFastModeEnabled(it) },
+                                    }
+                                    io.github.nanomuse.ui.chat.ChatMenuItemId.RENAME -> {
+                                        // nanoMuse: the top-bar pill carries the agent's name, so the session edit sheet
+                                        // (title / emoji) lives here instead of on the title tap.
+                                        NmConversationMenuRow(
+                                            action = NmConversationAction.Rename,
+                                            onClick = {
+                                                showChatMenu = false
+                                                coroutineScope.launch {
+                                                    editingSession = viewModel.loadSessionEntity()
+                                                }
+                                            },
                                         )
-                                    },
-                                )
+                                    }
+                                    io.github.nanomuse.ui.chat.ChatMenuItemId.MODEL -> {
+                                        // nanoMuse: with the model rows off the header, the picker opens from here.
+                                        if (nmHideModelRows) {
+                                            NmConversationMenuRow(
+                                                action = NmConversationAction.Model,
+                                                detail = modelName,
+                                                onClick = {
+                                                    showChatMenu = false
+                                                    showModelPicker = true
+                                                },
+                                            )
+                                        }
+                                    }
+                                    io.github.nanomuse.ui.chat.ChatMenuItemId.COMPACT_NOW -> {
+                                        if (messages.isNotEmpty()) {
+                                            NmConversationMenuRow(
+                                                action = NmConversationAction.CompactNow,
+                                                enabled = !isStreaming && !isCompactingNow,
+                                                onClick = {
+                                                    showChatMenu = false
+                                                    viewModel.compactConversation()
+                                                },
+                                            )
+                                        }
+                                    }
+                                    io.github.nanomuse.ui.chat.ChatMenuItemId.CLEAR_CHAT -> {
+                                        NmConversationMenuRow(
+                                            action = NmConversationAction.Clear,
+                                            onClick = {
+                                                showChatMenu = false
+                                                showClearChatDialog = true
+                                            },
+                                        )
+                                    }
+                                    io.github.nanomuse.ui.chat.ChatMenuItemId.TERMINAL -> {
+                                        NmConversationMenuRow(
+                                            action = NmConversationAction.Terminal,
+                                            onClick = {
+                                                showChatMenu = false
+                                                onOpenTerminal()
+                                            },
+                                        )
+                                    }
+                                    io.github.nanomuse.ui.chat.ChatMenuItemId.BROWSER -> {
+                                        NmConversationMenuRow(
+                                            action = NmConversationAction.Browser,
+                                            onClick = {
+                                                showChatMenu = false
+                                                viewModel.toggleBrowserSheet()
+                                            },
+                                        )
+                                    }
+                                    io.github.nanomuse.ui.chat.ChatMenuItemId.CHAT_FILES -> {
+                                        NmConversationMenuRow(
+                                            action = NmConversationAction.Files,
+                                            onClick = {
+                                                showChatMenu = false
+                                                onBrowseChatFiles()
+                                            },
+                                        )
+                                    }
+                                    io.github.nanomuse.ui.chat.ChatMenuItemId.SKILLS -> {
+                                        if (skillRepository != null) {
+                                            NmConversationMenuRow(
+                                                action = NmConversationAction.Skills,
+                                                onClick = {
+                                                    showChatMenu = false
+                                                    showSkillsSheet = true
+                                                },
+                                            )
+                                        }
+                                    }
+                                    io.github.nanomuse.ui.chat.ChatMenuItemId.MCPS -> {
+                                        if (mcpRepository != null) {
+                                            NmConversationMenuRow(
+                                                action = NmConversationAction.Servers,
+                                                onClick = {
+                                                    showChatMenu = false
+                                                    showMcpsSheet = true
+                                                },
+                                            )
+                                        }
+                                    }
+                                    io.github.nanomuse.ui.chat.ChatMenuItemId.MEMORY -> {
+                                        if (memoryRepository != null && menuMemoryEnabled) {
+                                            NmConversationMenuRow(
+                                                action = NmConversationAction.Memory,
+                                                onClick = {
+                                                    showChatMenu = false
+                                                    viewModel.toggleMemorySheet()
+                                                },
+                                            )
+                                        }
+                                    }
+                                    io.github.nanomuse.ui.chat.ChatMenuItemId.READ_REPLIES -> {
+                                        // nanoMuse: Read replies toggle right in the overflow menu (iOS parity).
+                                        NmConversationMenuRow(
+                                            action = NmConversationAction.ReadReplies,
+                                            onClick = {
+                                                val s = com.openminis.app.speech.VoiceOutputState
+                                                if (nmReadReplies) {
+                                                    s.setEnabled(false)
+                                                    nmReplyTts.stop()
+                                                } else {
+                                                    s.setMuted(false)
+                                                    s.setEnabled(true)
+                                                }
+                                            },
+                                            trailingIcon = {
+                                                SettingsSwitch(
+                                                    checked = nmReadReplies,
+                                                    onCheckedChange = { on ->
+                                                        val s = com.openminis.app.speech.VoiceOutputState
+                                                        if (on) {
+                                                            s.setMuted(false)
+                                                            s.setEnabled(true)
+                                                        } else {
+                                                            s.setEnabled(false)
+                                                            nmReplyTts.stop()
+                                                        }
+                                                    },
+                                                )
+                                            },
+                                        )
+                                    }
+                                    io.github.nanomuse.ui.chat.ChatMenuItemId.TOKEN_USAGE -> {
+                                        NmConversationMenuRow(
+                                            action = NmConversationAction.TokenUsage,
+                                            onClick = {
+                                                showChatMenu = false
+                                                showTokenUsageSheet = true
+                                            },
+                                        )
+                                    }
+                                    io.github.nanomuse.ui.chat.ChatMenuItemId.ENHANCED_CACHE -> {
+                                        if (showEnhancedCache) {
+                                            NmConversationMenuRow(
+                                                action = NmConversationAction.EnhancedCache,
+                                                onClick = {
+                                                    if (enhancedCacheOn) {
+                                                        viewModel.setEnhancedCacheEnabled(false)
+                                                    } else if (viewModel.isEnhancedCacheConfirmed()) {
+                                                        viewModel.setEnhancedCacheEnabled(true)
+                                                    } else {
+                                                        showChatMenu = false
+                                                        showEnhancedCacheDialog = true
+                                                    }
+                                                },
+                                                trailingIcon = {
+                                                    SettingsSwitch(
+                                                        checked = enhancedCacheOn,
+                                                        onCheckedChange = { on ->
+                                                            if (enhancedCacheOn) {
+                                                                viewModel.setEnhancedCacheEnabled(false)
+                                                            } else if (viewModel.isEnhancedCacheConfirmed()) {
+                                                                viewModel.setEnhancedCacheEnabled(true)
+                                                            } else {
+                                                                showChatMenu = false
+                                                                showEnhancedCacheDialog = true
+                                                            }
+                                                        },
+                                                    )
+                                                },
+                                            )
+                                        }
+                                    }
+                                    io.github.nanomuse.ui.chat.ChatMenuItemId.FAST_MODE -> {
+                                        if (showFastMode) {
+                                            NmConversationMenuRow(
+                                                action = NmConversationAction.FastMode,
+                                                onClick = { viewModel.setFastModeEnabled(!fastModeOn) },
+                                                trailingIcon = {
+                                                    SettingsSwitch(
+                                                        checked = fastModeOn,
+                                                        onCheckedChange = { viewModel.setFastModeEnabled(it) },
+                                                    )
+                                                },
+                                            )
+                                        }
+                                    }
+                                    io.github.nanomuse.ui.chat.ChatMenuItemId.AUTO_COMPACT -> {
+                                        NmConversationMenuRow(
+                                            action = NmConversationAction.AutoCompact,
+                                            onClick = { viewModel.setAutoCompactEnabled(!autoCompactOn) },
+                                            trailingIcon = {
+                                                SettingsSwitch(
+                                                    checked = autoCompactOn,
+                                                    onCheckedChange = { viewModel.setAutoCompactEnabled(it) },
+                                                )
+                                            },
+                                        )
+                                    }
+                                }
                             }
-                            // Auto Compact: app-level persisted toggle mirroring
-                            // iOS `autoCompactEnabled`. On → crossing the
-                            // compact threshold before a send compacts silently
-                            // and sends; off → the user is asked first. Lives
-                            // beside Fast Mode because both are model-invocation
-                            // controls the user flips mid-conversation.
-                            val autoCompactOn by viewModel.autoCompactEnabled.collectAsState()
+                            MinisMenuDivider()
+                            // nanoMuse: opens the sheet where the same rows are reordered.
                             NmConversationMenuRow(
-                                action = NmConversationAction.AutoCompact,
-                                onClick = { viewModel.setAutoCompactEnabled(!autoCompactOn) },
-                                trailingIcon = {
-                                    SettingsSwitch(
-                                        checked = autoCompactOn,
-                                        onCheckedChange = { viewModel.setAutoCompactEnabled(it) },
-                                    )
+                                action = NmConversationAction.Customize,
+                                onClick = {
+                                    showChatMenu = false
+                                    showChatMenuOrderSheet = true
                                 },
                             )
                             // T287: debug-only crash trigger so the user can verify
@@ -3258,10 +3278,10 @@ fun ChatScreen(
                 // main chat's disc (76dp) needs more, a side chat's one-line
                 // title less.
                 expandedHeight = when {
-                    nmHome == null -> 108.dp
+                    nmHome == null -> 116.dp
                     // nanoMuse: both main and side chats show the face disc (10dp spacer when hidden)
                     // + the two-line name tag area, + both model and thinking rows when shown.
-                    else -> (nmAvatarSize.disc ?: 10.dp) + 64.dp + (if (nmHideModelRows) 0.dp else 46.dp)
+                    else -> (nmAvatarSize.disc ?: 10.dp) + 64.dp + (if (nmHideModelRows) 0.dp else 52.dp)
                 },
             )
             } // nanoMuse: close the header-fade wrapper
@@ -4229,7 +4249,7 @@ fun ChatScreen(
                                         coroutineScope.launch {
                                             tracedScrollToItem("EDIT-MSG", 0, 0)
                                         }
-                                        inputFocusRequester.requestFocus()
+                                        try { inputFocusRequester.requestFocus() } catch (_: IllegalStateException) {}
                                     }
                                 }),
                                 onWithdraw = if (item.message.isQueued) {
@@ -4257,6 +4277,10 @@ fun ChatScreen(
                                 },
                             )
                             } // nanoMuse: close NmRoutineWakeRow
+                            // nanoMuse: queued prompts have no delivery time yet.
+                            if (!item.message.isQueued) {
+                                io.github.nanomuse.ui.chat.MessageTime(nmMessageClock, item.message.createdAt, end = true)
+                            }
                             } // close UserBubble SideEffect + UserMessageBubble block
                             // nanoMuse: in the home shell the agent's reply is Muse's —
                             // grey bubbles per block, no name above each turn (the face
@@ -4462,11 +4486,15 @@ fun ChatScreen(
                                 nmDisplayedSessionId, item.runId, onOpen = { handsReplay = it },
                             )
                             // nanoMuse: the two thumbs under the newest finished reply (and under an older one that was voted on)
-                            is FlatChatItem.NanoMuseThumbs -> io.github.nanomuse.ui.feedback.ThumbsRow(
-                                sessionId = viewModel.activeSessionId,
-                                messageId = item.messageId.substringBefore('#'),
-                                newest = !isStreaming && item.messageId.substringBefore('#') == messages.lastOrNull { it.role == "assistant" }?.id,
-                            )
+                            is FlatChatItem.NanoMuseThumbs -> Column {
+                                // nanoMuse: keep the time outside the selectable Markdown and the feedback controls.
+                                io.github.nanomuse.ui.chat.MessageTime(nmMessageClock, item.createdAt, end = false)
+                                io.github.nanomuse.ui.feedback.ThumbsRow(
+                                    sessionId = viewModel.activeSessionId,
+                                    messageId = item.messageId.substringBefore('#'),
+                                    newest = !isStreaming && item.messageId.substringBefore('#') == messages.lastOrNull { it.role == "assistant" }?.id,
+                                )
+                            }
                             // nanoMuse: under the dots, how long this step has waited and how many are ahead at the relay
                             is FlatChatItem.AssistantTyping -> Column {
                                 TypingIndicator()
@@ -4657,6 +4685,8 @@ fun ChatScreen(
                     else -> 0.dp
                 }
                 com.openminis.app.ui.chat.voice.SpeechPlayerCapsule(
+                    // nanoMuse: the list slides under the header. The speech button must not.
+                    modifier = Modifier.padding(top = padding.calculateTopPadding()),
                     bottomObstructionPx = with(LocalDensity.current) { bottomChromeHeight.roundToPx() },
                     additionalObstructionDp = fabStackTopDp,
                 )
@@ -5502,7 +5532,7 @@ fun ChatScreen(
                                 // up the keyboard. If the keyboard is
                                 // already open, do nothing so a stray drag
                                 // doesn't re-trigger anything.
-                                inputFocusRequester.requestFocus()
+                                try { inputFocusRequester.requestFocus() } catch (_: IllegalStateException) {}
                                 keyboardController?.show()
                                 sendSwipeProgress = 0f
                             } else {
@@ -7149,13 +7179,13 @@ fun ChatScreen(
                 }
             },
             onDismiss = { showModelPicker = false },
-            // [T-android-modelpicker-group-edit] Close the picker first, then
-            // navigate — pushing the management screen on top of an open bottom
-            // sheet leaves the sheet lingering behind it on back.
             onEditGroups = {
                 showModelPicker = false
                 onModelGroupsClick()
             },
+            currentThinkingLevel = viewModel.thinkingLevel.collectAsState().value,
+            availableThinkingLevels = if (viewModel.currentModelSupportsReasoning) viewModel.availableThinkingLevels else emptyList(),
+            onSelectThinkingLevel = { level -> viewModel.setThinkingLevel(level) },
         )
 
         pendingNonTextSelection?.let { pending ->
@@ -7182,6 +7212,12 @@ fun ChatScreen(
                 },
             )
         }
+    }
+
+    if (showChatMenuOrderSheet) {
+        io.github.nanomuse.ui.chat.ChatMenuOrderSheet(
+            onDismiss = { showChatMenuOrderSheet = false },
+        )
     }
 
     // Offload permission dialog
@@ -7345,25 +7381,22 @@ private fun ThinkingLevelBadge(
     onClick: () -> Unit,
 ) {
     val context = LocalContext.current
-    // Secondary grey for icon + label (iOS secondaryText parity) — no accent.
-    val badgeColor = MaterialTheme.colorScheme.onSurfaceVariant
+    val badgeColor = if (level.isEnabled) ChatColors.thinking else ChatColors.secondaryText
+    val bgColor = if (level.isEnabled) ChatColors.thinking.copy(alpha = 0.14f) else MaterialTheme.colorScheme.onSurface.copy(alpha = 0.11f)
     Row(
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(2.dp),
         modifier = Modifier
             .clip(RoundedCornerShape(50))
-            // Faint translucent-grey capsule (iOS Color.secondary.opacity(0.10)).
-            .background(MaterialTheme.colorScheme.onSurface.copy(alpha = 0.08f))
+            .background(bgColor)
             // Own clickable → consumes the tap, opens the thinking sheet.
             .clickable(onClick = onClick)
-            .padding(horizontal = 5.dp, vertical = 1.dp),
+            .padding(horizontal = 6.dp, vertical = 1.5.dp),
     ) {
         Icon(
             imageVector = NmIcons.Lightbulb,
             contentDescription = null,
-            // Dimmed in the Off state (sheet Off-row convention) so "Off" reads
-            // as "thinking disabled" at a glance.
-            tint = if (level.isEnabled) badgeColor else badgeColor.copy(alpha = 0.4f),
+            tint = if (level.isEnabled) badgeColor else badgeColor.copy(alpha = 0.7f),
             modifier = Modifier.size(9.dp),
         )
         Text(

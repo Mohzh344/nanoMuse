@@ -29,6 +29,7 @@ internal enum class NmConversationAction(@StringRes val label: Int, val icon: Im
     NewChat(R.string.chat_menu_new_chat, NmIcons.Forum),
     Rename(R.string.nm_chat_menu_rename, NmIcons.Edit),
     Model(R.string.nm_chat_menu_model, NmIcons.Tune),
+    CompactNow(R.string.nm_chat_menu_compact_now, NmIcons.Compress),
     Clear(R.string.chat_menu_clear_chat, NmIcons.Delete),
     Terminal(R.string.chat_menu_open_terminal, NmIcons.Terminal),
     Browser(R.string.chat_menu_open_browser, NmIcons.Language),
@@ -41,6 +42,7 @@ internal enum class NmConversationAction(@StringRes val label: Int, val icon: Im
     EnhancedCache(R.string.chat_menu_enhanced_cache, NmIcons.Bolt),
     FastMode(R.string.chat_menu_fast_mode, NmIcons.Bolt),
     AutoCompact(R.string.chat_menu_auto_compact, NmIcons.Compress),
+    Customize(R.string.nm_chat_menu_customize, NmIcons.Tune),
 }
 
 @Composable
